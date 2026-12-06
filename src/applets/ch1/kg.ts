@@ -1,7 +1,8 @@
 /**
  * Exact Klein–Gordon evolution on a periodic lattice, as a sum of lattice
- * normal modes (no time-stepping error).
+ * normal modes (no time-stepping error). Uses numeric-2 for the FFT.
  */
+import { linalg, Vector } from "numeric-2";
 export interface KGParams {
   mode: "packet" | "pulse";
   m: number;
@@ -69,28 +70,36 @@ export function kgBuild(p: KGParams): KGState {
   };
 }
 
-/** Fill phi (real part), phiI (imaginary part), phid (time derivative), energy density, E and P at time t. */
+/**
+ * Fill phi (real part), phiI (imaginary part), phid (time derivative), energy density, E and P at time t.
+ *
+ * phi_j = sum_n C_n exp(2 pi i n j / N) is an inverse DFT, so each field is
+ * N * ifft(C): O(N log N) per call instead of O(N * modes).
+ */
 export function kgCompute(S: KGState, t: number) {
   const { N, a, phi, phiI, phid } = S;
-  phi.fill(0); phiI.fill(0); phid.fill(0);
+  const Cre = new Array<number>(N).fill(0), Cim = new Array<number>(N).fill(0);
+  const Dre = new Array<number>(N).fill(0), Dim = new Array<number>(N).fill(0);
   for (let i = 0; i < S.ks.length; i++) {
     const k = S.ks[i]!, w = S.ws[i]!, c = Math.cos(w * t), s = Math.sin(w * t);
     const Ar = S.ar[i]!, Ai = S.ai[i]!, Br = S.br[i]!, Bi = S.bi[i]!;
+    // alpha e^{-iwt} and beta e^{+iwt}
     const aer = Ar * c + Ai * s, aei = Ai * c - Ar * s, ber = Br * c - Bi * s, bei = Bi * c + Br * s;
-    const Cr = aer + ber, Ci = aei + bei;
-    const Mr = aer - ber, Mi = aei - bei;
-    const Dr = w * Mi, Di = -w * Mr;
-    const sr = Math.cos(k * a), si = Math.sin(k * a);
-    let pr = 1, pi = 0;
-    for (let j = 0; j < N; j++) {
-      if ((j & 127) === 0) { pr = Math.cos(k * a * j); pi = Math.sin(k * a * j); }
-      phi[j]! += Cr * pr - Ci * pi;
-      phiI[j]! += Cr * pi + Ci * pr;
-      phid[j]! += Dr * pr - Di * pi;
-      const npr = pr * sr - pi * si;
-      pi = pr * si + pi * sr;
-      pr = npr;
-    }
+    // FFT bin of this mode: k = 2 pi n / L  ->  n mod N
+    const bin = ((Math.round((k * S.Ldom) / (2 * Math.PI)) % N) + N) % N;
+    Cre[bin]! += aer + ber;
+    Cim[bin]! += aei + bei;
+    // time derivative: -i w (alpha e^{-iwt} - beta e^{iwt})
+    Dre[bin]! += w * (aei - bei);
+    Dim[bin]! += -w * (aer - ber);
+  }
+  const C = linalg.ifft(new Vector(Cre, Cim));
+  const D = linalg.ifft(new Vector(Dre, Dim));
+  const cr = C.real as number[], ci = (C.imag ?? []) as number[], dr = D.real as number[];
+  for (let j = 0; j < N; j++) {
+    phi[j] = N * cr[j]!;
+    phiI[j] = N * (ci[j] ?? 0);
+    phid[j] = N * dr[j]!;
   }
   let E = 0, P = 0;
   const m2 = S.m * S.m, ed = S.ed;

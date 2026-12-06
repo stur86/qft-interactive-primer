@@ -50,6 +50,7 @@ Every chapter follows the same shape (see `docs/LESSON-PLAN.md` for the content 
 ## 5. Code rules
 
 - **Libraries first.** Before writing a component, check whether daisyUI, Mafs, Floating UI, KaTeX/MathLive, or another established library already does it. Add a dependency rather than reimplement one, but keep the stack small: discuss before adding a second library for something already covered (another UI kit, another plotting library).
+- **Numerics:** use [numeric-2](https://stur86.github.io/numeric-2/) (`linalg.fft/ifft`, `eigh`, `eighTridiagonal`, `solve`, `sparse`, `ode.dopri`, `defaultRng`, `interpolate.spline`) for linear algebra, FFTs, ODEs and random numbers in applets. Keep numerical kernels in pure `.ts` modules next to the applet, with a unit test against an analytic result (see `ch1/kg.test.ts`, `ch0/chainModel.test.ts`). Do not give two files names that differ only by case (the working tree may be on a case-insensitive file system).
 - **Bun only** (see the Bun section below). TypeScript strict; no `any` in new public APIs.
 - **Where things go:** Markdown extensions in `src/markdown/directives.ts` + a component in `src/components/`; applets in `src/applets/chN/`, built only from `src/applets/kit`; answer checking in `src/exercises/`. Applets are lazy-loaded through `src/applets/registry.ts`.
 - **Theme.** Colours come from daisyUI theme variables (`useColors()` for canvas, CSS variables for Mafs). Never hard-code colours in components. Check new UI in light and dark.

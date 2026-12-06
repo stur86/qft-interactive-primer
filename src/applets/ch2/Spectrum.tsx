@@ -4,7 +4,7 @@
  * with the free-particle predictions.
  */
 import { useState } from "react";
-import { Mafs, Coordinates, Plot as MPlot, Line, Circle, Text } from "mafs";
+import { Mafs, Coordinates, Plot as MPlot, Line, Point, Text } from "mafs";
 import { AppletLayout, View, Slider, Segmented, Readouts, ControlGroup, useColors } from "../kit";
 import data from "./spectra.json";
 
@@ -83,7 +83,8 @@ export default function Spectrum() {
             <MPlot.OfX y={(k) => om(m, k)} domain={[0, Math.PI]} color={C.secondary} weight={2} />
             {showPhys && <MPlot.OfX y={(k) => om(gap, k)} domain={[0, Math.PI]} color={C.secondary} style="dashed" weight={1.5} />}
             {twoParticle.map((p, i) => (
-              <Circle key={i} center={[p.x, p.E]} radius={0.045} color={C.muted} fillOpacity={0} weight={1.2} />
+              // Point has a pixel radius, so the marker stays round although x and y scales differ.
+              <Point key={i} x={p.x} y={p.E} svgCircleProps={{ r: 4.5, style: { fill: "none", stroke: C.muted, strokeWidth: 1.3 } }} />
             ))}
             {QS.flatMap((q) =>
               (R.lv[String(q)] ?? [])

@@ -134,6 +134,7 @@ Two or three sentences, Markdown and math allowed. No nested ::: blocks.
    - Plots: [Mafs](https://mafs.dev) (`Plot` wrapper or `<Mafs>` directly) for curves, points and draggable points; `useCanvas` for heat maps or thousands of points.
    - `useColors()` gives theme colours (light/dark aware) for canvas drawing; Mafs follows the theme by itself.
    - `useAnimationFrame(cb, active)` for animation; `usePlaying()` starts paused if the reader prefers reduced motion.
+   - Numerics with [numeric-2](https://stur86.github.io/numeric-2/docs/) (FFT, eigensolvers, ODEs, random numbers). Put the physics in a pure `.ts` module with a unit test, and keep the `.tsx` file for drawing and controls.
 3. Register it in `src/applets/registry.ts` with an id and a one-line blurb.
 4. Use it in Markdown with `:::applet{#id title="…"}`.
 

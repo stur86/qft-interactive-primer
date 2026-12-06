@@ -32,4 +32,4 @@ CLAUDE.md           repository policy: voice, physics conventions, chapter struc
 
 ## Libraries
 
-React 19, Tailwind 4 + daisyUI 5 (themes, components) + Typography, react-markdown with remark-directive / remark-math / rehype-katex, KaTeX, MathLive (equation input), Cortex Compute Engine (equivalence checking), Mafs (plots), Floating UI (popups), zustand (saved progress), wouter (routing), lucide (icons), Fontsource (self-hosted fonts).
+React 19, Tailwind 4 + daisyUI 5 (themes, components) + Typography, react-markdown with remark-directive / remark-math / rehype-katex, KaTeX, MathLive (equation input), Cortex Compute Engine (equivalence checking), Mafs (plots), numeric-2 (FFT, eigensolvers, numerics), Floating UI (popups), zustand (saved progress), wouter (routing), lucide (icons), Fontsource (self-hosted fonts).

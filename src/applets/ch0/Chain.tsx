@@ -1,61 +1,13 @@
 /**
  * Chain of N masses with fixed ends: a kick or pluck at one mass, evolved
- * exactly as a sum of normal modes. Tap a mode bar or a dispersion dot to
+ * exactly as a sum of normal modes (computed numerically, see chainModel.ts). Tap a mode bar or a dispersion dot to
  * isolate one mode.
  */
 import { useMemo, useRef, useState } from "react";
+import { buildChain, displacement, type ChainModel as Model } from "./chainModel";
 import { AppletLayout, View, Slider, Segmented, PlayControls, ControlGroup, Readouts, useAnimationFrame, useCanvas, useColors, usePlaying, MONO, type Colors } from "../kit";
 
 const COLS = 260;
-
-interface Model {
-  N: number;
-  om: number[];
-  U: Float64Array[];
-  amp: number[];
-  scale: number;
-  kick: boolean;
-  iso: number | null;
-}
-
-function buildModel(N: number, mu: number, j0: number, kick: boolean, iso: number | null): Model {
-  const om: number[] = [];
-  const U: Float64Array[] = [];
-  const norm = Math.sqrt(2 / (N + 1));
-  for (let n = 1; n <= N; n++) {
-    const q = (n * Math.PI) / (N + 1);
-    om.push(Math.sqrt(mu * mu + 4 * Math.sin(q / 2) ** 2));
-    const row = new Float64Array(N);
-    for (let j = 1; j <= N; j++) row[j - 1] = norm * Math.sin(q * j);
-    U.push(row);
-  }
-  const amp = U.map((row, n) => (kick ? row[j0 - 1]! / om[n]! : row[j0 - 1]!));
-  const m: Model = { N, om, U, amp, scale: 1, kick, iso };
-  if (iso !== null) m.scale = norm;
-  else {
-    let mx = 1e-9;
-    const T = 2 * (N + 1);
-    for (let s = 0; s <= 240; s++) for (const v of displacement(m, (T * s) / 240)) mx = Math.max(mx, Math.abs(v));
-    m.scale = mx;
-  }
-  return m;
-}
-
-function displacement(m: Model, t: number) {
-  const x = new Float64Array(m.N);
-  if (m.iso !== null) {
-    const c = Math.cos(m.om[m.iso]! * t);
-    const r = m.U[m.iso]!;
-    for (let j = 0; j < m.N; j++) x[j] = r[j]! * c;
-    return x;
-  }
-  for (let n = 0; n < m.N; n++) {
-    const a = m.amp[n]! * (m.kick ? Math.sin(m.om[n]! * t) : Math.cos(m.om[n]! * t));
-    const r = m.U[n]!;
-    for (let j = 0; j < m.N; j++) x[j]! += a * r[j]!;
-  }
-  return x;
-}
 
 export default function Chain() {
   const C = useColors();
@@ -69,7 +21,7 @@ export default function Chain() {
   const [epoch, setEpoch] = useState(0); // bump to restart
   const [tShown, setTShown] = useState(0);
 
-  const model = useMemo(() => buildModel(N, mu, Math.min(j0, N), kick, iso), [N, mu, j0, kick, iso, epoch]);
+  const model = useMemo(() => buildChain(N, mu, Math.min(j0, N), kick, iso), [N, mu, j0, kick, iso, epoch]);
   const sim = useRef({ t: 0, cols: [] as Float64Array[], next: 0, colDt: 0.1 });
   const last = useRef<Model | null>(null);
   if (last.current !== model) {
