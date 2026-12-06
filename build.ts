@@ -1,0 +1,63 @@
+/**
+ * Static production build into dist/.
+ * The output is a single-page app: host it anywhere that serves index.html
+ * for unknown paths (404.html is a copy of index.html for GitHub Pages-style hosts).
+ */
+import tailwind from "bun-plugin-tailwind";
+import mdText from "./scripts/md-text-plugin";
+import { rm, copyFile, mkdir, readdir } from "node:fs/promises";
+import type { BunPlugin } from "bun";
+import path from "node:path";
+
+const outdir = path.join(process.cwd(), "dist");
+await rm(outdir, { recursive: true, force: true });
+
+// Bun's CSS bundler would inline every font (all formats, all subsets) as a
+// data URL, giving a ~3 MB stylesheet. Instead, keep fonts as static files in
+// dist/fonts; the browser then downloads only the ones a page uses.
+const fontDirs = [
+  "node_modules/katex/dist/fonts",
+  "node_modules/@fontsource-variable/source-serif-4/files",
+  "node_modules/@fontsource/ibm-plex-sans/files",
+  "node_modules/@fontsource/ibm-plex-mono/files",
+];
+const externalFonts: BunPlugin = {
+  name: "external-fonts",
+  setup(b) {
+    b.onResolve({ filter: /\.(woff2?|ttf)$/ }, (args) => ({ path: `./fonts/${path.basename(args.path)}`, external: true }));
+  },
+};
+
+const result = await Bun.build({
+  entrypoints: ["src/index.html"],
+  outdir,
+  plugins: [mdText, externalFonts, tailwind],
+  minify: true,
+  // Absolute asset URLs, so deep links like /chapter/x load correctly.
+  // Set BASE_PATH (e.g. "/qft/") when hosting under a sub-path.
+  publicPath: process.env.BASE_PATH ?? "/",
+  splitting: true, // applets and MathLive/compute-engine load on demand
+  target: "browser",
+  sourcemap: "linked",
+  define: {
+    "process.env.NODE_ENV": JSON.stringify("production"),
+  },
+});
+
+if (!result.success) {
+  for (const log of result.logs) console.error(log);
+  process.exit(1);
+}
+
+await copyFile(path.join(outdir, "index.html"), path.join(outdir, "404.html"));
+await mkdir(path.join(outdir, "fonts"), { recursive: true });
+for (const dir of fontDirs) {
+  for (const f of await readdir(dir)) if (/\.(woff2?|ttf)$/.test(f)) await copyFile(path.join(dir, f), path.join(outdir, "fonts", f));
+}
+
+let total = 0;
+for (const output of result.outputs) {
+  total += output.size;
+  if (output.size > 50 * 1024) console.log(` ${path.relative(process.cwd(), output.path)}  ${(output.size / 1024).toFixed(1)} KB`);
+}
+console.log(`${result.outputs.length} files, ${(total / 1024 / 1024).toFixed(1)} MB total (files under 50 KB not listed)`);

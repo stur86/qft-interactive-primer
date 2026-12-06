@@ -1,0 +1,140 @@
+# Authoring guide
+
+All text lives in `content/` as Markdown. Code lives in `src/`. You can write a whole chapter without touching TypeScript, except to register a new applet.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `content/chapters/NN-slug.md` | One chapter. Register it in `content/index.ts` (`chapterSources`). |
+| `content/glossary.md` | Glossary entries (`:::define` blocks). |
+| `content/home.md`, `content/bibliography.md` | Fixed pages. |
+| `content/constants.md` | The constants and conversions popup (sidebar and top bar). |
+| `content/index.ts` | Chapter list, planned chapters, glossary parser. |
+| `src/applets/registry.ts` | Applet id → component. |
+
+Run `bun test` after editing: it checks every glossary term, link, applet id and exercise answer (see `content/content.test.ts`).
+
+## Chapter front matter
+
+```yaml
+---
+number: 3
+slug: causality-propagators        # URL: /chapter/causality-propagators
+title: Causality and propagators
+short: Propagators                 # sidebar label
+part: I. Free scalar fields        # groups chapters on the home page
+summary: One sentence for the course outline.
+---
+```
+
+Do not put an `# h1` in the body: the title comes from the front matter. `##` sections are numbered automatically (1, 2, …; `###` gives 2.1, 2.2, …) and appear in the sidebar. Keep math out of `##` headings so their link ids stay simple (`## The invariant measure` → `#the-invariant-measure`).
+
+## Markdown dialect
+
+Standard GitHub Markdown, plus math and directives.
+
+**Math.** `$...$` inline, `$$...$$` display (KaTeX). Shared macros (`src/markdown/katex.ts`): `\Lag` → $\mathcal L$, `\Ham` → $\mathcal H$, `\bp` → $\mathbf p$, `\bk`, `\bx`, `\by`, `\bq`, `\ad` → $\hat a^\dagger$.
+
+**Links.** Internal links are paths: `[Chapter 1](/chapter/classical-fields#two-velocities)`.
+
+**Glossary term.** `:term[Fock space]` looks up the entry by name or alias (case-insensitive, simple plurals). Use `:term[shown text]{#entry-id}` to point at an entry explicitly.
+
+**Callouts.**
+
+```markdown
+:::key
+The central point of the section.
+:::
+
+:::key{title="The recipe"}
+...
+:::
+
+:::aside{title="In code"}
+A side note.
+:::
+```
+
+**Applet.** The body is the "What to look for" list shown next to the applet.
+
+```markdown
+:::applet{#lattice-kg title="Klein–Gordon on a lattice"}
+- **Crests run through the packet.** ...
+:::
+```
+
+### Exercises and derivations
+
+Nesting rule of the directive syntax: an outer block needs **more colons** than the blocks inside it. Use 5 for the exercise, 4 for steps, 3 for blocks inside a step. One-line hints and explanations use 2 colons.
+
+```markdown
+:::::exercise{#ch0-ladder title="The ladder operators" kind="derivation"}
+Optional intro text.
+
+::::step{type="latex" prefix="[\hat a,\hat a^\dagger] =" answer="1"}
+The question or instruction.
+::hint[Use $[\hat x,\hat p]=i$.]
+::explain[Shown after the step is answered or revealed.]
+::::
+
+::::step{type="choice"}
+Which terms cancel?
+
+- [x] the correct option
+- [ ] a wrong option
+:::explain
+A longer explanation, with display math.
+:::
+::::
+
+::::solution
+Optional full worked solution (collapsible, always available).
+::::
+:::::
+```
+
+- `kind="derivation"` marks a derivation in the text. When the reader turns on *Fill in derivations*, these open already completed. Plain exercises (`kind` omitted) are never filled in automatically.
+- Every exercise needs a unique `#id` (progress is stored under it). Prefix with the chapter: `#ch2-measure`.
+- Steps unlock one at a time. Every step has **Show me**; every exercise has **Fill in**.
+
+**Step types and attributes**
+
+| `type` | Input | Answer attributes |
+|---|---|---|
+| `latex` (default) | MathLive equation editor | `answer="…"`; alternatives separated by `\|\|`, or one per line in a ```` ```answer ```` code block |
+| `choice` | buttons | GFM task list: `- [x]` correct, `- [ ]` wrong. Add `multiple` if more than one is correct |
+| `number` | text box | `answer="1.87"`, `tol="2%"` (relative) or `tol="0.01"` (absolute; `tol="0"` = exact; default 1%), `unit="fm"`. The tolerance is shown to the reader. Do not quote the answer as a format example. |
+| `text` | text box | `answer="boson\|bosons"` (case, spaces and accents ignored) |
+
+Optional on any step: `prefix` and `suffix` (LaTeX shown around the input), `display` (LaTeX shown as the answer when revealed, if `answer` is not the nicest form).
+
+**How LaTeX answers are checked.** Both expressions are parsed with the Cortex Compute Engine and evaluated at several random points; equal values everywhere means equivalent. So `\omega n + \omega/2` matches `\omega(n+\tfrac12)`. Consequences for writing questions:
+
+- Symbols commute. Do not ask for an answer whose correctness depends on operator order (`\hat a\hat a^\dagger` vs `\hat a^\dagger\hat a`). Ask for a scalar (a commutator's value), or name the combination (`\hat N`).
+- `\hat`, `\mathbf`, `\vec` are ignored; `x^\dagger` becomes a separate symbol `x_{dag}`. `\nabla`, `\partial`, `\Box` are treated as plain symbols.
+- If the answer is an equation (`\omega^2 = k^2+m^2`), the reader must type an equivalent equation. If it is an expression, the reader may type either the expression or `anything = expression`.
+- `bun test` fails if an answer does not parse or does not accept itself.
+
+## Glossary entries
+
+```markdown
+:::define{#fock-space term="Fock space" aliases="Fock state, Fock states" see="/chapter/canonical-quantisation#many-particles-and-fock-space"}
+Two or three sentences, Markdown and math allowed. No nested ::: blocks.
+:::
+```
+
+`see` is the section that teaches the concept; the popup links to it. `bun test` checks that the section exists.
+
+## Adding an applet
+
+1. Create `src/applets/chN/MyApplet.tsx` with a default-exported component and no props.
+2. Build it from the kit in `src/applets/kit` so it matches the others:
+   - `AppletLayout` (plots left, controls right; stacks on phones), `View` (framed plot with label and `legend`), `ControlGroup`, `Slider`, `Segmented`, `PlayControls`, `Readouts`.
+   - Plots: [Mafs](https://mafs.dev) (`Plot` wrapper or `<Mafs>` directly) for curves, points and draggable points; `useCanvas` for heat maps or thousands of points.
+   - `useColors()` gives theme colours (light/dark aware) for canvas drawing; Mafs follows the theme by itself.
+   - `useAnimationFrame(cb, active)` for animation; `usePlaying()` starts paused if the reader prefers reduced motion.
+3. Register it in `src/applets/registry.ts` with an id and a one-line blurb.
+4. Use it in Markdown with `:::applet{#id title="…"}`.
+
+Applets load lazily, so they do not slow down the first page load.
