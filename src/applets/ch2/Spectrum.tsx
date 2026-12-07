@@ -6,7 +6,7 @@
  * can be selected to read its spectral weight.
  */
 import { useState } from "react";
-import { Mafs, Coordinates, Plot as MPlot, Line, Point, Polygon, Text } from "mafs";
+import { Mafs, Coordinates, Plot as MPlot, Line, Polygon, Text } from "mafs";
 import { AppletLayout, View, Slider, Segmented, Readouts, ControlGroup, useColors, usePreset, presetNumber, type Colors } from "../kit";
 import data from "./spectra.json";
 
@@ -25,7 +25,7 @@ const om = (m: number, k: number) => Math.sqrt(m * m + 4 * Math.sin(k / 2) ** 2)
 const keyOf = (m: number, lam: number, nt: number) => `${m.toFixed(1)}|${lam}|${nt}`;
 const QS = [0, 1, 2, 3];
 const KLABEL = ["0", "π/3", "2π/3", "π"];
-const BAR = { left: 0.14, right: 0.08 };
+const BAR = { left: 0.14, right: 0.14 };
 
 function binom(n: number, k: number) {
   let r = 1;
@@ -72,18 +72,21 @@ export default function Spectrum() {
   const kOf = (q: number) => (2 * Math.PI * q) / NS;
   const dy = ymax * 0.012; // half-height of the clickable area around a bar
 
-  const twoParticle: { x: number; E: number }[] = [];
-  QS.forEach((q) => {
-    const seen = new Set<string>();
-    for (let q1 = 0; q1 < NS; q1++) {
-      const q2 = (((q - q1) % NS) + NS) % NS;
-      const key = `${Math.min(q1, q2)},${Math.max(q1, q2)}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const E = om(m, kOf(q1)) + om(m, kOf(q2));
-      if (E <= ymax) twoParticle.push({ x: kOf(q) + 0.16, E });
-    }
-  });
+  /**
+   * Bar segment [x0, x1] for level i at column q. Levels whose bars would overlap on screen
+   * (exactly degenerate, or closer than a bar's clickable height) split the bar side by side.
+   */
+  const segment = (q: number, i: number): [number, number] => {
+    const lv = levels(q); // sorted by energy
+    let lo = i, hi = i;
+    while (lo > 0 && lv[lo]![0] - lv[lo - 1]![0] < 2 * dy) lo--;
+    while (hi < lv.length - 1 && lv[hi + 1]![0] - lv[hi]![0] < 2 * dy) hi++;
+    const n = hi - lo + 1, at = i - lo, x = kOf(q), w = (BAR.left + BAR.right) / n;
+    // small gaps between segments only, so a split bar spans the same width as a single one
+    const gap = 0.012;
+    return [x - BAR.left + at * w + (at > 0 ? gap : 0), x - BAR.left + (at + 1) * w - (at < n - 1 ? gap : 0)];
+  };
+  const selSeg = selLevel ? segment(selQ, levels(selQ).indexOf(selLevel)) : null;
 
   let e0free = 0;
   for (let q = 0; q < NS; q++) e0free += om(m, kOf(q)) / 2;
@@ -99,7 +102,6 @@ export default function Spectrum() {
             { label: "3", color: numberColor(C, 3) },
             { label: "4+", color: numberColor(C, 4) },
             { label: "one free particle ω(k)", color: C.muted },
-            { label: "○ two free particles", color: C.muted, dot: false },
             ...(showPhys ? [{ label: "one particle with the measured mass", color: C.muted, dashed: true }] : []),
           ]}
         >
@@ -116,17 +118,13 @@ export default function Spectrum() {
             ))}
             <MPlot.OfX y={(k) => om(m, k)} domain={[0, Math.PI]} color={C.muted} weight={1.5} />
             {showPhys && <MPlot.OfX y={(k) => om(gap, k)} domain={[0, Math.PI]} color={C.muted} style="dashed" weight={1.5} />}
-            {twoParticle.map((p, i) => (
-              // Point has a pixel radius, so the marker stays round although x and y scales differ.
-              <Point key={i} x={p.x} y={p.E} svgCircleProps={{ r: 4.5, style: { fill: "none", stroke: C.muted, strokeWidth: 1.3 } }} />
-            ))}
-            {selLevel && (
+            {selLevel && selSeg && (
               <Polygon
                 points={[
-                  [kOf(selQ) - BAR.left - 0.05, selLevel[0] - dy],
-                  [kOf(selQ) + BAR.right + 0.05, selLevel[0] - dy],
-                  [kOf(selQ) + BAR.right + 0.05, selLevel[0] + dy],
-                  [kOf(selQ) - BAR.left - 0.05, selLevel[0] + dy],
+                  [selSeg[0] - 0.03, selLevel[0] - dy],
+                  [selSeg[1] + 0.03, selLevel[0] - dy],
+                  [selSeg[1] + 0.03, selLevel[0] + dy],
+                  [selSeg[0] - 0.03, selLevel[0] + dy],
                 ]}
                 color={C.fg}
                 fillOpacity={0.08}
@@ -135,13 +133,13 @@ export default function Spectrum() {
             )}
             {QS.flatMap((q) =>
               levels(q).map(([E, N, rho], i) => {
-                const x = kOf(q);
+                const [x0, x1] = segment(q, i);
                 const select = () => setSel({ q, i });
                 return (
                   <g key={`${q}-${i}`}>
-                    <Line.Segment point1={[x - BAR.left, E]} point2={[x + BAR.right, E]} color={numberColor(C, N)} weight={4} />
+                    <Line.Segment point1={[x0, E]} point2={[x1, E]} color={numberColor(C, N)} weight={4} />
                     <Polygon
-                      points={[[x - BAR.left, E - dy], [x + BAR.right, E - dy], [x + BAR.right, E + dy], [x - BAR.left, E + dy]]}
+                      points={[[x0, E - dy], [x1, E - dy], [x1, E + dy], [x0, E + dy]]}
                       color="transparent"
                       fillOpacity={0}
                       weight={0}
@@ -149,8 +147,11 @@ export default function Spectrum() {
                         role: "button",
                         tabIndex: 0,
                         "aria-label": `Level at k = ${KLABEL[q]}, energy ${E.toFixed(3)}, ${N.toFixed(2)} bare quanta, spectral weight ${fmtRho(rho)}`,
-                        style: { cursor: "pointer", pointerEvents: "all" },
+                        // No focus outline: Mafs scales the shape non-uniformly, and the browser's ring
+                        // would be stretched across the plot. Focus selects instead, so the selection box shows it.
+                        style: { cursor: "pointer", pointerEvents: "all", outline: "none" },
                         onClick: select,
+                        onFocus: select,
                         onKeyDown: (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), select()),
                       }}
                     />
