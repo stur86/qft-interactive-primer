@@ -254,7 +254,7 @@ What should appear, if the previous section is right? A one-particle level at ea
 - **Two particles form a band.** At each $k$ there are several two-particle levels, one for each way to split $k$ into $k_1+k_2$. In infinite volume they merge into a continuum starting at $2m$, while the one-particle level stays a sharp line. This "isolated line below a continuum" is how particles are identified in any interacting theory, including lattice QCD.
 - **Truncation.** Lower $n_{\max}$. The field's vacuum is not the vacuum of each site's oscillator (the sites are coupled), so it needs many on-site quanta. With too few, levels drift off the curves, worst for small $m$, and even the free theory shows fractional $\langle N\rangle$. :preset[Try it]{m=0.5 lam=0 nmax=4}
 - **Interactions dress the particle.** Turn on $\lambda$. The gap at $k=0$ (the particle's mass) is now larger than $m$, and the dashed curve built from the *measured* mass fits much better: the "mass" in the Lagrangian is not the mass of the particle once interactions are on (:term[mass renormalisation], Chapter 7). Tap the lowest level: it contains about two bare quanta, not one, and the vacuum itself contains some ($\langle N\rangle_0>0$). The physical particle is a cloud of the free field's quanta. :preset[Try it]{m=0.5 lam=12 nmax=12}
-- **But the field still makes one particle.** The spectral weight of a level is the share of $\tilde\varphi_k|0\rangle$, "the field acting on the vacuum", that lands in it; the shares of all levels add up to 1. Even at $\lambda=12$ the lowest level gets $Z\approx0.996$. The rest goes to three-particle levels, and none to two-particle levels: $\varphi\to-\varphi$ is a symmetry, so $\varphi$ only connects the vacuum to states with an odd number of quanta. Chapter 5 relies on this: the field creates the dressed particle, with weight $Z$.
+- **But the field still makes one particle.** The spectral weight of a level is the share of $\tilde\varphi_k|0\rangle$, "the field acting on the vacuum", that lands in it; the shares of all levels add up to 1. Even at $\lambda=12$ the lowest level gets $Z\approx0.996$. The rest goes to three-particle levels, and none to two-particle levels: $\varphi\to-\varphi$ is a symmetry, so $\varphi$ only connects the vacuum to states with an odd number of quanta. [Chapter 5](/chapter/scattering#the-field-makes-one-particle) relies on this: the field creates the dressed particle, with weight $Z$.
 :::
 
 ## Time evolution: where the negative frequencies went
@@ -318,7 +318,7 @@ $$
 \langle0|\varphi(x)|p\rangle = e^{-ip\cdot x} ,
 $$
 
-a Lorentz scalar, as it should be. Read it as "the amplitude for the field at $x$ to absorb a particle of momentum $p$". It is the starting point for scattering amplitudes in Chapter 5.
+a Lorentz scalar, as it should be. Read it as "the amplitude for the field at $x$ to absorb a particle of momentum $p$". It is the starting point for scattering amplitudes in [Chapter 5](/chapter/scattering#the-lsz-formula).
 
 :::applet{#invariant-measure title="Why d³p/2E and not d³p"}
 - In one dimension $p = m\sinh\eta$ and $E = m\cosh\eta$, so $dp = E\,d\eta$ and the invariant measure is $dp/2E = d\eta/2$. A boost adds $\beta$ to every :term[rapidity] $\eta$.

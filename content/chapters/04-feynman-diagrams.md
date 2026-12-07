@@ -235,7 +235,7 @@ $$
 
 Here $\varphi$ is the full Heisenberg field and $|\Omega\rangle$ is the vacuum of the *interacting* theory, its lowest-energy state. It is not the free vacuum $|0\rangle$: the six-site applet showed that it contains free-field quanta.
 
-Why these objects? There are three reasons. The Dyson series produces time-ordered products by itself. The two-point function has a pole at the physical mass, the measured gap of [Chapter 2](/chapter/canonical-quantisation#seeing-particles-in-a-spectrum). And Chapter 5 shows that scattering amplitudes follow from them directly. For a free field, $G(x,y)$ is the Feynman propagator $D_F(x-y)$ of [Chapter 3](/chapter/causality-propagators#time-ordering-and-the-feynman-propagator).
+Why these objects? There are three reasons. The Dyson series produces time-ordered products by itself. The two-point function has a pole at the physical mass, the measured gap of [Chapter 2](/chapter/canonical-quantisation#seeing-particles-in-a-spectrum). And [Chapter 5](/chapter/scattering#the-lsz-formula) shows that scattering amplitudes follow from them directly. For a free field, $G(x,y)$ is the Feynman propagator $D_F(x-y)$ of [Chapter 3](/chapter/causality-propagators#time-ordering-and-the-feynman-propagator).
 
 ### Finding the interacting vacuum
 
@@ -527,7 +527,7 @@ For a connected diagram in $\varphi^4$ theory:
 2. **Vertex:** each vertex gives $-i\lambda$ (or $-ig$ in $\varphi^3$), and momentum is conserved there.
 3. **Loops:** integrate $\displaystyle\int\frac{d^4k}{(2\pi)^4}$ over each momentum not fixed by conservation.
 4. **Symmetry:** divide by $S$.
-5. **External lines:** each external point $x$ joined by a line of momentum $p$ gives a propagator and a factor $e^{-ip\cdot x}$. For scattering, these external propagators are removed, and the diagram is called **amputated** (:term[amputation], Chapter 5).
+5. **External lines:** each external point $x$ joined by a line of momentum $p$ gives a propagator and a factor $e^{-ip\cdot x}$. For scattering, these external propagators are removed, and the diagram is called **amputated** (:term[amputation], [Chapter 5](/chapter/scattering#the-formula)).
 
 How many momentum integrals remain? A connected diagram with $I$ internal lines and $V$ vertices has $I$ momenta and $V$ delta functions. One combination of the deltas is overall momentum conservation, which fixes nothing inside. So the number of free integrals, the number of loops, is
 
@@ -545,7 +545,7 @@ $$
 i\mathcal M = -i\lambda .
 $$
 
-It does not depend on the energies or angles. Chapter 5 turns it into a cross section.
+It does not depend on the energies or angles. [Chapter 5](/chapter/scattering#scattering-in-φ⁴-theory) turns it into a cross section.
 
 **One loop.** The loop on the line from the first-order calculation, in momentum space, is
 
@@ -625,7 +625,7 @@ How many connected tree diagrams are there?
 
 ::feynman[$u$ channel]{nodes="a:-1,0.9 u:0,0.5 c:1,0.9 b:-1,-0.9 w:0,-0.5 d:1,-0.9" edges="a>u:p₁ u>d:p₄ u-w b>w:p₂ w>c:p₃" labels="a:_ b:_ c:_ d:_" height=90}
 :::
-The exchanged momenta squared, $s = (p_1+p_2)^2$, $t = (p_1-p_3)^2$, $u = (p_1-p_4)^2$, are the Mandelstam variables of Chapter 5.
+The exchanged momenta squared, $s = (p_1+p_2)^2$, $t = (p_1-p_3)^2$, $u = (p_1-p_4)^2$, are the Mandelstam variables of [Chapter 5](/chapter/scattering#three-invariants).
 ::::
 :::::
 
@@ -676,4 +676,4 @@ Three ideas to carry forward:
 2. Wick's theorem reduces each free average to a sum over pairings, with a Feynman propagator for each pair. Drawn as pictures, the pairings are Feynman diagrams, and each diagram comes with $1/S$. Vacuum bubbles cancel, and the connected diagrams carry the physics.
 3. The expansion is asymptotic, as the baby integral shows: superb at weak coupling, and never convergent. Loop diagrams contain integrals over all momenta, and some of them are infinite.
 
-**Next (Chapter 5, in preparation):** correlation functions are not yet what an experiment measures. Chapter 5 defines the S-matrix, connects it to amputated, connected correlation functions through the LSZ formula, and turns the tree-level amplitude $i\mathcal M = -i\lambda$ into a cross section.
+**Next ([Chapter 5](/chapter/scattering)):** correlation functions are not yet what an experiment measures. Chapter 5 defines the S-matrix, connects it to amputated, connected correlation functions through the LSZ formula, and turns the tree-level amplitude $i\mathcal M = -i\lambda$ into a cross section.
