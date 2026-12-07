@@ -322,8 +322,8 @@ a Lorentz scalar, as it should be. Read it as "the amplitude for the field at $x
 
 :::applet{#invariant-measure title="Why d³p/2E and not d³p"}
 - In one dimension $p = m\sinh\zeta$ and $E = m\cosh\zeta$, so $dp = E\,d\zeta$ and the invariant measure is $dp/2E = d\zeta/2$. A boost of rapidity $\Delta\zeta$ adds $\Delta\zeta$ to every particle's :term[rapidity] $\zeta$.
-- **Evenly spaced in $p$:** after a boost the dots are no longer evenly spaced in $p$. They bunch on one side and spread on the other. "Uniform in $p$" in one frame is not uniform in another, so $dp$ cannot be the right measure. :preset[Try it]{set=p beta=1}
-- **Evenly spaced in rapidity:** after a boost every gap stays the same in $\zeta$. The whole set slides along the shell as a rigid pattern. That is what "invariant measure" means. :preset[Try it]{set=eta beta=1}
+- **Evenly spaced in $p$:** after a boost the dots are no longer evenly spaced in $p$. They bunch on one side and spread on the other. "Uniform in $p$" in one frame is not uniform in another, so $dp$ cannot be the right measure. :preset[Try it]{set=p boost=1}
+- **Evenly spaced in rapidity:** after a boost every gap stays the same in $\zeta$. The whole set slides along the shell as a rigid pattern. That is what "invariant measure" means. :preset[Try it]{set=zeta boost=1}
 :::
 
 ## Complex fields and antiparticles

@@ -46,7 +46,7 @@ export const applets: Record<string, AppletEntry> = {
   "invariant-measure": {
     component: lazy(() => import("./ch2/InvariantMeasure")),
     blurb: "Boost a set of momentum states along the mass shell: why d³p/2E.",
-    params: ["set", "beta"],
+    params: ["set", "boost"],
   },
   "propagator-map": {
     component: lazy(() => import("./ch3/PropagatorMap")),

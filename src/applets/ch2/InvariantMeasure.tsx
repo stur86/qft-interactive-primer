@@ -7,22 +7,22 @@ const PM = 4.2;
 
 export default function InvariantMeasure() {
   const C = useColors();
-  const [set, setSet] = useState<"p" | "eta">("p");
-  const [beta, setBeta] = useState(0.8);
+  const [set, setSet] = useState<"p" | "zeta">("p");
+  const [boost, setBoost] = useState(0.8);
   usePreset((p) => {
-    if (p.set === "p" || p.set === "eta") setSet(p.set);
-    const b = presetNumber(p, "beta");
-    if (b !== undefined) setBeta(b);
+    if (p.set === "p" || p.set === "zeta") setSet(p.set);
+    const b = presetNumber(p, "boost");
+    if (b !== undefined) setBoost(b);
   });
   // Rapidities of the original set.
   const base = Array.from({ length: 25 }, (_, i) => i - 12).map((i) => (set === "p" ? Math.asinh(0.25 * i) : 0.15 * i));
   const col = set === "p" ? C.secondary : C.accent;
 
-  const near = base.map((e) => e + beta).filter((e) => Math.abs(Math.sinh(e)) < 2.5);
-  const dp: number[] = [], de: number[] = [];
+  const near = base.map((e) => e + boost).filter((e) => Math.abs(Math.sinh(e)) < 2.5);
+  const dp: number[] = [], dz: number[] = [];
   for (let i = 1; i < near.length; i++) {
     dp.push(Math.sinh(near[i]!) - Math.sinh(near[i - 1]!));
-    de.push(near[i]! - near[i - 1]!);
+    dz.push(near[i]! - near[i - 1]!);
   }
   const range = (a: number[]) => (a.length ? `${Math.min(...a).toFixed(2)} – ${Math.max(...a).toFixed(2)}` : "–");
 
@@ -40,7 +40,7 @@ export default function InvariantMeasure() {
                 <Point key={`o${i}`} x={Math.sinh(e)} y={Math.cosh(e)} color={C.muted} opacity={0.45} />
               ))}
               {base.map((e, i) => (
-                <Point key={`b${i}`} x={Math.sinh(e + beta)} y={Math.cosh(e + beta)} color={col} />
+                <Point key={`b${i}`} x={Math.sinh(e + boost)} y={Math.cosh(e + boost)} color={col} />
               ))}
               <Text x={-PM + 0.1} y={PM * 0.75 + 0.7} attach="e" size={12} color={C.muted}>mass shell E² − p² = m²</Text>
             </Mafs>
@@ -53,7 +53,7 @@ export default function InvariantMeasure() {
                 return Math.abs(p) < PM ? <Line.Segment key={`go${i}`} point1={[p, 0]} point2={[p, 1]} color={C.muted} opacity={0.6} weight={1.5} /> : null;
               })}
               {base.map((e, i) => {
-                const p = Math.sinh(e + beta);
+                const p = Math.sinh(e + boost);
                 return Math.abs(p) < PM ? <Line.Segment key={`gb${i}`} point1={[p, 0]} point2={[p, -1]} color={col} weight={2.5} /> : null;
               })}
             </Mafs>
@@ -69,15 +69,15 @@ export default function InvariantMeasure() {
               onChange={setSet}
               options={[
                 { value: "p", label: "p (measure dp)" },
-                { value: "eta", label: "dp/2E (rapidity)" },
+                { value: "zeta", label: "dp/2E (rapidity)" },
               ]}
             />
-            <Slider label="Boost rapidity Δζ" value={beta} onChange={setBeta} min={-1.5} max={1.5} step={0.01} format={(v) => v.toFixed(2)} />
+            <Slider label="Boost rapidity Δζ" value={boost} onChange={setBoost} min={-1.5} max={1.5} step={0.01} format={(v) => v.toFixed(2)} />
           </ControlGroup>
           <Readouts
             items={[
               { label: "Gaps in p (states with |p| < 2.5)", value: range(dp) },
-              { label: "Gaps in rapidity ζ", value: range(de) },
+              { label: "Gaps in rapidity ζ", value: range(dz) },
             ]}
           />
         </>
