@@ -4,6 +4,7 @@
 - The constants and changelog pop-ups now fit on a phone screen.
 - Number answers on phones open the full keyboard, so scientific notation such as `6.6e-22` can be typed.
 - Rapidity is now written $\zeta$ instead of $\eta$, which is the metric. The boost in the Chapter 2 invariant-measure applet is $\Delta\zeta$ instead of $\beta$, which usually means a velocity.
+- Chapter 0, ladder-operator derivation: the second step now says to substitute into $\hat H$, instead of "square and add", which left out the factors $1/2m$ and $m\omega^2/2$.
 
 ## 0.6.0 — 2026-12-07
 

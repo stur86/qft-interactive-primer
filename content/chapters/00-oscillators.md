@@ -264,7 +264,7 @@ Expand $[\hat a,\hat a^\dagger]$. The $[\hat x,\hat x]$ and $[\hat p,\hat p]$ te
 ::::
 
 ::::step{type="choice"}
-Invert the definitions: $\hat x = (\hat a + \hat a^\dagger)/\sqrt{2m\omega}$ and $\hat p = -i\sqrt{m\omega/2}\,(\hat a - \hat a^\dagger)$. Square both and add them to get $\hat H$. Which terms cancel?
+Invert the definitions: $\hat x = (\hat a + \hat a^\dagger)/\sqrt{2m\omega}$ and $\hat p = -i\sqrt{m\omega/2}\,(\hat a - \hat a^\dagger)$. Substitute them into $\hat H = \frac{\hat p^2}{2m} + \tfrac12 m\omega^2\hat x^2$. Which terms cancel?
 
 - [x] The $\hat a^2$ and $\hat a^{\dagger 2}$ terms
 - [ ] The $\hat a\hat a^\dagger$ and $\hat a^\dagger\hat a$ terms
