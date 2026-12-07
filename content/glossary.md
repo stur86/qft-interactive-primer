@@ -13,7 +13,7 @@ Units with $\hbar = c = 1$. Every quantity becomes a power of energy: mass and m
 :::
 
 :::define{#compton-wavelength term="Compton wavelength" see="/chapter/units-spacetime-oscillators#a-mass-is-a-length"}
-The length $\hbar/mc$ (just $1/m$ in natural units) attached to a particle of mass $m$. Below this distance, localising the particle costs enough energy to create new particles.
+The length $\hbar/(mc) = \hbar c/(mc^2)$ (just $1/m$ in natural units) attached to a particle of mass $m$. Below this distance, localising the particle costs enough energy to create new particles.
 :::
 
 :::define{#interval term="Interval" aliases="invariant interval, spacetime interval" see="/chapter/units-spacetime-oscillators#the-invariant-interval"}
@@ -49,7 +49,7 @@ A linear map $x'^\mu = \Lambda^\mu{}_\nu x^\nu$ that keeps the interval fixed: $
 :::
 
 :::define{#rapidity term="Rapidity" see="/chapter/units-spacetime-oscillators#boosts-are-hyperbolic-rotations"}
-The "hyperbolic angle" $\eta$ of a boost, with $v = \tanh\eta$ and $\gamma = \cosh\eta$. Rapidities of boosts along one axis simply add.
+The "hyperbolic angle" $\zeta$ of a boost, with $v = \tanh\zeta$ and $\gamma = \cosh\zeta$. Rapidities of boosts along one axis simply add. This book writes $\zeta$ because $\eta$ is the metric. Particle physicists usually write rapidity as $y$, and use $\eta$ for a different quantity, the pseudorapidity $-\ln\tan(\theta/2)$.
 :::
 
 :::define{#klein-gordon term="Klein–Gordon equation" aliases="Klein-Gordon equation, Klein–Gordon, KG equation" see="/chapter/classical-fields#deriving-it"}

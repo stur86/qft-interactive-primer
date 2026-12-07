@@ -49,7 +49,7 @@ Think of $\hbar$ and $c$ as unit-conversion constants that you apply once, at th
 
 ### A mass is a length
 
-In natural units every mass $m$ comes with a length $1/m$. With units restored this is $\hbar/mc$, the reduced :term[Compton wavelength]. For the electron it is $197.3/0.511 \approx 386$ fm.
+In natural units every mass $m$ comes with a length $1/m$. With units restored this is $\hbar/(mc) = \hbar c/(mc^2)$, the reduced :term[Compton wavelength]. The second form is the practical one: with $\hbar c \approx 197.3$ MeV·fm and the electron's rest energy $mc^2 = 0.511$ MeV, it is $197.3/0.511 \approx 386$ fm.
 
 This length is where QFT becomes necessary. Try to confine an electron to a region of size $\Delta x$. The uncertainty principle gives it a momentum spread $\Delta p \gtrsim 1/\Delta x$, and so an energy spread of the same size. When $\Delta x \lesssim 1/m$, that energy is comparable to $m$. Relativity lets energy turn into mass, so now there is enough energy to create electron–positron pairs. If you probe an electron at distances shorter than its Compton wavelength, you no longer see one electron. You see a state in which the number of particles is not fixed.
 
@@ -124,13 +124,13 @@ Index notation is `numpy.einsum`. The contraction $a^\mu b_\mu = \eta_{\mu\nu}a^
 
 ### Boosts are hyperbolic rotations
 
-A boost with velocity $v$ along $x$ is $t' = \gamma(t - v x)$, $x' = \gamma(x - v t)$, with $\gamma = 1/\sqrt{1-v^2}$. Write $v = \tanh\eta$, where $\eta$ is the :term[rapidity]. Then $\gamma = \cosh\eta$ and $\gamma v = \sinh\eta$, so
+A boost with velocity $v$ along $x$ is $t' = \gamma(t - v x)$, $x' = \gamma(x - v t)$, with $\gamma = 1/\sqrt{1-v^2}$. Write $v = \tanh\zeta$, where $\zeta$ is the :term[rapidity]. Then $\gamma = \cosh\zeta$ and $\gamma v = \sinh\zeta$, so
 
 $$
-\begin{pmatrix} t' \\ x' \end{pmatrix} = \begin{pmatrix} \cosh\eta & -\sinh\eta \\ -\sinh\eta & \cosh\eta \end{pmatrix} \begin{pmatrix} t \\ x \end{pmatrix}.
+\begin{pmatrix} t' \\ x' \end{pmatrix} = \begin{pmatrix} \cosh\zeta & -\sinh\zeta \\ -\sinh\zeta & \cosh\zeta \end{pmatrix} \begin{pmatrix} t \\ x \end{pmatrix}.
 $$
 
-This is a rotation matrix with $\cos, \sin$ replaced by $\cosh, \sinh$. The identity $\cosh^2\eta - \sinh^2\eta = 1$ does the job of $\cos^2+\sin^2=1$: it keeps $t^2 - x^2$ fixed. Rapidities add under successive boosts along the same axis, as angles do. Velocities do not.
+This is a rotation matrix with $\cos, \sin$ replaced by $\cosh, \sinh$. The identity $\cosh^2\zeta - \sinh^2\zeta = 1$ does the job of $\cos^2+\sin^2=1$: it keeps $t^2 - x^2$ fixed. Rapidities add under successive boosts along the same axis, as angles do. Velocities do not.
 
 In general, a :term[Lorentz transformation] is any linear map $x'^\mu = \Lambda^\mu{}_\nu x^\nu$ that keeps the interval fixed. In matrix form:
 
@@ -150,21 +150,21 @@ the spacetime version of $O^{\mathsf T} O = 1$ for rotations.
 :::
 
 :::::exercise{#ch0-boost title="Boosts keep the metric" kind="derivation"}
-Take the $2\times2$ boost $\Lambda$ above, with $c=\cosh\eta$ and $s=\sinh\eta$, and $\eta_{\mu\nu}=\operatorname{diag}(1,-1)$.
+Take the $2\times2$ boost $\Lambda$ above, with $c=\cosh\zeta$ and $s=\sinh\zeta$, and $\eta_{\mu\nu}=\operatorname{diag}(1,-1)$.
 
 ::::step{type="latex" prefix="(\Lambda^{\mathsf T}\eta\Lambda)_{00} =" answer="1"}
 Multiply out the matrices. The top-left entry is $c^2 - s^2$. What number is it?
-::explain[It is $\cosh^2\eta-\sinh^2\eta = 1$. The bottom-right entry is $s^2 - c^2 = -1$ and the off-diagonal entries are $-cs + sc = 0$, so $\Lambda^{\mathsf T}\eta\Lambda = \eta$.]
+::explain[It is $\cosh^2\zeta-\sinh^2\zeta = 1$. The bottom-right entry is $s^2 - c^2 = -1$ and the off-diagonal entries are $-cs + sc = 0$, so $\Lambda^{\mathsf T}\eta\Lambda = \eta$.]
 ::::
 
 ::::step{type="choice"}
-Now apply two boosts in a row, with rapidities $\eta_1$ and $\eta_2$. Using $\cosh(a+b) = \cosh a\cosh b + \sinh a\sinh b$, what is the product?
+Now apply two boosts in a row, with rapidities $\zeta_1$ and $\zeta_2$. Using $\cosh(a+b) = \cosh a\cosh b + \sinh a\sinh b$, what is the product?
 
-- [ ] A boost with rapidity $\eta_1\eta_2$
-- [x] A boost with rapidity $\eta_1+\eta_2$
+- [ ] A boost with rapidity $\zeta_1\zeta_2$
+- [x] A boost with rapidity $\zeta_1+\zeta_2$
 - [ ] Not a boost: it also contains a rotation
 :::explain
-Rapidities add. In terms of velocities this is the relativistic addition law $v = (v_1+v_2)/(1+v_1v_2)$, which you get from $\tanh(\eta_1+\eta_2)$.
+Rapidities add. In terms of velocities this is the relativistic addition law $v = (v_1+v_2)/(1+v_1v_2)$, which you get from $\tanh(\zeta_1+\zeta_2)$.
 :::
 ::::
 :::::
@@ -264,7 +264,7 @@ Expand $[\hat a,\hat a^\dagger]$. The $[\hat x,\hat x]$ and $[\hat p,\hat p]$ te
 ::::
 
 ::::step{type="choice"}
-Invert the definitions: $\hat x = (\hat a + \hat a^\dagger)/\sqrt{2m\omega}$ and $\hat p = -i\sqrt{m\omega/2}\,(\hat a - \hat a^\dagger)$. Square both and add them to get $\hat H$. Which terms cancel?
+Invert the definitions: $\hat x = (\hat a + \hat a^\dagger)/\sqrt{2m\omega}$ and $\hat p = -i\sqrt{m\omega/2}\,(\hat a - \hat a^\dagger)$. Substitute them into $\hat H = \frac{\hat p^2}{2m} + \tfrac12 m\omega^2\hat x^2$. Which terms cancel?
 
 - [x] The $\hat a^2$ and $\hat a^{\dagger 2}$ terms
 - [ ] The $\hat a\hat a^\dagger$ and $\hat a^\dagger\hat a$ terms

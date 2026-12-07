@@ -17,6 +17,7 @@ This repo is an interactive quantum field theory book. The **content** (Markdown
 |---|---|
 | Units | $\hbar = c = 1$; dimensions quoted as powers of energy |
 | Metric | $\eta = \operatorname{diag}(+,-,-,-)$, so $p^2 = E^2 - \mathbf p^2 = m^2$ |
+| Rapidity | $\zeta$, with $v = \tanh\zeta$, $E = m\cosh\zeta$, $p = m\sinh\zeta$ (never $\eta$, which is the metric) |
 | Fourier | $\varphi(\mathbf x) = \int\frac{d^3p}{(2\pi)^3}e^{i\mathbf p\cdot\mathbf x}\tilde\varphi(\mathbf p)$ |
 | Mode expansion | $\varphi = \int\frac{d^3p}{(2\pi)^3}\frac{1}{\sqrt{2E_{\mathbf p}}}\big(a_{\mathbf p}e^{-ip\cdot x} + a^\dagger_{\mathbf p}e^{ip\cdot x}\big)$ |
 | Commutators | $[\varphi(\mathbf x),\pi(\mathbf y)] = i\delta^3$; $[a_{\mathbf p},a^\dagger_{\mathbf q}] = (2\pi)^3\delta^3(\mathbf p-\mathbf q)$ |
