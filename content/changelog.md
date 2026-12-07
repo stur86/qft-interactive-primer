@@ -5,6 +5,7 @@
 - The sidebar groups chapters by part, and the site has an icon.
 - **Faster pages.** Formulas and text are now prepared when the site is built, not in your browser. Each chapter downloads only when you open it, and the next and previous chapters load in the background, so moving between chapters is about three times faster.
 - The baby integral's coupling slider is logarithmic, so small couplings are easy to reach.
+- Long labels on applet buttons (such as "Anti-Feynman" in the contour applet) wrap inside the button instead of spilling out.
 
 ## 0.4.2 — 2026-12-07
 

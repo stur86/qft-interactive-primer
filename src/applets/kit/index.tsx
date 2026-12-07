@@ -120,7 +120,7 @@ export function Segmented<T extends string | number>({
         {options.map((o) => (
           <button
             key={String(o.value)}
-            className={`btn btn-xs join-item flex-1 ${o.value === value ? "btn-primary" : "btn-outline border-base-300"}`}
+            className={`btn btn-xs join-item flex-1 min-w-0 h-auto min-h-6 py-0.5 px-1 whitespace-normal break-words leading-tight ${o.value === value ? "btn-primary" : "btn-outline border-base-300"}`}
             aria-pressed={o.value === value}
             onClick={() => onChange(o.value)}
           >
