@@ -11,7 +11,8 @@ import remarkDirective from "remark-directive";
 import remarkRehype from "remark-rehype";
 import rehypeSlug from "rehype-slug";
 import { visit } from "unist-util-visit";
-import { chapters, glossaryEntries, lookupTerm, pages } from "./index";
+import { chapters, plannedChapters, glossaryEntries, lookupTerm, pages } from "./index";
+import { version } from "../package.json";
 import { remarkBookDirectives } from "../src/markdown/directives";
 import { applets } from "../src/applets/registry";
 import { getEngine, normaliseLatex, checkLatex, parseNumber } from "../src/exercises/check";
@@ -142,5 +143,17 @@ describe("exercises", () => {
   test("steps have a prompt", () => {
     const bad = steps.filter((x) => text(x.s).trim().length < 5);
     expect(bad.map((x) => x.where)).toEqual([]);
+  });
+});
+
+describe("version (rules in CLAUDE.md §7)", () => {
+  const [major, minor] = version.split(".").map(Number) as [number, number, number];
+
+  test("0.x while chapters are still planned, 1.0 or later once all are written", () => {
+    expect(major).toBe(plannedChapters.length > 0 ? 0 : Math.max(1, major));
+  });
+
+  test("before 1.0, the minor version is the number of finished chapters", () => {
+    if (major === 0) expect(minor).toBe(chapters.length);
   });
 });

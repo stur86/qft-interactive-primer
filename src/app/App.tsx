@@ -6,6 +6,7 @@ import { chapters } from "../../content";
 import { useBook, type ThemeSetting } from "./store";
 import { useApplyTheme } from "./theme";
 import { HomePage, ChapterPage, GlossaryPage, BibliographyPage, NotFound } from "./pages";
+import { version } from "../../package.json";
 
 const DRAWER_ID = "nav-drawer";
 
@@ -152,6 +153,9 @@ export function App() {
           <Link href="/" className="font-ui font-semibold lg:hidden truncate">
             QFT primer
           </Link>
+          <span className="badge badge-ghost badge-sm font-mono shrink-0" title={`Version ${version}: 0.x while the book is being written; the minor number counts finished chapters`}>
+            v{version}
+          </span>
           <div className="flex-1" />
           <Link href="/glossary" className="btn btn-ghost btn-sm font-ui hidden sm:inline-flex">
             <BookMarked size={16} /> Glossary
