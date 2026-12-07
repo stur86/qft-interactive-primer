@@ -11,6 +11,7 @@ import home from "./home.md" with { type: "text" };
 import glossary from "./glossary.md" with { type: "text" };
 import bibliography from "./bibliography.md" with { type: "text" };
 import constants from "./constants.md" with { type: "text" };
+import changelog from "./changelog.md" with { type: "text" };
 
 export interface ChapterMeta {
   number: number;
@@ -54,7 +55,7 @@ export const plannedChapters: ChapterMeta[] = [
   { number: 12, slug: "beyond", part: "IV. Outlook", title: "Beyond", short: "Beyond", summary: "Non-abelian gauge theory, the Standard Model, lattice gauge theory and effective field theory." },
 ];
 
-export const pages = { home, bibliography, constants };
+export const pages = { home, bibliography, constants, changelog };
 
 // ---------------------------------------------------------------- glossary
 

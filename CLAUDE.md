@@ -78,13 +78,14 @@ Before considering any change done:
 
 ### Versions
 
-The version lives in `package.json` (`MAJOR.MINOR.PATCH`) and is shown in the header bar. `bun test` checks the first two rules.
+The version lives in `package.json` (`MAJOR.MINOR.PATCH`) and is shown in the header bar. `bun test` checks rules 1, 2 and 6.
 
 1. **0.x until the book is complete.** While any chapter is still planned, MAJOR is 0.
 2. **MINOR counts finished chapters.** Merging a new chapter to `main` sets MINOR to the number of chapters written (Chapters 0–3 → `0.4.0`) and resets PATCH to 0.
 3. **PATCH for everything else readers can see:** corrections, rewrites, new or improved applets, framework and layout changes. Bump it once per merge to `main`. Changes readers cannot see (tests, CI, author docs) do not need a bump.
 4. **1.0.0 when the book is complete:** all 13 chapters (0–12) written and the review pass after Part IV done. After that: MINOR for new material or features, PATCH for fixes, MAJOR only for changes that break links or saved progress.
 5. Bump the version in the same merge as the change, then tag the merge commit: `git tag v0.4.0 && git push origin v0.4.0`.
+6. **Changelog.** Every version bump adds an entry at the top of `content/changelog.md` (`## X.Y.Z — YYYY-MM-DD`, then bullets written for readers, not developers). It opens from the version badge in the header. `bun test` checks that the newest entry is the current version.
 
 ## Bun
 
