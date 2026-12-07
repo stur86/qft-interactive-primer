@@ -73,8 +73,10 @@ function Sidebar({ toc, onConstants }: { toc: TocItem[]; onConstants: () => void
           <span className="block text-xs opacity-70">an interactive primer</span>
         </span>
       </Link>
-      <ul className="menu menu-sm w-full p-0">
-        {chapters.map((c) => (
+      {[...new Set(chapters.map((c) => c.part))].map((part) => (
+      <ul key={part} className="menu menu-sm w-full p-0">
+        <li className="menu-title sidebar-part">Part {part}</li>
+        {chapters.filter((c) => c.part === part).map((c) => (
           <li key={c.slug}>
             <Link href={`/chapter/${c.slug}`} className={current === c.slug ? "menu-active" : ""} onClick={closeDrawer}>
               <span className="chapter-num-sm">{c.number}</span>
@@ -94,6 +96,7 @@ function Sidebar({ toc, onConstants }: { toc: TocItem[]; onConstants: () => void
           </li>
         ))}
       </ul>
+      ))}
       <ul className="menu menu-sm w-full p-0 mt-4 border-t border-base-300 pt-3">
         <li>
           <Link href="/" onClick={closeDrawer}>
