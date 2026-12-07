@@ -1,13 +1,15 @@
 /**
  * Static production build into dist/.
- * The output is a single-page app: host it anywhere that serves index.html
- * for unknown paths (404.html is a copy of index.html for GitHub Pages-style hosts).
+ * The output is a single-page app. Every known route also gets its own copy of
+ * index.html (chapter/<slug>/index.html, …), and 404.html catches the rest, so it
+ * works on static hosts such as GitHub Pages.
  */
 import tailwind from "bun-plugin-tailwind";
 import mdText from "./scripts/md-text-plugin";
 import { rm, copyFile, mkdir, readdir } from "node:fs/promises";
 import type { BunPlugin } from "bun";
 import path from "node:path";
+import { chapters } from "./content";
 
 const outdir = path.join(process.cwd(), "dist");
 await rm(outdir, { recursive: true, force: true });
@@ -56,6 +58,12 @@ const html = await Bun.file(indexPath).text();
 if (!html.includes('<meta charset="UTF-8" />')) throw new Error("build.ts: cannot find <meta charset> in index.html");
 await Bun.write(indexPath, html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta name="base-path" content="${basePath}" />`));
 await copyFile(indexPath, path.join(outdir, "404.html"));
+// A real page for every route, so static hosts answer deep links with 200
+// rather than with the 404.html fallback (which renders, but reports 404).
+for (const route of [...chapters.map((c) => `chapter/${c.slug}`), "glossary", "bibliography"]) {
+  await mkdir(path.join(outdir, route), { recursive: true });
+  await copyFile(indexPath, path.join(outdir, route, "index.html"));
+}
 // GitHub Pages: serve files as they are (no Jekyll processing).
 await Bun.write(path.join(outdir, ".nojekyll"), "");
 await mkdir(path.join(outdir, "fonts"), { recursive: true });
