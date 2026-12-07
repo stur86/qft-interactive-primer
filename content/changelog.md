@@ -1,5 +1,3 @@
-Newest version first. Version numbers: the minor number counts finished chapters; the last number counts corrections and improvements since then.
-
 ## 0.4.2 — 2026-12-07
 
 - **Six-site spectrum:** clicking a level no longer draws a large ring over the plot. Levels at the same or nearly the same energy now share their bar side by side, so none is hidden. The two-particle circles are gone: the colours already show which levels hold two particles.
