@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Route, Switch, Link, useLocation, useRoute } from "wouter";
 import { Menu, Sun, Moon, Monitor, Settings2, BookOpen, BookMarked, Library, Sigma } from "lucide-react";
 import { ConstantsDialog } from "../components/ConstantsDialog";
+import { ChangelogDialog } from "../components/ChangelogDialog";
 import { chapters } from "../../content";
 import { useBook, type ThemeSetting } from "./store";
 import { useApplyTheme } from "./theme";
@@ -141,6 +142,7 @@ export function App() {
   useScrollToHash();
   const [toc, setToc] = useState<TocItem[]>([]);
   const [constantsOpen, setConstantsOpen] = useState(false);
+  const [changelogOpen, setChangelogOpen] = useState(false);
 
   return (
     <div className={`drawer lg:drawer-open`}>
@@ -153,9 +155,14 @@ export function App() {
           <Link href="/" className="font-ui font-semibold lg:hidden truncate">
             QFT primer
           </Link>
-          <span className="badge badge-ghost badge-sm font-mono shrink-0" title={`Version ${version}: 0.x while the book is being written; the minor number counts finished chapters`}>
+          <button
+            className="badge badge-ghost badge-sm font-mono shrink-0 cursor-pointer hover:badge-primary"
+            onClick={() => setChangelogOpen(true)}
+            title={`Version ${version}: what's new. 0.x while the book is being written; the minor number counts finished chapters`}
+            aria-label={`Version ${version}: show what's new`}
+          >
             v{version}
-          </span>
+          </button>
           <div className="flex-1" />
           <Link href="/glossary" className="btn btn-ghost btn-sm font-ui hidden sm:inline-flex">
             <BookMarked size={16} /> Glossary
@@ -181,6 +188,7 @@ export function App() {
         <Sidebar toc={toc} onConstants={() => setConstantsOpen(true)} />
       </div>
       <ConstantsDialog open={constantsOpen} onClose={() => setConstantsOpen(false)} />
+      <ChangelogDialog open={changelogOpen} onClose={() => setChangelogOpen(false)} />
     </div>
   );
 }

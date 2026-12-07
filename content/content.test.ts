@@ -174,4 +174,9 @@ describe("version (rules in CLAUDE.md §7)", () => {
   test("before 1.0, the minor version is the number of finished chapters", () => {
     if (major === 0) expect(minor).toBe(chapters.length);
   });
+
+  test("the changelog's first (newest) entry is the current version", () => {
+    const first = /^## (\d+\.\d+\.\d+)/m.exec(pages.changelog);
+    expect(first?.[1]).toBe(version);
+  });
 });
