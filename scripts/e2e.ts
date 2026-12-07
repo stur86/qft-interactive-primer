@@ -27,7 +27,7 @@ for (const theme of ["light", "dark"] as const) {
       const dialog = page.locator("dialog[open]");
       await dialog.waitFor({ timeout: 5000 }).catch(() => failures.push(`${ch.slug}: applet ${i} did not open`));
       await page.waitForTimeout(1200);
-      const drawn = await dialog.locator("canvas, svg.MafsView, .MafsView svg").count();
+      const drawn = await dialog.locator("canvas, svg.MafsView, .MafsView svg, svg.feynman").count();
       if (!drawn) failures.push(`${ch.slug}: applet ${i} drew nothing`);
       if (shots) await page.screenshot({ path: `${shots}/${theme}-${ch.slug}-applet${i}.png` });
       await page.keyboard.press("Escape");

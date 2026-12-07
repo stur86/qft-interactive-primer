@@ -18,6 +18,7 @@ import { AppletCard } from "../components/AppletCard";
 import { Exercise, Step, Choices, Choice, Hint, Explain, Solution } from "../components/Exercise";
 import { ChapterList } from "../components/ChapterList";
 import { PresetButton } from "../components/PresetButton";
+import { Feynman, Diagrams } from "../components/Feynman";
 
 /** Set inside glossary popups so terms there render as plain text (no nested popups). */
 export const NestedMarkdown = createContext(false);
@@ -55,6 +56,8 @@ const components = {
   "x-solution": Solution,
   "x-chapter-list": ChapterList,
   "x-preset": PresetButton,
+  "x-feynman": Feynman,
+  "x-diagrams": Diagrams,
 } as unknown as Components;
 
 const nestedComponents = { ...components, "x-term": PlainTerm } as unknown as Components;
