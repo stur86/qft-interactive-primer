@@ -44,7 +44,7 @@ export default function BabyIntegral() {
       views={
         <>
           <View
-            label={`How far the series truncated at order N is from the exact Z, at λ = ${lam.toFixed(2)} (log scale)`}
+            label={`How far the series truncated at order N is from the exact Z, at λ = ${lam < 0.1 ? lam.toFixed(3) : lam.toFixed(2)} (log scale)`}
             legend={[
               { label: "error |S_N − Z|", color: C.primary, dot: true },
               { label: "best order", color: C.secondary, dot: true },
@@ -83,7 +83,7 @@ export default function BabyIntegral() {
       controls={
         <>
           <ControlGroup>
-            <Slider label="Coupling λ" value={lam} onChange={setLam} min={0.02} max={1.5} step={0.01} format={(v) => v.toFixed(2)} />
+            <Slider label="Coupling λ (log scale)" value={lam} onChange={setLam} min={0.01} max={1.5} step={0.01} log format={(v) => (v < 0.1 ? v.toFixed(3) : v.toFixed(2))} />
             <Slider label="Order N (terms up to λᴺ)" value={N} onChange={setN} min={0} max={NMAX} step={1} />
           </ControlGroup>
           <Readouts

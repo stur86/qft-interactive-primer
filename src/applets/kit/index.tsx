@@ -74,9 +74,14 @@ interface SliderProps {
   max: number;
   step: number;
   format?: (v: number) => string;
+  /** Logarithmic track: equal distances are equal ratios. `step` is then a step in log10 of the value. */
+  log?: boolean;
 }
 
-export function Slider({ label, value, onChange, min, max, step, format }: SliderProps) {
+export function Slider({ label, value, onChange, min, max, step, format, log }: SliderProps) {
+  const to = (v: number) => (log ? Math.log10(v) : v);
+  // round to 3 significant figures, so log steps give readable values
+  const from = (u: number) => (log ? Number((10 ** u).toPrecision(3)) : u);
   return (
     <label className="flex flex-col gap-1">
       <span className="flex justify-between text-xs opacity-80">
@@ -86,11 +91,12 @@ export function Slider({ label, value, onChange, min, max, step, format }: Slide
       <input
         type="range"
         className="range range-xs range-primary w-full"
-        min={min}
-        max={max}
+        min={to(min)}
+        max={to(max)}
         step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
+        value={to(value)}
+        aria-valuetext={format ? format(value) : String(value)}
+        onChange={(e) => onChange(from(Number(e.target.value)))}
       />
     </label>
   );
