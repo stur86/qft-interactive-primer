@@ -47,7 +47,7 @@ $$
 ::::
 :::::
 
-These are :term[equal-time commutators]: both operators at the same time. Picking a time slice is not manifestly Lorentz invariant, so we must check at the end that nothing frame-dependent has crept in (below, and in Chapter 3).
+These are :term[equal-time commutators]: both operators at the same time. Picking a time slice is not manifestly Lorentz invariant, so we must check at the end that nothing frame-dependent has crept in (below, and in [Chapter 3](/chapter/causality-propagators#microcausality)).
 
 :::key
 Quantising a field means quantising one oscillator-like degree of freedom at every point. The field commutator is the continuum limit of $[x_j,p_k] = i\delta_{jk}$; the $\delta^3$ appears because $\pi$ is a momentum *per unit volume*. There is no new physics beyond ordinary quantum mechanics.
@@ -460,4 +460,4 @@ Three ideas to carry forward:
 2. The vacuum has a divergent zero-point energy, removed by normal ordering because only differences are measured. In the field operator, positive frequencies annihilate and negative frequencies create, so no state has negative energy.
 3. The invariant measure $d^3p/2E$ and the states $|p\rangle = \sqrt{2E}\,a^\dagger|0\rangle$ make everything frame independent, with $\langle0|\varphi(x)|p\rangle = e^{-ip\cdot x}$. A complex field has two kinds of quanta with opposite charge and equal mass: particles and antiparticles.
 
-**Next (Chapter 3, in preparation):** we fixed a time slice to quantise, so is the theory really relativistic? Chapter 3 computes $\langle0|\varphi(x)\varphi(y)|0\rangle$, the amplitude for a particle created at $y$ to be found at $x$. It is nonzero outside the light cone, yet the commutator $[\varphi(x),\varphi(y)]$ vanishes there, so no measurement can signal faster than light. Particle and antiparticle contributions cancel exactly outside the cone: the deeper reason antiparticles must exist.
+**Next ([Chapter 3](/chapter/causality-propagators)):** we fixed a time slice to quantise, so is the theory really relativistic? Chapter 3 computes $\langle0|\varphi(x)\varphi(y)|0\rangle$, the amplitude for a particle created at $y$ to be found at $x$. It is nonzero outside the light cone, yet the commutator $[\varphi(x),\varphi(y)]$ vanishes there, so no measurement can signal faster than light. Particle and antiparticle contributions cancel exactly outside the cone: the deeper reason antiparticles must exist.

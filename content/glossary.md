@@ -195,3 +195,47 @@ One-particle states $|p\rangle = \sqrt{2E_{\mathbf p}}\,a^\dagger_{\mathbf p}|0\
 :::define{#antiparticle term="Antiparticle" aliases="antiparticles" see="/chapter/canonical-quantisation#complex-fields-and-antiparticles"}
 The second kind of quantum of a complex field. It has the same mass and spin as the particle and the opposite charge. A real field's quanta are their own antiparticles.
 :::
+
+:::define{#light-cone term="Light cone" aliases="lightcone" see="/chapter/causality-propagators#what-causal-must-mean"}
+The set of events at zero interval from a given event, $x^2 = t^2 - \mathbf x^2 = 0$: the paths of light signals through it. Inside are its future and past (timelike); outside are the events no signal can connect to it (spacelike).
+:::
+
+:::define{#propagator term="Propagator" aliases="propagators" see="/chapter/causality-propagators#the-amplitude-to-propagate"}
+A two-point function of a field, such as $D(x-y) = \langle0|\varphi(x)\varphi(y)|0\rangle$: the amplitude for a quantum created at $y$ to be found at $x$. The different propagators (retarded, Feynman, …) are Green's functions of the field equation with different boundary conditions.
+:::
+
+:::define{#microcausality term="Microcausality" see="/chapter/causality-propagators#microcausality"}
+The property that local observables at spacelike separation commute, $[\varphi(x),\varphi(y)] = 0$ for $(x-y)^2<0$. It guarantees that no measurement can send a signal faster than light, even though propagation amplitudes are nonzero outside the light cone.
+:::
+
+:::define{#greens-function term="Green's function" aliases="Green function, Green's functions, Green functions" see="/chapter/causality-propagators#greens-functions"}
+The response of a linear equation to a point source: $(\Box+m^2)G(x) = \delta^4(x)$. The response to any source is the convolution $\int G(x-y)J(y)\,d^4y$. The equation alone does not fix $G$: a boundary condition (a contour around the poles) must be chosen.
+:::
+
+:::define{#retarded-propagator term="Retarded propagator" aliases="retarded Green's function, retarded Green function" see="/chapter/causality-propagators#the-retarded-propagator"}
+$D_R(x-y) = \theta(x^0-y^0)\langle0|[\varphi(x),\varphi(y)]|0\rangle$, the Green's function that vanishes before the source acts. It gives the causal response of a field to a source, confined to the source's future light cone.
+:::
+
+:::define{#time-ordering term="Time ordering" aliases="time-ordered product, time-ordered products, time-ordered, T-product" see="/chapter/causality-propagators#why-another-propagator"}
+The operation $T$ that sorts a product of fields so that later times stand to the left: $T\varphi(x)\varphi(y) = \theta(x^0-y^0)\varphi(x)\varphi(y) + \theta(y^0-x^0)\varphi(y)\varphi(x)$. Perturbation theory produces time-ordered products, because interactions act in time order.
+:::
+
+:::define{#feynman-propagator term="Feynman propagator" see="/chapter/causality-propagators#why-another-propagator"}
+$D_F(x-y) = \langle0|T\varphi(x)\varphi(y)|0\rangle$; in momentum space $i/(p^2-m^2+i\epsilon)$. Positive frequencies propagate forward in time and negative frequencies backward. It is the internal line of every Feynman diagram.
+:::
+
+:::define{#i-epsilon-prescription term="iε prescription" aliases="i epsilon prescription, i-epsilon prescription" see="/chapter/causality-propagators#the-iε-prescription"}
+The small imaginary shift in a propagator's denominator, such as $p^2-m^2+i\epsilon$ with $\epsilon\to0^+$. It moves the poles off the real axis and so chooses the integration contour, that is, the boundary condition.
+:::
+
+:::define{#off-shell term="Off shell" aliases="off-shell, virtual particle, virtual particles" see="/chapter/causality-propagators#off-shell"}
+A 4-momentum with $p^2\neq m^2$. Real particles are on shell; the momenta on internal lines of Feynman diagrams (the "virtual particles") generally are not. The static field between two sources is made of quanta with momentum but no energy, far off shell.
+:::
+
+:::define{#wick-rotation term="Wick rotation" see="/chapter/causality-propagators#wick-rotation-a-first-look"}
+Rotating the energy integration contour from the real axis to the imaginary axis, $p^0 = ip^4$ (and time $t = -i\tau$). The Feynman propagator becomes $1/(p_E^2+m^2)$ in Euclidean space, with no poles; this links QFT to statistical mechanics.
+:::
+
+:::define{#yukawa-potential term="Yukawa potential" aliases="Yukawa force" see="/chapter/causality-propagators#forces-from-exchange"}
+The potential $V(r) = -\frac{g^2}{4\pi r}e^{-mr}$ between two static sources that exchange a scalar of mass $m$. Its range is the Compton wavelength $1/m$ of the exchanged particle; for $m=0$ it becomes a $1/r$ potential.
+:::

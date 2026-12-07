@@ -98,7 +98,7 @@ The sign of $s^2$ is the same for all observers, so it sorts pairs of events int
 | lightlike | $s^2=0$ | Only a light signal can connect them. |
 | :term[spacelike] | $s^2<0$ | Nothing can connect them. Observers disagree about which came first. |
 
-The last row matters for quantum theory. If a measurement at one event could affect a measurement at a spacelike-separated event, some observer would see the effect before its cause. So in a relativistic quantum theory, observables at spacelike separation must commute. QFT does this; Chapter 3 shows how.
+The last row matters for quantum theory. If a measurement at one event could affect a measurement at a spacelike-separated event, some observer would see the effect before its cause. So in a relativistic quantum theory, observables at spacelike separation must commute. QFT does this; [Chapter 3](/chapter/causality-propagators#microcausality) shows how.
 
 ### 4-vectors and the metric
 

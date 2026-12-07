@@ -13,8 +13,8 @@ The plan for the whole book, written for this framework: each chapter lists its 
 | I. Free scalar fields | 0 Units, spacetime, oscillators | ✅ |
 | | 1 Classical field theory | ✅ |
 | | 2 Canonical quantisation | ✅ |
-| | 3 Causality and propagators | 🟡 |
-| II. Interactions | 4 Perturbation theory and Feynman diagrams | ⬜ |
+| | 3 Causality and propagators | ✅ |
+| II. Interactions | 4 Perturbation theory and Feynman diagrams | 🟡 |
 | | 5 Scattering | ⬜ |
 | | 6 Path integrals | ⬜ |
 | | 7 Loops and renormalisation | ⬜ |
@@ -53,7 +53,7 @@ Goal of Part I: by its end the reader knows what a quantum field *is*, why its q
 - **Applets:** `spectrum` (precomputed ED), `invariant-measure`.
 - **Milestone:** $[a_{\mathbf p},a^\dagger_{\mathbf q}] = (2\pi)^3\delta^3(\mathbf p-\mathbf q)$ from $[\varphi,\pi] = i\delta^3$.
 
-### 3. Causality and propagators 🟡
+### 3. Causality and propagators ✅
 
 Question of the chapter: we quantised on a time slice, so is the theory really relativistic? And what is the object that will become the line in a Feynman diagram?
 
@@ -68,7 +68,7 @@ Question of the chapter: we quantised on a time slice, so is the theory really r
   8. Forces from exchange: static sources $J$, the Yukawa potential $-\frac{g^2}{4\pi r}e^{-mr}$; range $\sim 1/m$ (pion range, why the weak force is short-ranged, why massless exchange gives $1/r$).
 - **Derivations:** $[\varphi(x),\varphi(y)] = 2i\,\mathrm{Im}\,D$ (choice + latex steps); residues of $\frac{1}{p^2-m^2+i\epsilon}$ at $p^0 = \pm(E - i\epsilon')$ (latex: the residue $\frac{1}{2E}$); $(\Box+m^2)D_F = -i\delta^4$ (choice steps); Fourier transform of $\frac{1}{\mathbf k^2+m^2}$ to the Yukawa potential (latex: the exponent, the prefactor).
 - **Applets**
-  - `propagator-map`: Re D and Im D as heat maps over $(x,t)$ with the light cone drawn, a log-scale slice along a chosen direction, mass slider including $m=0$ (Huygens: support only on the cone). Closed forms via Bessel functions (write a small `besselK1/J1/Y1` module or use a numeric library such as `mathjs`).
+  - `propagator-map`: Re D and Im D as heat maps over $(x,t)$ with the light cone drawn, a log-scale slice along a chosen direction, mass slider including $m=0$ (Huygens: support only on the cone). Closed forms via Bessel functions (`src/applets/kit/bessel.ts`).
   - `contour`: complex $p^0$ plane with the two poles, draggable/selectable contour (retarded, advanced, Feynman, anti-Feynman), and the resulting $G(t)$ plotted for $t>0$ and $t<0$ from the residue formulas.
   - `yukawa` (small): potential and force for adjustable mediator mass, with the $1/r$ Coulomb curve for comparison and markers at the pion and W ranges.
 - **Exercises:** $D$ outside the cone is real (choice); numerical range of the pion-exchange force in fm (number); which prescription vanishes for $t<0$ (choice); sign of $\mathrm{Im}\,D$ for timelike separations (choice); why $[\psi,\psi^\dagger]$ needs both $b$ and $c$ (conceptual choice); $m\to0$ limit of the Yukawa potential (latex).
@@ -81,7 +81,7 @@ Question of the chapter: we quantised on a time slice, so is the theory really r
 
 Goal of Part II: compute something measurable (a cross section, a decay rate) and understand why loops need renormalisation.
 
-### 4. Perturbation theory and Feynman diagrams ⬜
+### 4. Perturbation theory and Feynman diagrams 🟡
 
 - **Sections:** $\varphi^4$ and $\varphi^3$ theories; what interactions do to modes (anharmonic coupling, the six-site spectrum with $\lambda\neq0$ revisited); interaction picture and the Dyson series; time-ordered correlators and why they are what we compute; Wick's theorem (contractions = $D_F$); Feynman rules in position space, then momentum space (vertices, propagators, momentum conservation, loop integrals); symmetry factors; vacuum bubbles and why they cancel; connected diagrams.
 - **Teaching device:** the "baby problem" first — the zero-dimensional integral $Z(\lambda) = \int d\varphi\, e^{-\frac12\varphi^2 - \frac{\lambda}{4!}\varphi^4}$, whose perturbation series is counted by the same diagrams with the same symmetry factors.
@@ -197,7 +197,7 @@ A shorter survey chapter; the reader chooses what to follow up.
 ## Cross-cutting work
 
 - **Numerics:** numeric-2 throughout. Planned uses: `ifft` for mode sums (done in Ch. 1) and the split-operator Dirac evolution (Ch. 9); `eighTridiagonal`/`eigh` for lattice normal modes (done in Ch. 0) and small exact diagonalisations; `defaultRng` for all Monte Carlo (Ch. 5, 6, 8, 12), seeded so runs are reproducible; `ode.dopri` for classical field or particle trajectories where no closed form exists (e.g. kink solutions, Ch. 8); `interpolate.spline` for smooth curves from precomputed data.
-- **Applet infrastructure for Part II:** a Web Worker helper in `src/applets/kit` for Monte Carlo applets (Ch. 6, 7, 8, 12), and a small special-functions module (Bessel functions for Ch. 3; numeric-2 does not provide them).
+- **Applet infrastructure for Part II:** a Web Worker helper in `src/applets/kit` for Monte Carlo applets (Ch. 6, 7, 8, 12). Special functions numeric-2 lacks live in the kit (`bessel.ts`: $J_1$, $Y_1$, $I_1$, $K_1$, done for Ch. 3).
 - **Precomputed data:** keep generator scripts in `scripts/data/` (e.g. regenerate `spectra.json` for Ch. 2).
 - **Glossary growth:** about 10 new entries per chapter, each linked to its section.
 - **Review pass after each Part:** reread the Part with *Fill in derivations* on to check that it reads as continuous text, and check that every forward reference ("Chapter N shows…") still matches the plan.

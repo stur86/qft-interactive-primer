@@ -23,6 +23,7 @@ This repo is an interactive quantum field theory book. The **content** (Markdown
 | States | $\lvert p\rangle = \sqrt{2E_{\mathbf p}}\,a^\dagger_{\mathbf p}\lvert0\rangle$, $\langle p\vert q\rangle = 2E(2\pi)^3\delta^3$ |
 | Complex field | $\psi$ has $b$ (particle) and $c$ (antiparticle); $j^\mu = i(\psi^*\partial^\mu\psi - \psi\partial^\mu\psi^*)$, positive for positive frequency |
 | Propagators | $D(x-y) = \langle0\vert\varphi(x)\varphi(y)\vert0\rangle$; $D_F = \int\frac{d^4p}{(2\pi)^4}\frac{i\,e^{-ip\cdot x}}{p^2-m^2+i\epsilon}$, $(\Box+m^2)D_F = -i\delta^4$; $D_R = \theta(x^0)\langle[\varphi(x),\varphi(0)]\rangle$ |
+| Wick rotation | $p^0 = ip^4_E$, $t = -i\tau$, so $p^2 = -p_E^2$ and $\int\frac{d^4p}{(2\pi)^4}\frac{i}{p^2-m^2+i\epsilon} \to \int\frac{d^4p_E}{(2\pi)^4}\frac{1}{p_E^2+m^2}$ |
 | Interactions | $\mathcal L \supset -\frac{\lambda}{4!}\varphi^4$, $-\frac{g}{3!}\varphi^3$; source coupling $\mathcal L \supset J\varphi$ |
 | Fermions (Ch. 9+) | Weyl basis for $\gamma^\mu$, $\{\gamma^\mu,\gamma^\nu\} = 2\eta^{\mu\nu}$, $\bar\psi = \psi^\dagger\gamma^0$ |
 

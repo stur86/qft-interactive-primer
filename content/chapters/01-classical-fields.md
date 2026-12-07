@@ -351,7 +351,7 @@ The cause is simple. A packet of width $\sigma$ contains wavenumbers spread by $
 
 ### What actually limits the speed?
 
-Group velocity is meaningful only for a narrow band of wavenumbers. A sharp signal, such as the front of the pulse above, contains all wavenumbers, and its edge is set by the largest ones. At large $k$, $\omega/k \to 1$ whatever the mass, so **the front of any disturbance moves at exactly the speed of light**. Chapter 3 proves the rigorous version: the field at a point is unaffected by anything outside its past light cone, and field operators at spacelike separation commute.
+Group velocity is meaningful only for a narrow band of wavenumbers. A sharp signal, such as the front of the pulse above, contains all wavenumbers, and its edge is set by the largest ones. At large $k$, $\omega/k \to 1$ whatever the mass, so **the front of any disturbance moves at exactly the speed of light**. [Chapter 3](/chapter/causality-propagators#the-retarded-propagator) proves the rigorous version: the field at a point is unaffected by anything outside its past light cone, and field operators at spacelike separation commute.
 
 :::aside{title="On the lattice"}
 The lattice is not exactly causal. Each mass is coupled to its neighbours at every instant, so a kick reaches every site at once, with an amplitude that falls off faster than exponentially outside the "lattice light cone". Exact causality is a property of the continuum.
