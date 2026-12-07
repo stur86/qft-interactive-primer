@@ -15,8 +15,8 @@ The plan for the whole book, written for this framework: each chapter lists its 
 | | 2 Canonical quantisation | ✅ |
 | | 3 Causality and propagators | ✅ |
 | II. Interactions | 4 Perturbation theory and Feynman diagrams | ✅ |
-| | 5 Scattering | 🟡 |
-| | 6 Path integrals | ⬜ |
+| | 5 Scattering | ✅ |
+| | 6 Path integrals | 🟡 |
 | | 7 Loops and renormalisation | ⬜ |
 | | 8 Symmetries and their breaking | ⬜ |
 | III. Spin and gauge fields | 9 Fermions | ⬜ |
@@ -93,10 +93,10 @@ Goal of Part II: compute something measurable (a cross section, a decay rate) an
 - **Glossary:** interaction picture, Dyson series, time-ordered product, Wick contraction, Feynman diagram, vertex, symmetry factor, vacuum bubble, connected diagram, tree level, loop.
 - **Milestone:** derive the $\varphi^4$ Feynman rules and a symmetry factor by hand, and check it with the applet.
 
-### 5. Scattering 🟡
+### 5. Scattering ✅
 
 - **Sections:** what an experiment measures; in/out states and the S-matrix; $S = 1 + iT$ and $\mathcal M$; LSZ reduction (stated with a careful motivation from $\langle0|\varphi|p\rangle = e^{-ip\cdot x}$, not proved in full generality); Mandelstam variables; phase space, decay rates and cross sections; $2\to2$ in $\varphi^4$ and $\varphi^3$; a first look at what loops will do.
-- **Derivations:** two-body phase space $\int d\Pi_2 = \frac{|\mathbf p|}{8\pi E_{\rm cm}}\frac{d\Omega}{4\pi}$ (latex steps); $\Gamma$ for $\varphi\to\chi\chi$ (latex); $d\sigma/d\Omega = \frac{\lambda^2}{64\pi^2 s}$ (latex).
+- **Derivations:** two-body phase space $\int d\Pi_2 = \frac{|\mathbf p|}{4\pi E_{\rm cm}}\int\frac{d\Omega}{4\pi}$ ($=1/8\pi$ for massless particles) (latex steps); $\Gamma$ for $\varphi\to\chi\chi$ (latex); $d\sigma/d\Omega = \frac{\lambda^2}{64\pi^2 s}$ (latex).
 - **Applets:**
   - `phase-space-mc`: Monte Carlo integration of 2- and 3-body phase space in the browser; running estimate vs exact value, error bar shrinking like $1/\sqrt N$; histogram of an invariant mass (Dalitz-plot view for 3 bodies).
   - `mandelstam`: $2\to2$ kinematics; drag the scattering angle and energy, see $s,t,u$ with $s+t+u = \sum m^2$ and the physical region.
@@ -104,7 +104,7 @@ Goal of Part II: compute something measurable (a cross section, a decay rate) an
 - **Glossary:** S-matrix, scattering amplitude, LSZ reduction, cross section, decay rate, phase space, Mandelstam variables.
 - **Milestone:** tree-level $2\to2$ cross section in $\varphi^4$.
 
-### 6. Path integrals ⬜
+### 6. Path integrals 🟡
 
 - **Sections:** the QM path integral from time slicing; the classical limit (stationary phase); Euclidean time, $e^{-S_E}$ as a probability, and the link to statistical mechanics; the ground state from long Euclidean time; fields: the generating functional $Z[J]$, the free $Z[J] = Z[0]\,e^{-\frac12\int J D J}$, propagator from the Gaussian integral; correlators as derivatives of $Z[J]$; perturbation theory again, now from the path integral (same diagrams as Chapter 4).
 - **Derivations:** Gaussian integral with a source (latex: completing the square); $\langle x(\tau)x(0)\rangle$ for the Euclidean oscillator, $\frac{1}{2\omega}e^{-\omega|\tau|}$ (latex); $\delta^2 Z/\delta J\delta J$ gives $D$ (choice).

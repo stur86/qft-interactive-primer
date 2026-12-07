@@ -73,4 +73,14 @@ export const applets: Record<string, AppletEntry> = {
     blurb: "Every Wick contraction of a few fields, grouped into Feynman diagrams with their symmetry factors.",
     params: ["theory", "n", "k", "show"],
   },
+  mandelstam: {
+    component: lazy(() => import("./ch5/Mandelstam")),
+    blurb: "Two-to-two kinematics: s, t and u, the physical region, and the angular dependence of the amplitude.",
+    params: ["rs", "theta", "theory"],
+  },
+  "phase-space-mc": {
+    component: lazy(() => import("./ch5/PhaseSpaceMC")),
+    blurb: "Three-body phase space by Monte Carlo on the Dalitz plane, with its error bar and an invariant-mass histogram.",
+    params: ["N", "m", "me", "mr"],
+  },
 };

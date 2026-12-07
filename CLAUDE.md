@@ -25,6 +25,7 @@ This repo is an interactive quantum field theory book. The **content** (Markdown
 | Propagators | $D(x-y) = \langle0\vert\varphi(x)\varphi(y)\vert0\rangle$; $D_F = \int\frac{d^4p}{(2\pi)^4}\frac{i\,e^{-ip\cdot x}}{p^2-m^2+i\epsilon}$, $(\Box+m^2)D_F = -i\delta^4$; $D_R = \theta(x^0)\langle[\varphi(x),\varphi(0)]\rangle$ |
 | Wick rotation | $p^0 = ip^4_E$, $t = -i\tau$, so $p^2 = -p_E^2$ and $\int\frac{d^4p}{(2\pi)^4}\frac{i}{p^2-m^2+i\epsilon} \to \int\frac{d^4p_E}{(2\pi)^4}\frac{1}{p_E^2+m^2}$ |
 | Interactions | $\mathcal L \supset -\frac{\lambda}{4!}\varphi^4$, $-\frac{g}{3!}\varphi^3$; source coupling $\mathcal L \supset J\varphi$ |
+| S-matrix (Ch. 5+) | $S = 1 + iT$, $\langle f\vert iT\vert i\rangle = (2\pi)^4\delta^4(P_i-P_f)\,i\mathcal M$; $s = (p_1+p_2)^2$, $t = (p_1-p_3)^2$, $u = (p_1-p_4)^2$ for $p_1p_2\to p_3p_4$ |
 | Fermions (Ch. 9+) | Weyl basis for $\gamma^\mu$, $\{\gamma^\mu,\gamma^\nu\} = 2\eta^{\mu\nu}$, $\bar\psi = \psi^\dagger\gamma^0$ |
 
 If a chapter needs a new convention, add it to this table in the same change.

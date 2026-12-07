@@ -200,6 +200,9 @@ export function layoutDiagram(nExt: number, nVert: number, edges: [number, numbe
 
 const LOOP_R = 0.32;
 
+/** Control-point offset of the k-th parallel line from the middle one, per unit of the line's length. */
+const ARC_BEND = 0.75;
+
 export function FeynmanDiagram({
   graph,
   height = 110,
@@ -254,11 +257,70 @@ export function FeynmanDiagram({
   const pts: [number, number][] = graph.nodes.map((n) => [n.x, n.y]);
   for (const [id, dirs] of loopDirs) {
     const n = byId.get(id)!;
-    for (const a of dirs) pts.push([n.x + 2 * LOOP_R * Math.cos(a), n.y + 2 * LOOP_R * Math.sin(a)]);
+    for (const a of dirs) {
+      const cx = n.x + LOOP_R * Math.cos(a), cy = n.y + LOOP_R * Math.sin(a);
+      pts.push([cx - LOOP_R, cy - LOOP_R], [cx + LOOP_R, cy + LOOP_R]);
+    }
   }
-  const pad = 0.42;
-  const x0 = Math.min(...pts.map((p) => p[0])) - pad, x1 = Math.max(...pts.map((p) => p[0])) + pad;
-  const y0 = Math.min(...pts.map((p) => p[1])) - pad, y1 = Math.max(...pts.map((p) => p[1])) + pad;
+  // vertex labels: in the freest direction around the vertex (below on ties)
+  const labelDirs = new Map<string, number>();
+  for (const n of graph.nodes) {
+    if (!n.label || isExt(n.id)) continue;
+    const taken = [
+      ...graph.edges
+        .filter((e) => (e.a === n.id) !== (e.b === n.id))
+        .map((e) => {
+          const o = byId.get(e.a === n.id ? e.b : e.a)!;
+          return Math.atan2(o.y - n.y, o.x - n.x);
+        }),
+      ...(loopDirs.get(n.id) ?? []),
+    ];
+    let la = -Math.PI / 2, bestScore = -1;
+    for (let s = 0; s < 72; s++) {
+      const a = (s * Math.PI) / 36;
+      const d = taken.length ? Math.min(...taken.map((t) => Math.abs(Math.atan2(Math.sin(a - t), Math.cos(a - t))))) : Math.PI;
+      const score = d - 0.01 * Math.sin(a);
+      if (score > bestScore + 1e-9) (bestScore = score, la = a);
+    }
+    labelDirs.set(n.id, la);
+  }
+  // label boxes, in units: centre and half-size (text sizes are in px, so divide by the scale)
+  const boxes: { x: number; y: number; hw: number; hh: number }[] = [];
+  const textHalfWidth = (t: string) => (3.6 * [...t].length + 3) / scale;
+  for (const [id, a] of labelDirs) {
+    const n = byId.get(id)!;
+    boxes.push({ x: n.x + (15 / scale) * Math.cos(a), y: n.y + (15 / scale) * Math.sin(a), hw: textHalfWidth(n.label!), hh: 10 / scale });
+  }
+  for (const n of graph.nodes) {
+    if (!isExt(n.id)) continue;
+    const text = n.label ?? prettyLabel(n.id);
+    if (!text) continue;
+    const e = graph.edges.find((g) => g.a === n.id || g.b === n.id)!;
+    const o = byId.get(e.a === n.id ? e.b : e.a)!;
+    const ux = n.x - o.x, uy = n.y - o.y, ul = Math.hypot(ux, uy) || 1;
+    boxes.push({ x: n.x + ((13 / scale) * ux) / ul, y: n.y + ((13 / scale) * uy) / ul, hw: textHalfWidth(text) + 1 / scale, hh: 10 / scale });
+  }
+  // and the bulge of parallel lines: a quadratic curve peaks halfway to its control point
+  const pairs = new Map<string, DEdge[]>();
+  for (const e of graph.edges) {
+    if (e.a === e.b) continue;
+    const k = e.a < e.b ? `${e.a}|${e.b}` : `${e.b}|${e.a}`;
+    pairs.set(k, [...(pairs.get(k) ?? []), e]);
+  }
+  for (const es of pairs.values()) {
+    if (es.length < 2) continue;
+    const A = byId.get(es[0]!.a)!, B = byId.get(es[0]!.b)!;
+    const dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1;
+    const bulge = (((es.length - 1) / 2) * ARC_BEND * L) / 2;
+    const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    for (const sgn of [1, -1]) pts.push([mx - (dy / L) * bulge * sgn, my + (dx / L) * bulge * sgn]);
+  }
+  // lines get a fixed margin; labels must fit whole, with a few px to spare
+  const pad = 0.42, m = 3 / scale;
+  const x0 = Math.min(...pts.map((p) => p[0] - pad), ...boxes.map((b) => b.x - b.hw - m));
+  const x1 = Math.max(...pts.map((p) => p[0] + pad), ...boxes.map((b) => b.x + b.hw + m));
+  const y0 = Math.min(...pts.map((p) => p[1] - pad), ...boxes.map((b) => b.y - b.hh - m));
+  const y1 = Math.max(...pts.map((p) => p[1] + pad), ...boxes.map((b) => b.y + b.hh + m));
   const W = (x1 - x0) * scale, Hh = (y1 - y0) * scale;
   const X = (x: number) => (x - x0) * scale, Y = (y: number) => (y1 - y) * scale; // y up
 
@@ -278,7 +340,7 @@ export function FeynmanDiagram({
       // orient the bend relative to a fixed order of the pair, so arcs fan symmetrically
       const [P, Q] = e.a < e.b ? [A, B] : [B, A];
       const dx = X(Q.x) - X(P.x), dy = Y(Q.y) - Y(P.y), L = Math.hypot(dx, dy) || 1;
-      const bend = (i - (es.length - 1) / 2) * 0.75 * L;
+      const bend = (i - (es.length - 1) / 2) * ARC_BEND * L;
       const mx = (X(P.x) + X(Q.x)) / 2 - (dy / L) * bend, my = (Y(P.y) + Y(Q.y)) / 2 + (dx / L) * bend;
       const d = `M ${X(A.x)} ${Y(A.y)} Q ${mx} ${my} ${X(B.x)} ${Y(B.y)}`;
       paths.push(<path key={key++} d={d} fill="none" stroke="currentColor" strokeWidth={1.8} />);
@@ -338,25 +400,7 @@ export function FeynmanDiagram({
             </text>
           );
         }
-        let la = -Math.PI / 2; // default: below
-        if (n.label) {
-          const taken = [
-            ...graph.edges
-              .filter((e) => (e.a === n.id) !== (e.b === n.id))
-              .map((e) => {
-                const o = byId.get(e.a === n.id ? e.b : e.a)!;
-                return Math.atan2(o.y - n.y, o.x - n.x);
-              }),
-            ...(loopDirs.get(n.id) ?? []),
-          ];
-          let bestScore = -1;
-          for (let s = 0; s < 72; s++) {
-            const a = (s * Math.PI) / 36;
-            const d = taken.length ? Math.min(...taken.map((t) => Math.abs(Math.atan2(Math.sin(a - t), Math.cos(a - t))))) : Math.PI;
-            const score = d - 0.01 * Math.sin(a); // prefer below on ties
-            if (score > bestScore + 1e-9) (bestScore = score, la = a);
-          }
-        }
+        const la = labelDirs.get(n.id) ?? -Math.PI / 2;
         return (
           <g key={n.id}>
             <circle cx={X(n.x)} cy={Y(n.y)} r={4} fill="currentColor" />

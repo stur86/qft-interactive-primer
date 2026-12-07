@@ -1,3 +1,10 @@
+## 0.6.0 — 2026-12-07
+
+- **Chapter 5: Scattering.** From the S-matrix and the LSZ formula to the first numbers an experiment can check: a decay rate, and the tree-level cross section of $\varphi^4$ theory. It also covers the Mandelstam variables, phase space, the Dalitz plot, resonances and a first look at loops.
+- Two new applets: **Mandelstam variables**, with the physical region and the angular dependence of the amplitude, and **three-body phase space by Monte Carlo**, with a Dalitz plot, a running error bar and an invariant-mass histogram.
+- Chapters 2 and 4 now link forward to the sections of Chapter 5 they mention.
+- Feynman diagrams are no longer cut off at the edges: curved lines, loops and labels all fit inside the figure.
+
 ## 0.5.0 — 2026-12-07
 
 - **Chapter 4: Perturbation theory and Feynman diagrams**, the first chapter of Part II. It covers interacting fields, a zero-dimensional "baby" field theory, the interaction picture and the Dyson series, Wick's theorem, Feynman diagrams and their symmetry factors, vacuum bubbles, and the Feynman rules in momentum space.

@@ -12,6 +12,7 @@ import ch01 from "./chapters/01-classical-fields.md";
 import ch02 from "./chapters/02-canonical-quantisation.md";
 import ch03 from "./chapters/03-causality-propagators.md";
 import ch04 from "./chapters/04-feynman-diagrams.md";
+import ch05 from "./chapters/05-scattering.md";
 import home from "./home.md";
 import glossary from "./glossary.md";
 import bibliography from "./bibliography.md";
@@ -36,7 +37,7 @@ export interface SiteGlossaryEntry extends GlossaryEntry {
 }
 
 // The .md typings say "string" (the raw text, as tests see it); in the bundle they are compiled.
-const compiled = [ch00, ch01, ch02, ch03, ch04] as unknown as CompiledChapter[];
+const compiled = [ch00, ch01, ch02, ch03, ch04, ch05] as unknown as CompiledChapter[];
 
 export const chapters: ChapterInfo[] = compiled
   .map((c) => ({ ...c.meta, exercises: c.exercises }))

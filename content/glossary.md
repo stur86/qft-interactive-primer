@@ -289,5 +289,61 @@ A diagram in which every point is linked to every other by lines. Scattering is 
 :::
 
 :::define{#amputation term="Amputation" aliases="amputated" see="/chapter/feynman-diagrams#the-rules"}
-Removing the propagators on the external lines of a diagram. Scattering amplitudes are built from amputated diagrams (Chapter 5).
+Removing the propagators on the external lines of a diagram. By the LSZ formula, scattering amplitudes are the sum of connected, amputated diagrams ([Chapter 5](/chapter/scattering#the-formula)).
+:::
+
+:::define{#decay-rate term="Decay rate" aliases="decay rates, width, decay width, lifetime" see="/chapter/scattering#counting-events"}
+The probability per unit time that an unstable particle decays, $\Gamma$; its lifetime is $\tau = 1/\Gamma$. It is an energy in natural units, and also the width of the particle's resonance peak. At rest, $\Gamma = \frac{1}{2M}\int d\Pi_n|\mathcal M|^2$.
+:::
+
+:::define{#cross-section term="Cross section" aliases="cross sections, differential cross section" see="/chapter/scattering#counting-events"}
+The scattering probability expressed as an area: events per second = $\sigma$ × flux × number of targets. Measured in barns ($10^{-28}$ m²); $d\sigma/d\Omega$ gives the distribution in angle. Computed as $|\mathcal M|^2$ integrated over phase space, divided by the flux factor.
+:::
+
+:::define{#in-out-states term="In and out states" aliases="in state, out state, in-states, out-states, asymptotic states" see="/chapter/scattering#in-and-out"}
+States that look like free particles with given momenta in the far past (in) or the far future (out), when the particles are far apart. Their overlap is the S-matrix element of a process.
+:::
+
+:::define{#s-matrix term="S-matrix" aliases="S matrix, scattering matrix, T-matrix" see="/chapter/scattering#in-and-out"}
+The operator whose matrix elements $\langle f|S|i\rangle$ are the amplitudes for an initial state to become a final state; roughly the time evolution from $t=-\infty$ to $+\infty$. It is unitary. Writing $S = 1 + iT$ separates the part where nothing happens.
+:::
+
+:::define{#scattering-amplitude term="Scattering amplitude" aliases="amplitude, matrix element, invariant amplitude" see="/chapter/scattering#taking-out-the-trivial-part"}
+$\mathcal M$, defined by $\langle f|iT|i\rangle = (2\pi)^4\delta^4(P_i-P_f)\,i\mathcal M$. A Lorentz-invariant function of the momenta that holds all the dynamics of a process; rates are $|\mathcal M|^2$ integrated over phase space.
+:::
+
+:::define{#field-strength-renormalisation term="Field-strength renormalisation" aliases="field strength renormalisation, wave-function renormalisation" see="/chapter/scattering#the-field-makes-one-particle"}
+The factor $Z$ in $\langle\Omega|\varphi(x)|p\rangle = \sqrt Z\,e^{-ip\cdot x}$: the probability that the field, acting on the vacuum, makes exactly one particle. It is the residue of the two-point function's pole, $Z = 1$ for a free field, and $Z<1$ with interactions.
+:::
+
+:::define{#lsz-reduction term="LSZ reduction" aliases="LSZ formula, LSZ" see="/chapter/scattering#the-formula"}
+The formula (Lehmann, Symanzik, Zimmermann) that extracts S-matrix elements from correlation functions: Fourier transform, and keep the coefficient of the poles of the external particles. In diagrams: sum the connected, amputated diagrams with on-shell external momenta.
+:::
+
+:::define{#mandelstam-variables term="Mandelstam variables" aliases="Mandelstam variable" see="/chapter/scattering#three-invariants"}
+For $p_1+p_2\to p_3+p_4$: $s = (p_1+p_2)^2$, $t = (p_1-p_3)^2$, $u = (p_1-p_4)^2$. They are Lorentz invariant, $\sqrt s$ is the centre-of-mass energy, and $s+t+u$ equals the sum of the four masses squared.
+:::
+
+:::define{#centre-of-mass-frame term="Centre-of-mass frame" aliases="CM frame, centre of mass frame, center-of-mass frame" see="/chapter/scattering#three-invariants"}
+The frame in which the total momentum of the colliding particles is zero. Its total energy is $\sqrt s$, and in $2\to2$ scattering all the particles have momenta of equal size there when the masses are equal.
+:::
+
+:::define{#resonance term="Resonance" aliases="resonances, Breit–Wigner, Breit-Wigner" see="/chapter/scattering#width-and-resonances"}
+A peak in a cross section at the mass of an unstable particle that can be formed in the collision. Its propagator near the pole is $i/(s-M^2+iM\Gamma)$, so the peak has width $\Gamma$, the particle's decay rate.
+:::
+
+:::define{#phase-space term="Phase space" aliases="Lorentz-invariant phase space, phase-space integral" see="/chapter/scattering#from-amplitude-to-probability"}
+The measure for summing over final states, $d\Pi_n = \prod\frac{d^3p_f}{(2\pi)^32E_f}(2\pi)^4\delta^4(P-\sum p_f)$: every momentum, with energy and momentum conserved. Lorentz invariant. For two bodies, $\int d\Pi_2 = \frac{|\mathbf p|}{4\pi\sqrt s}\int\frac{d\Omega}{4\pi}$.
+:::
+
+:::define{#invariant-mass term="Invariant mass" aliases="invariant masses" see="/chapter/scattering#three-bodies-and-the-dalitz-plot"}
+The mass of a group of particles taken together, $m_{12}^2 = (p_1+p_2)^2$, the same in every frame. If the two came from the decay of one particle, $m_{12}$ equals that particle's mass, so resonances show up as peaks in invariant-mass histograms.
+:::
+
+:::define{#dalitz-plot term="Dalitz plot" aliases="Dalitz plots, Dalitz region" see="/chapter/scattering#three-bodies-and-the-dalitz-plot"}
+A scatter plot of three-body decays in the invariant masses $m_{12}^2$ and $m_{23}^2$. Phase space is flat in these variables, so a constant $|\mathcal M|^2$ fills the allowed region uniformly, and any structure (such as a resonance band) is dynamics.
+:::
+
+:::define{#monte-carlo-integration term="Monte Carlo integration" aliases="Monte Carlo, MC integration" see="/chapter/scattering#three-bodies-and-the-dalitz-plot"}
+Estimating an integral as the average of the integrand at random points. The statistical error falls like $1/\sqrt N$ in any number of dimensions, which makes it the standard tool for many-particle phase space.
 :::
