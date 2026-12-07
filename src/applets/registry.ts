@@ -39,4 +39,16 @@ export const applets: Record<string, AppletEntry> = {
     component: lazy(() => import("./ch2/InvariantMeasure")),
     blurb: "Boost a set of momentum states along the mass shell: why d³p/2E.",
   },
+  "propagator-map": {
+    component: lazy(() => import("./ch3/PropagatorMap")),
+    blurb: "The amplitude ⟨0|φ(x)φ(0)|0⟩ over spacetime: nonzero outside the light cone, but its imaginary part is not.",
+  },
+  contour: {
+    component: lazy(() => import("./ch3/Contour")),
+    blurb: "Route a contour around two poles and see which Green's function you get: retarded, advanced or Feynman.",
+  },
+  yukawa: {
+    component: lazy(() => import("./ch3/Yukawa")),
+    blurb: "The force from exchanging a massive particle: range against mediator mass, from photons to W bosons.",
+  },
 };
