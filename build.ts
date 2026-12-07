@@ -5,7 +5,7 @@
  * works on static hosts such as GitHub Pages.
  */
 import tailwind from "bun-plugin-tailwind";
-import mdText from "./scripts/md-text-plugin";
+import mdPlugin from "./scripts/md-plugin";
 import { rm, copyFile, mkdir, readdir } from "node:fs/promises";
 import type { BunPlugin } from "bun";
 import path from "node:path";
@@ -33,7 +33,7 @@ const externalFonts: BunPlugin = {
 const result = await Bun.build({
   entrypoints: ["src/index.html"],
   outdir,
-  plugins: [mdText, externalFonts, tailwind],
+  plugins: [mdPlugin, externalFonts, tailwind],
   minify: true,
   // Absolute asset URLs, so deep links like /chapter/x load correctly.
   // Set BASE_PATH (e.g. "/qft/") when hosting under a sub-path.

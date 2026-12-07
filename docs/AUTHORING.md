@@ -6,11 +6,13 @@ All text lives in `content/` as Markdown. Code lives in `src/`. You can write a 
 
 | File | Purpose |
 |---|---|
-| `content/chapters/NN-slug.md` | One chapter. Register it in `content/index.ts` (`chapterSources`). |
+| `content/chapters/NN-slug.md` | One chapter. Import it in `content/index.ts` (`chapterSources`) **and** `content/site.ts` (`compiled`); `bun test` checks they match. |
 | `content/glossary.md` | Glossary entries (`:::define` blocks). |
 | `content/home.md`, `content/bibliography.md` | Fixed pages. |
 | `content/constants.md` | The constants and conversions popup (sidebar and top bar). |
-| `content/index.ts` | Chapter list, planned chapters, glossary parser. |
+| `content/index.ts` | The content as raw Markdown, for tests and the build. |
+| `content/site.ts` | The content as the browser gets it: compiled at build time by `scripts/md-plugin.ts` (parsing and KaTeX run there, not in the browser). Each chapter is its own chunk, loaded when opened. |
+| `content/parse.ts` | Front matter, glossary parser, term lookup, planned chapters. |
 | `src/applets/registry.ts` | Applet id → component. |
 
 Run `bun test` after editing: it checks every glossary term, link, applet id and exercise answer (see `content/content.test.ts`).
@@ -65,6 +67,25 @@ A side note.
 ```
 
 **Presets.** `:preset[label]{key=value …}` inside an applet's notes is a button that sets the applet's controls, so the reader lands on the case a bullet describes. Put it at the end of the bullet. Only the keys the applet lists in `params` in `src/applets/registry.ts` are allowed; `bun test` checks this.
+
+**Feynman diagrams.** `::feynman` draws a diagram from a node list and an edge list. Nodes of degree 1 are external points, labelled by their id; the others are vertices (dots), labelled only through `labels`. Each node needs a position, `id:x,y` (units of about 46 px, y up). The text in brackets is the caption.
+
+```markdown
+::feynman[The loop on the line: $S = 2$]{nodes="x:-1,0 z:0,0 y:1,0" edges="x-z z-y z-z" labels="z:z"}
+```
+
+- `edges`: `a-b` is a line; `a-a` a loop; repeat an edge for parallel lines; `a>b:p` adds an arrow and a momentum label.
+- `labels`: `id:text`; `_` hides a label.
+- `height` (pixels) sets the drawing size.
+
+Put several diagrams side by side in a `:::diagrams` row (with more colons than any block inside it):
+
+```markdown
+:::diagrams
+::feynman[First]{...}
+::feynman[Second]{...}
+:::
+```
 
 ### Exercises and derivations
 

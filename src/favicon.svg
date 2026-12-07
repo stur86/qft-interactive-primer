@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The sidebar logo: an italic φ on the primary colour (light theme). -->
+  <rect width="64" height="64" rx="14" fill="#2347c6"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" transform="skewX(-12) translate(6 0)">
+    <ellipse cx="32" cy="33" rx="14" ry="11" stroke-width="5"/>
+    <line x1="32" y1="12" x2="32" y2="54" stroke-width="5"/>
+  </g>
+</svg>

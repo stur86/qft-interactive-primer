@@ -14,8 +14,8 @@ The plan for the whole book, written for this framework: each chapter lists its 
 | | 1 Classical field theory | ✅ |
 | | 2 Canonical quantisation | ✅ |
 | | 3 Causality and propagators | ✅ |
-| II. Interactions | 4 Perturbation theory and Feynman diagrams | 🟡 |
-| | 5 Scattering | ⬜ |
+| II. Interactions | 4 Perturbation theory and Feynman diagrams | ✅ |
+| | 5 Scattering | 🟡 |
 | | 6 Path integrals | ⬜ |
 | | 7 Loops and renormalisation | ⬜ |
 | | 8 Symmetries and their breaking | ⬜ |
@@ -81,7 +81,7 @@ Question of the chapter: we quantised on a time slice, so is the theory really r
 
 Goal of Part II: compute something measurable (a cross section, a decay rate) and understand why loops need renormalisation.
 
-### 4. Perturbation theory and Feynman diagrams 🟡
+### 4. Perturbation theory and Feynman diagrams ✅
 
 - **Sections:** $\varphi^4$ and $\varphi^3$ theories; what interactions do to modes (anharmonic coupling, the six-site spectrum with $\lambda\neq0$ revisited); interaction picture and the Dyson series; time-ordered correlators and why they are what we compute; Wick's theorem (contractions = $D_F$); Feynman rules in position space, then momentum space (vertices, propagators, momentum conservation, loop integrals); symmetry factors; vacuum bubbles and why they cancel; connected diagrams.
 - **Teaching device:** the "baby problem" first — the zero-dimensional integral $Z(\lambda) = \int d\varphi\, e^{-\frac12\varphi^2 - \frac{\lambda}{4!}\varphi^4}$, whose perturbation series is counted by the same diagrams with the same symmetry factors.
@@ -93,7 +93,7 @@ Goal of Part II: compute something measurable (a cross section, a decay rate) an
 - **Glossary:** interaction picture, Dyson series, time-ordered product, Wick contraction, Feynman diagram, vertex, symmetry factor, vacuum bubble, connected diagram, tree level, loop.
 - **Milestone:** derive the $\varphi^4$ Feynman rules and a symmetry factor by hand, and check it with the applet.
 
-### 5. Scattering ⬜
+### 5. Scattering 🟡
 
 - **Sections:** what an experiment measures; in/out states and the S-matrix; $S = 1 + iT$ and $\mathcal M$; LSZ reduction (stated with a careful motivation from $\langle0|\varphi|p\rangle = e^{-ip\cdot x}$, not proved in full generality); Mandelstam variables; phase space, decay rates and cross sections; $2\to2$ in $\varphi^4$ and $\varphi^3$; a first look at what loops will do.
 - **Derivations:** two-body phase space $\int d\Pi_2 = \frac{|\mathbf p|}{8\pi E_{\rm cm}}\frac{d\Omega}{4\pi}$ (latex steps); $\Gamma$ for $\varphi\to\chi\chi$ (latex); $d\sigma/d\Omega = \frac{\lambda^2}{64\pi^2 s}$ (latex).

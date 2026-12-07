@@ -18,6 +18,7 @@
  *   ::::
  *   ::chapter-list              list of chapters (home page)
  */
+import { renderTex } from "./katex";
 import { visit, SKIP } from "unist-util-visit";
 import type { Root, RootContent, Parent, Code, List } from "mdast";
 
@@ -39,8 +40,9 @@ const CONTAINERS = new Set([
   "explain",
   "solution",
   "define",
+  "diagrams",
 ]);
-const LEAVES = new Set(["chapter-list", "applet", "hint", "explain"]);
+const LEAVES = new Set(["chapter-list", "applet", "hint", "explain", "feynman"]);
 const TEXTS = new Set(["term", "preset"]);
 
 function setH(node: AnyNode, hName: string, props: Record<string, string | number | boolean>) {
@@ -108,6 +110,14 @@ export function remarkBookDirectives(options: DirectiveOptions = {}) {
           return SKIP;
         }
         if (node.name === "chapter-list") setH(node, "x-chapter-list", {});
+        // ::feynman[caption]{nodes="x1:-1,0 v:0,0 x2:1,0" edges="x1-v v-x2 v-v" labels="v:y" height=90}
+        if (node.name === "feynman")
+          setH(node, "x-feynman", {
+            nodes: attrs.nodes ?? "",
+            edges: attrs.edges ?? "",
+            labels: attrs.labels ?? "",
+            height: Number(attrs.height ?? 100),
+          });
         // One-line forms: ::hint[Use $[x,p]=i$.]  and  ::explain[...]
         if (node.name === "hint") setH(node, "x-hint", { inline: true });
         if (node.name === "explain") setH(node, "x-explain", { inline: true });
@@ -133,6 +143,10 @@ export function remarkBookDirectives(options: DirectiveOptions = {}) {
       const title = attrs.title ?? label;
 
       switch (node.name) {
+        case "diagrams":
+          // a row of ::feynman figures
+          setH(node, "x-diagrams", {});
+          break;
         case "key":
           setH(node, "x-callout", { variant: "key", title: title ?? "Key idea" });
           break;
@@ -228,5 +242,9 @@ function prepareStep(step: AnyNode, index: number) {
     unit: attrs.unit ?? "",
     multiple: attrs.multiple !== undefined,
     display: attrs.display ?? "",
+    // KaTeX is not loaded in the browser: render the static TeX of the step here
+    prefixHtml: attrs.prefix ? renderTex(attrs.prefix) : "",
+    suffixHtml: attrs.suffix ? renderTex(attrs.suffix) : "",
+    answerHtml: type === "latex" ? renderTex(`${attrs.prefix ?? ""} ${attrs.display || answers[0] || ""} ${attrs.suffix ?? ""}`) : "",
   });
 }

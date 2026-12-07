@@ -239,3 +239,55 @@ Rotating the energy integration contour from the real axis to the imaginary axis
 :::define{#yukawa-potential term="Yukawa potential" aliases="Yukawa force" see="/chapter/causality-propagators#forces-from-exchange"}
 The potential $V(r) = -\frac{g^2}{4\pi r}e^{-mr}$ between two static sources that exchange a scalar of mass $m$. Its range is the Compton wavelength $1/m$ of the exchanged particle; for $m=0$ it becomes a $1/r$ potential.
 :::
+
+:::define{#coupling-constant term="Coupling constant" aliases="coupling, couplings" see="/chapter/feynman-diagrams#two-model-interactions"}
+The number in front of an interaction term in the Lagrangian, such as $\lambda$ in $\frac{\lambda}{4!}\varphi^4$. It sets how strongly fields interact; perturbation theory expands in powers of it.
+:::
+
+:::define{#asymptotic-series term="Asymptotic series" see="/chapter/feynman-diagrams#a-series-that-does-not-converge"}
+A series whose partial sums approach the true value as the expansion parameter goes to zero, at any fixed order, but which diverges if summed to infinite order. Perturbation series in quantum field theory are of this kind: truncated near the best order, they are very accurate at weak coupling.
+:::
+
+:::define{#interaction-picture term="Interaction picture" aliases="interaction-picture" see="/chapter/feynman-diagrams#free-fields-as-the-starting-point"}
+A description halfway between the Schrödinger and Heisenberg pictures: operators evolve with the free Hamiltonian $H_0$, so fields are free fields, and states evolve with the interaction $H_I(t)$ alone.
+:::
+
+:::define{#dyson-series term="Dyson series" aliases="time-ordered exponential" see="/chapter/feynman-diagrams#the-dyson-series"}
+The solution of $i\partial_tU = H_I(t)U$ as a time-ordered exponential, $U = T\exp\big(-i\int H_I\,dt\big)$. Expanding it in powers of $H_I$ gives the terms of perturbation theory.
+:::
+
+:::define{#wick-contraction term="Wick contraction" aliases="contraction, contractions, Wick's theorem, Wick contractions" see="/chapter/feynman-diagrams#wicks-theorem"}
+The replacement of a pair of free fields in a time-ordered product by the Feynman propagator between them. Wick's theorem says that the vacuum expectation value of a time-ordered product is the sum over all ways of contracting the fields in pairs.
+:::
+
+:::define{#feynman-diagram term="Feynman diagram" aliases="Feynman diagrams, diagram, diagrams" see="/chapter/feynman-diagrams#first-order-in-position-space"}
+A picture of one term in perturbation theory: each contraction is a line (a propagator), each interaction is a vertex where lines meet. Feynman rules turn each picture into a formula.
+:::
+
+:::define{#vertex term="Vertex" aliases="vertices" see="/chapter/feynman-diagrams#first-order-in-position-space"}
+A point in a Feynman diagram where an interaction acts and lines meet: four lines in $\varphi^4$ theory, three in $\varphi^3$. In momentum space it carries a factor such as $-i\lambda$ and conserves momentum.
+:::
+
+:::define{#symmetry-factor term="Symmetry factor" aliases="symmetry factors" see="/chapter/feynman-diagrams#symmetry-factors"}
+The number $S$ of permutations of a diagram's vertices and internal lines that leave it unchanged (external points held fixed). The diagram is divided by $S$; equivalently, it counts how many permutations fail to give new Wick contractions.
+:::
+
+:::define{#loop term="Loop" aliases="loops, loop diagram, loop diagrams" see="/chapter/feynman-diagrams#the-rules"}
+A closed path of lines in a Feynman diagram. Each loop leaves one momentum unfixed by conservation, to be integrated over; a connected diagram has $L = I - V + 1$ loops.
+:::
+
+:::define{#tree-level term="Tree level" aliases="tree diagram, tree diagrams" see="/chapter/feynman-diagrams#the-rules"}
+Diagrams with no loops, in which every internal momentum is fixed by the external ones. Tree-level amplitudes are algebraic expressions; they are the leading order of perturbation theory.
+:::
+
+:::define{#vacuum-bubble term="Vacuum bubble" aliases="vacuum bubbles, bubble, bubbles" see="/chapter/feynman-diagrams#bubbles-cancel"}
+A piece of a diagram connected to no external point. Bubbles add up to an exponential that cancels in correlation functions; they describe the shift of the vacuum energy.
+:::
+
+:::define{#connected-diagram term="Connected diagram" aliases="connected diagrams" see="/chapter/feynman-diagrams#connected-diagrams"}
+A diagram in which every point is linked to every other by lines. Scattering is described by connected diagrams; disconnected ones describe particles that pass without interacting.
+:::
+
+:::define{#amputation term="Amputation" aliases="amputated" see="/chapter/feynman-diagrams#the-rules"}
+Removing the propagators on the external lines of a diagram. Scattering amplitudes are built from amputated diagrams (Chapter 5).
+:::

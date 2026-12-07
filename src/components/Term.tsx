@@ -20,7 +20,7 @@ import {
 } from "@floating-ui/react";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
-import { lookupTerm } from "../../content";
+import { lookupTerm } from "../../content/site";
 import { Markdown, NestedMarkdown } from "../markdown/Markdown";
 
 export function Term({ termId, text, children }: { termId: string; text: string; children?: ReactNode }) {
@@ -58,7 +58,7 @@ export function Term({ termId, text, children }: { termId: string; text: string;
         <div ref={refs.setFloating} style={floatingStyles} className="term-popup" {...getFloatingProps()}>
           <div className="font-ui text-sm font-semibold mb-1">{entry.term}</div>
           <NestedMarkdown.Provider value={true}>
-            <Markdown source={entry.body} className="term-popup-body" />
+            <Markdown tree={entry.tree} className="term-popup-body" />
           </NestedMarkdown.Provider>
           {entry.see && (
             <Link href={entry.see} className="link link-primary font-ui text-sm inline-flex items-center gap-1 mt-2" onClick={() => setOpen(false)}>

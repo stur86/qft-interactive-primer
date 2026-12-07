@@ -9,6 +9,7 @@
 @plugin "@tailwindcss/typography";
 @plugin "daisyui" {
   themes: false;
+  exclude: calendar;
 }
 
 /* ---------------------------------------------------------------- themes */
@@ -153,6 +154,12 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.35rem;
+}
+.sidebar-part {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-top: 0.75rem;
 }
 .chapter-num-sm {
   display: inline-grid;
@@ -750,4 +757,44 @@
 }
 .constants p {
   margin: 0.75rem 0 0.25rem;
+}
+
+/* ---------------------------------------------------------------- Feynman diagrams */
+.feynman-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 1.25rem auto;
+  color: var(--color-base-content);
+}
+.feynman-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  opacity: 0.8;
+  text-align: center;
+  max-width: 16rem;
+}
+.feynman-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.5rem 2rem;
+  margin: 1.25rem 0;
+}
+.feynman-row .feynman-figure {
+  margin: 0;
+}
+.feynman text {
+  font-family: var(--font-serif);
+}
+.tex-display {
+  display: contents;
+}
+/* Long chapters: skip style, layout and paint of blocks far off screen until
+   they scroll near. The browser remembers each block's real size once shown. */
+.chapter-body > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 6rem;
 }
