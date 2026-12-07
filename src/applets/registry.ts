@@ -63,4 +63,14 @@ export const applets: Record<string, AppletEntry> = {
     blurb: "The force from exchanging a massive particle: range against mediator mass, from photons to W bosons.",
     params: ["mass"],
   },
+  "baby-integral": {
+    component: lazy(() => import("./ch4/BabyIntegral")),
+    blurb: "A field theory in zero dimensions: the exact integral against its perturbation series.",
+    params: ["lam", "N"],
+  },
+  "wick-counter": {
+    component: lazy(() => import("./ch4/WickCounter")),
+    blurb: "Every Wick contraction of a few fields, grouped into Feynman diagrams with their symmetry factors.",
+    params: ["theory", "n", "k", "show"],
+  },
 };
