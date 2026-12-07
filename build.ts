@@ -49,7 +49,15 @@ if (!result.success) {
   process.exit(1);
 }
 
-await copyFile(path.join(outdir, "index.html"), path.join(outdir, "404.html"));
+// Tell the router where the site lives (see src/app/base.ts).
+const indexPath = path.join(outdir, "index.html");
+const basePath = process.env.BASE_PATH ?? "/";
+const html = await Bun.file(indexPath).text();
+if (!html.includes('<meta charset="UTF-8" />')) throw new Error("build.ts: cannot find <meta charset> in index.html");
+await Bun.write(indexPath, html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta name="base-path" content="${basePath}" />`));
+await copyFile(indexPath, path.join(outdir, "404.html"));
+// GitHub Pages: serve files as they are (no Jekyll processing).
+await Bun.write(path.join(outdir, ".nojekyll"), "");
 await mkdir(path.join(outdir, "fonts"), { recursive: true });
 for (const dir of fontDirs) {
   for (const f of await readdir(dir)) if (/\.(woff2?|ttf)$/.test(f)) await copyFile(path.join(dir, f), path.join(outdir, "fonts", f));
