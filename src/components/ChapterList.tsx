@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { CheckCircle2, Circle, Clock } from "lucide-react";
-import { chapters, plannedChapters } from "../../content";
+import { chapters, plannedChapters } from "../../content/site";
 import { useChapterProgress } from "../app/progress";
 
 function ProgressBadge({ slug }: { slug: string }) {

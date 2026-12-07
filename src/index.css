@@ -9,6 +9,7 @@
 @plugin "@tailwindcss/typography";
 @plugin "daisyui" {
   themes: false;
+  exclude: calendar;
 }
 
 /* ---------------------------------------------------------------- themes */
@@ -787,4 +788,13 @@
 }
 .feynman text {
   font-family: var(--font-serif);
+}
+.tex-display {
+  display: contents;
+}
+/* Long chapters: skip style, layout and paint of blocks far off screen until
+   they scroll near. The browser remembers each block's real size once shown. */
+.chapter-body > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 6rem;
 }

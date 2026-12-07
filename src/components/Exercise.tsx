@@ -19,7 +19,6 @@ import {
 } from "react";
 import { Check, Eye, Lightbulb, RotateCcw, FastForward, X, ChevronRight, Sigma, PenLine } from "lucide-react";
 import { useBook, stepKey, type StepState } from "../app/store";
-import { renderTex } from "../markdown/katex";
 import { checkLatex, checkNumber, checkText, describeTolerance } from "../exercises/check";
 
 const MathInput = lazy(() => import("./MathInput"));
@@ -128,6 +127,9 @@ interface StepProps {
   unit: string;
   multiple: boolean;
   display: string;
+  prefixHtml: string;
+  suffixHtml: string;
+  answerHtml: string;
   node?: { children?: any[] };
   children?: ReactNode;
 }
@@ -154,8 +156,9 @@ function StepInner({
   stepIndex,
   stepType,
   answers: answersJson,
-  prefix,
-  suffix,
+  prefixHtml,
+  suffixHtml,
+  answerHtml,
   tol,
   unit,
   multiple,
@@ -235,7 +238,7 @@ function StepInner({
 
           {!done && stepType !== "choice" && (
             <div className="step-input-row">
-              {prefix && <span className="step-affix" dangerouslySetInnerHTML={{ __html: renderTex(prefix) }} />}
+              {prefixHtml && <span className="step-affix" dangerouslySetInnerHTML={{ __html: prefixHtml }} />}
               {stepType === "latex" ? (
                 <Suspense fallback={<span className="loading loading-dots loading-sm" />}>
                   <MathInput value={value} onChange={(v) => (setValue(v), setWrong(0))} onSubmit={check} />
@@ -251,7 +254,7 @@ function StepInner({
                   aria-label="Answer"
                 />
               )}
-              {suffix && <span className="step-affix" dangerouslySetInnerHTML={{ __html: renderTex(suffix) }} />}
+              {suffixHtml && <span className="step-affix" dangerouslySetInnerHTML={{ __html: suffixHtml }} />}
               {unit && <span className="font-ui text-sm opacity-80">{unit}</span>}
               {stepType === "number" && (
                 <span className="font-ui text-xs opacity-60" title="How close your number must be to the answer">
@@ -292,8 +295,7 @@ function StepInner({
               <AnswerDisplay
                 type={stepType}
                 answer={display || answers[0] || ""}
-                prefix={prefix}
-                suffix={suffix}
+                html={answerHtml}
                 unit={unit}
               />
             </div>
@@ -309,10 +311,9 @@ function hasHint(node: StepProps["node"]): boolean {
   return !!node?.children?.some((c: any) => c.tagName === "x-hint");
 }
 
-function AnswerDisplay({ type, answer, prefix, suffix, unit }: { type: string; answer: string; prefix: string; suffix: string; unit: string }) {
-  if (type === "latex") {
-    return <span dangerouslySetInnerHTML={{ __html: renderTex(`${prefix} ${answer} ${suffix}`, false) }} />;
-  }
+function AnswerDisplay({ type, answer, html, unit }: { type: string; answer: string; html: string; unit: string }) {
+  // latex answers come rendered from the build (directives.ts)
+  if (type === "latex") return <span dangerouslySetInnerHTML={{ __html: html }} />;
   return (
     <span className="font-mono">
       {type === "text" ? answer.split("|")[0] : answer}

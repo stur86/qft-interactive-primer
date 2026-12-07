@@ -3,6 +3,8 @@
 - **Chapter 4: Perturbation theory and Feynman diagrams**, the first chapter of Part II. It covers interacting fields, a zero-dimensional "baby" field theory, the interaction picture and the Dyson series, Wick's theorem, Feynman diagrams and their symmetry factors, vacuum bubbles, and the Feynman rules in momentum space.
 - Two new applets: **the baby integral**, an exact integral against its perturbation series, and the **Wick counter**, which lists every contraction of a few fields as Feynman diagrams.
 - The sidebar groups chapters by part, and the site has an icon.
+- **Faster pages.** Formulas and text are now prepared when the site is built, not in your browser. Each chapter downloads only when you open it, and the next and previous chapters load in the background, so moving between chapters is about three times faster.
+- The baby integral's coupling slider is logarithmic, so small couplings are easy to reach.
 
 ## 0.4.2 — 2026-12-07
 

@@ -18,6 +18,7 @@
  *   ::::
  *   ::chapter-list              list of chapters (home page)
  */
+import { renderTex } from "./katex";
 import { visit, SKIP } from "unist-util-visit";
 import type { Root, RootContent, Parent, Code, List } from "mdast";
 
@@ -241,5 +242,9 @@ function prepareStep(step: AnyNode, index: number) {
     unit: attrs.unit ?? "",
     multiple: attrs.multiple !== undefined,
     display: attrs.display ?? "",
+    // KaTeX is not loaded in the browser: render the static TeX of the step here
+    prefixHtml: attrs.prefix ? renderTex(attrs.prefix) : "",
+    suffixHtml: attrs.suffix ? renderTex(attrs.suffix) : "",
+    answerHtml: type === "latex" ? renderTex(`${attrs.prefix ?? ""} ${attrs.display || answers[0] || ""} ${attrs.suffix ?? ""}`) : "",
   });
 }

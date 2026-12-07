@@ -3,7 +3,7 @@ import { Route, Switch, Link, useLocation, useRoute } from "wouter";
 import { Menu, Sun, Moon, Monitor, Settings2, BookOpen, BookMarked, Library, Sigma } from "lucide-react";
 import { ConstantsDialog } from "../components/ConstantsDialog";
 import { ChangelogDialog } from "../components/ChangelogDialog";
-import { chapters } from "../../content";
+import { chapters } from "../../content/site";
 import { useBook, type ThemeSetting } from "./store";
 import { useApplyTheme } from "./theme";
 import { HomePage, ChapterPage, GlossaryPage, BibliographyPage, NotFound } from "./pages";

@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, use, useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, Search } from "lucide-react";
-import { chapters, chapterBySlug, glossaryEntries, pages } from "../../content";
+import { chapters, chapterBySlug, glossaryEntries, loadChapter, pages, type ChapterInfo } from "../../content/site";
 import { Markdown } from "../markdown/Markdown";
 import type { TocItem } from "./App";
 
@@ -13,7 +13,7 @@ export function HomePage() {
   useEffect(() => void (document.title = "QFT: an interactive primer"), []);
   return (
     <Prose>
-      <Markdown source={pages.home} idPrefix="home" />
+      <Markdown tree={pages.home} />
     </Prose>
   );
 }
@@ -22,7 +22,7 @@ export function BibliographyPage() {
   useEffect(() => void (document.title = "Bibliography · QFT primer"), []);
   return (
     <Prose>
-      <Markdown source={pages.bibliography} idPrefix="bib" />
+      <Markdown tree={pages.bibliography} />
     </Prose>
   );
 }
@@ -40,16 +40,21 @@ export function NotFound() {
 
 export function ChapterPage({ slug, onToc }: { slug: string; onToc: (t: TocItem[]) => void }) {
   const ch = chapterBySlug(slug);
-  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (ch) document.title = `${ch.number}. ${ch.title} · QFT primer`;
+  }, [ch]);
+
+  // While the reader is idle, fetch the neighbouring chapters, so moving to them is instant.
+  useEffect(() => {
     if (!ch) return;
-    document.title = `${ch.number}. ${ch.title} · QFT primer`;
-    // Build the sidebar table of contents from the rendered h2 headings.
-    const hs = ref.current?.querySelectorAll("h2[id]") ?? [];
-    onToc([...hs].map((h) => ({ id: h.id, text: h.textContent ?? "" })));
-    return () => onToc([]);
-  }, [ch, onToc]);
+    const i = chapters.indexOf(ch);
+    const near = [chapters[i + 1], chapters[i - 1]].filter((c) => c !== undefined);
+    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1000));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(() => near.forEach((c) => void loadChapter(c.slug).catch(() => {})));
+    return () => cancel(id);
+  }, [ch]);
 
   if (!ch) return <NotFound />;
   const idx = chapters.indexOf(ch);
@@ -57,12 +62,20 @@ export function ChapterPage({ slug, onToc }: { slug: string; onToc: (t: TocItem[
   const next = chapters[idx + 1];
 
   return (
-    <article ref={ref} className="prose book-prose chapter mx-auto px-4 sm:px-6 py-8">
+    <article className="prose book-prose chapter mx-auto px-4 sm:px-6 py-8">
       <div className="not-prose font-ui text-sm opacity-70 mb-1">
         Part {ch.part} · Chapter {ch.number}
       </div>
       <h1 className="chapter-title">{ch.title}</h1>
-      <Markdown source={ch.body} idPrefix={ch.slug} slugs />
+      <Suspense
+        fallback={
+          <div className="not-prose flex justify-center py-16" role="status" aria-label="Loading the chapter">
+            <span className="loading loading-dots loading-lg opacity-60" />
+          </div>
+        }
+      >
+        <ChapterBody ch={ch} onToc={onToc} />
+      </Suspense>
       <nav className="not-prose flex justify-between gap-4 mt-12 pt-6 border-t border-base-300 font-ui">
         {prev ? (
           <Link href={`/chapter/${prev.slug}`} className="btn btn-ghost">
@@ -82,6 +95,28 @@ export function ChapterPage({ slug, onToc }: { slug: string; onToc: (t: TocItem[
         )}
       </nav>
     </article>
+  );
+}
+
+/** The chapter's text, once its tree has loaded. */
+function ChapterBody({ ch, onToc }: { ch: ChapterInfo; onToc: (t: TocItem[]) => void }) {
+  const tree = use(loadChapter(ch.slug));
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Build the sidebar table of contents from the rendered h2 headings.
+    const hs = ref.current?.querySelectorAll("h2[id]") ?? [];
+    onToc([...hs].map((h) => ({ id: h.id, text: h.textContent ?? "" })));
+    // The text arrived after the route change: scroll to the #hash now that it exists.
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    if (hash) document.getElementById(hash)?.scrollIntoView();
+    return () => onToc([]);
+  }, [tree, onToc]);
+
+  return (
+    <div ref={ref} className="contents chapter-body">
+      <Markdown tree={tree} />
+    </div>
   );
 }
 
@@ -107,7 +142,7 @@ export function GlossaryPage() {
           <div key={e.id} id={e.id} className="glossary-item">
             <dt>{e.term}</dt>
             <dd>
-              <Markdown source={e.body} idPrefix={`gl-${e.id}`} />
+              <Markdown tree={e.tree} />
               {e.see && (
                 <Link href={e.see} className="font-ui text-sm">
                   Where this is taught →

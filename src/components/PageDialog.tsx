@@ -1,15 +1,15 @@
 /** A modal showing one Markdown page from content/ (constants, changelog). */
 import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
+import type { Root } from "hast";
 import { Markdown } from "../markdown/Markdown";
 
-export function PageDialog({ open, onClose, title, icon, source, idPrefix, className = "" }: {
+export function PageDialog({ open, onClose, title, icon, tree, className = "" }: {
   open: boolean;
   onClose: () => void;
   title: string;
   icon: ReactNode;
-  source: string;
-  idPrefix: string;
+  tree: Root;
   className?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -38,7 +38,7 @@ export function PageDialog({ open, onClose, title, icon, source, idPrefix, class
           </button>
         </header>
         <div className={`prose prose-sm book-prose px-5 py-3 ${className}`}>
-          {open && <Markdown source={source} idPrefix={idPrefix} />}
+          {open && <Markdown tree={tree} />}
         </div>
       </div>
       <form method="dialog" className="modal-backdrop">
