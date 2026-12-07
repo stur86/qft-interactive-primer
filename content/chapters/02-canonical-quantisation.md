@@ -249,12 +249,12 @@ This is a textbook exact-diagonalisation job: build sparse matrices for $\varphi
 What should appear, if the previous section is right? A one-particle level at each $k$ on the curve $\omega(k) = \sqrt{m^2 + 4\sin^2(k/2)}$; two-particle levels at $\omega(k_1)+\omega(k_2)$ for every pair with $k_1+k_2 = k$ (mod $2\pi$); and a ground-state energy $E_0 = \sum_k\omega(k)/2$.
 
 :::applet{#spectrum title="Exact spectrum of a six-site quantum field"}
-- **Particles appear.** With $\lambda=0$, $m=1$ and full truncation, the lowest level at each $k$ sits on the orange curve to four digits, and the levels above sit on the circles. A Hamiltonian written in terms of sites, with no particles in it, has the spectrum of a gas of free relativistic (lattice) particles.
+- **Particles appear.** With $\lambda=0$, $m=1$ and full truncation, the lowest level at each $k$ sits on the grey curve to four digits, and the levels above sit on the circles. A Hamiltonian written in terms of sites, with no particles in it, has the spectrum of a gas of free relativistic (lattice) particles. Even the vacuum energy is real and finite here: $E_0$ matches $\sum_k\omega(k)/2$, the constant that normal ordering removes in the continuum. :preset[Try it]{m=1 lam=0 nmax=12}
+- **Count the quanta.** The colour of a level is $\langle N\rangle$: take the eigenstate, and count how many quanta of each normal mode it contains. With $\lambda=0$ every level has a whole number, 1, 2, 3 or 4. The level at 3 at $k=0$ is three particles at rest, $3\omega(0)$: Fock space has every particle number. The sites are not drawn because every level is spread evenly over them: the ring looks the same from every site. What tells levels apart is how many quanta they contain, with which momenta.
 - **Two particles form a band.** At each $k$ there are several two-particle levels, one for each way to split $k$ into $k_1+k_2$. In infinite volume they merge into a continuum starting at $2m$, while the one-particle level stays a sharp line. This "isolated line below a continuum" is how particles are identified in any interacting theory, including lattice QCD.
-- **The vacuum energy is real and finite here.** $E_0$ matches $\sum_k\omega(k)/2$. In the continuum it is the divergent constant that normal ordering removes.
-- **Truncation.** Lower $n_{\max}$. The field's vacuum is not the vacuum of each site's oscillator (the sites are coupled), so it needs many on-site quanta. With too few, levels drift off the curves, worst for small $m$.
-- **Not everything is one or two particles.** At $k=0$ there is a level at 3: three particles at rest, $3\omega(0)$. Fock space has every particle number.
-- **A preview of interactions.** Turn on $\lambda$. The structure survives, but the gap at $k=0$ (the particle's mass) is now larger than $m$, and the dashed curve built from the *measured* mass fits much better. The "mass" in the Lagrangian is not the mass of the particle once interactions are on: :term[mass renormalisation], the subject of Chapter 7.
+- **Truncation.** Lower $n_{\max}$. The field's vacuum is not the vacuum of each site's oscillator (the sites are coupled), so it needs many on-site quanta. With too few, levels drift off the curves, worst for small $m$, and even the free theory shows fractional $\langle N\rangle$. :preset[Try it]{m=0.5 lam=0 nmax=4}
+- **Interactions dress the particle.** Turn on $\lambda$. The gap at $k=0$ (the particle's mass) is now larger than $m$, and the dashed curve built from the *measured* mass fits much better: the "mass" in the Lagrangian is not the mass of the particle once interactions are on (:term[mass renormalisation], Chapter 7). Tap the lowest level: it contains about two bare quanta, not one, and the vacuum itself contains some ($\langle N\rangle_0>0$). The physical particle is a cloud of the free field's quanta. :preset[Try it]{m=0.5 lam=12 nmax=12}
+- **But the field still makes one particle.** The spectral weight of a level is the share of $\tilde\varphi_k|0\rangle$, "the field acting on the vacuum", that lands in it; the shares of all levels add up to 1. Even at $\lambda=12$ the lowest level gets $Z\approx0.996$. The rest goes to three-particle levels, and none to two-particle levels: $\varphi\to-\varphi$ is a symmetry, so $\varphi$ only connects the vacuum to states with an odd number of quanta. Chapter 5 relies on this: the field creates the dressed particle, with weight $Z$.
 :::
 
 ## Time evolution: where the negative frequencies went
@@ -322,8 +322,8 @@ a Lorentz scalar, as it should be. Read it as "the amplitude for the field at $x
 
 :::applet{#invariant-measure title="Why d³p/2E and not d³p"}
 - In one dimension $p = m\sinh\eta$ and $E = m\cosh\eta$, so $dp = E\,d\eta$ and the invariant measure is $dp/2E = d\eta/2$. A boost adds $\beta$ to every :term[rapidity] $\eta$.
-- **Evenly spaced in $p$:** after a boost the dots are no longer evenly spaced in $p$. They bunch on one side and spread on the other. "Uniform in $p$" in one frame is not uniform in another, so $dp$ cannot be the right measure.
-- **Evenly spaced in rapidity:** after a boost every gap stays the same in $\eta$. The whole set slides along the shell as a rigid pattern. That is what "invariant measure" means.
+- **Evenly spaced in $p$:** after a boost the dots are no longer evenly spaced in $p$. They bunch on one side and spread on the other. "Uniform in $p$" in one frame is not uniform in another, so $dp$ cannot be the right measure. :preset[Try it]{set=p beta=1}
+- **Evenly spaced in rapidity:** after a boost every gap stays the same in $\eta$. The whole set slides along the shell as a rigid pattern. That is what "invariant measure" means. :preset[Try it]{set=eta beta=1}
 :::
 
 ## Complex fields and antiparticles
