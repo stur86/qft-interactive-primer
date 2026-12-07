@@ -49,7 +49,7 @@ Think of $\hbar$ and $c$ as unit-conversion constants that you apply once, at th
 
 ### A mass is a length
 
-In natural units every mass $m$ comes with a length $1/m$. With units restored this is $\hbar/mc$, the reduced :term[Compton wavelength]. For the electron it is $197.3/0.511 \approx 386$ fm.
+In natural units every mass $m$ comes with a length $1/m$. With units restored this is $\hbar/(mc) = \hbar c/(mc^2)$, the reduced :term[Compton wavelength]. The second form is the practical one: with $\hbar c \approx 197.3$ MeV·fm and the electron's rest energy $mc^2 = 0.511$ MeV, it is $197.3/0.511 \approx 386$ fm.
 
 This length is where QFT becomes necessary. Try to confine an electron to a region of size $\Delta x$. The uncertainty principle gives it a momentum spread $\Delta p \gtrsim 1/\Delta x$, and so an energy spread of the same size. When $\Delta x \lesssim 1/m$, that energy is comparable to $m$. Relativity lets energy turn into mass, so now there is enough energy to create electron–positron pairs. If you probe an electron at distances shorter than its Compton wavelength, you no longer see one electron. You see a state in which the number of particles is not fixed.
 

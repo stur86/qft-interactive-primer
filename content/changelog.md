@@ -1,3 +1,9 @@
+## 0.6.1 — 2026-12-07
+
+- Chapter 0 and the glossary write the Compton wavelength as $\hbar/(mc) = \hbar c/(mc^2)$, so it is clear which constants divide and how the number in fm comes out.
+- The constants and changelog pop-ups now fit on a phone screen.
+- Number answers on phones open the full keyboard, so scientific notation such as `6.6e-22` can be typed.
+
 ## 0.6.0 — 2026-12-07
 
 - **Chapter 5: Scattering.** From the S-matrix and the LSZ formula to the first numbers an experiment can check: a decay rate, and the tree-level cross section of $\varphi^4$ theory. It also covers the Mandelstam variables, phase space, the Dalitz plot, resonances and a first look at loops.

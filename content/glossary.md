@@ -13,7 +13,7 @@ Units with $\hbar = c = 1$. Every quantity becomes a power of energy: mass and m
 :::
 
 :::define{#compton-wavelength term="Compton wavelength" see="/chapter/units-spacetime-oscillators#a-mass-is-a-length"}
-The length $\hbar/mc$ (just $1/m$ in natural units) attached to a particle of mass $m$. Below this distance, localising the particle costs enough energy to create new particles.
+The length $\hbar/(mc) = \hbar c/(mc^2)$ (just $1/m$ in natural units) attached to a particle of mass $m$. Below this distance, localising the particle costs enough energy to create new particles.
 :::
 
 :::define{#interval term="Interval" aliases="invariant interval, spacetime interval" see="/chapter/units-spacetime-oscillators#the-invariant-interval"}

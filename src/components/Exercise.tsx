@@ -247,7 +247,11 @@ function StepInner({
                 <input
                   className="input input-sm w-48 font-mono"
                   value={value}
-                  inputMode={stepType === "number" ? "decimal" : "text"}
+                  // Not inputMode="decimal": phone number pads have no "e" or "-", so scientific notation could not be typed.
+                  inputMode="text"
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  spellCheck={false}
                   placeholder={stepType === "number" ? "number" : "answer"}
                   onChange={(e) => (setValue(e.target.value), setWrong(0))}
                   onKeyDown={(e) => e.key === "Enter" && check()}

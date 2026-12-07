@@ -29,7 +29,7 @@ export function PageDialog({ open, onClose, title, icon, tree, className = "" }:
       }}
       aria-label={title}
     >
-      <div className="modal-box max-w-2xl p-0">
+      <div className="modal-box max-w-2xl max-h-[calc(100dvh-2rem)] p-0">
         <header className="flex items-center gap-2 px-5 py-3 border-b border-base-300 font-ui sticky top-0 bg-base-100 z-10">
           <span className="text-primary" aria-hidden>{icon}</span>
           <h2 className="font-semibold flex-1 m-0">{title}</h2>
