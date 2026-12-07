@@ -7,6 +7,7 @@ import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "wouter";
 import { Maximize2, X, PanelRightClose, PanelRightOpen, FlaskConical } from "lucide-react";
 import { applets } from "../applets/registry";
+import { PresetProvider } from "../applets/kit/presets";
 
 export function AppletCard({ appletId, title, children }: { appletId: string; title: string; children?: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -65,12 +66,14 @@ function AppletOverlay({ title, onClose, notes, children }: { title: string; onC
         e.preventDefault();
         onClose();
       }} aria-label={title}>
+      {/* On narrow screens the notes cover the applet: hide them after a preset so the result is visible. */}
+      <PresetProvider onApplied={() => window.innerWidth < 1024 && setShowNotes(false)}>
       <div className="applet-overlay-inner">
         <header className="applet-overlay-header">
           <FlaskConical size={18} className="text-primary shrink-0" aria-hidden />
           <h2 className="font-ui font-semibold truncate flex-1 m-0 text-base">{title}</h2>
           {hasNotes && (
-            <button className="btn btn-sm btn-ghost" onClick={() => setShowNotes((s) => !s)} aria-pressed={showNotes}>
+            <button className="btn btn-sm btn-ghost" onClick={() => setShowNotes((s) => !s)} aria-pressed={showNotes} aria-label="What to look for">
               {showNotes ? <PanelRightClose size={16} /> : <PanelRightOpen size={16} />}
               <span className="hidden sm:inline">What to look for</span>
             </button>
@@ -93,6 +96,7 @@ function AppletOverlay({ title, onClose, notes, children }: { title: string; onC
           )}
         </div>
       </div>
+      </PresetProvider>
     </dialog>
   );
 }

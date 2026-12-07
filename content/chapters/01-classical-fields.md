@@ -82,9 +82,9 @@ $$
 The limit $a\to0$ at fixed $k$ makes the approximation exact for every $k$. It also adds new modes at ever shorter wavelengths, so a field has infinitely many degrees of freedom per unit length. Classically this is harmless. In quantum mechanics each mode has zero-point fluctuations, and summing infinitely many of them gives the infinities of Chapter 7, where the spacing $a$ comes back as a :term[cutoff].
 
 :::applet{#continuum-limit title="What the continuum limit keeps"}
-- **Long waves are fine.** With $ka \lesssim 0.5$ (more than about 12 sites per wavelength), the dots sit on the grey curve and the two frequencies agree to about 1%.
-- **Short waves lag.** As $ka$ approaches $\pi$, the lattice frequency falls below the continuum one and the dots drift behind the grey wave. At $ka = \pi$, neighbouring masses move in opposite directions: the fastest the lattice can oscillate.
-- **Beyond the zone edge, nothing new.** Push $k$ past $\pi/a$. The dots now trace the orange curve, a longer wave, sometimes moving the other way. Samples one site apart cannot tell $k$ from $k - 2\pi/a$: :term[aliasing], the same effect that makes wagon wheels spin backwards on film.
+- **Long waves are fine.** With $ka \lesssim 0.5$ (more than about 12 sites per wavelength), the dots sit on the grey curve and the two frequencies agree to about 1%. :preset[Try it]{a=0.5 k=0.8 m=0}
+- **Short waves lag.** As $ka$ approaches $\pi$, the lattice frequency falls below the continuum one and the dots drift behind the grey wave. At $ka = \pi$, neighbouring masses move in opposite directions: the fastest the lattice can oscillate. :preset[Try it]{a=1 k=3.1 m=0}
+- **Beyond the zone edge, nothing new.** Push $k$ past $\pi/a$. The dots now trace the orange curve, a longer wave, sometimes moving the other way. Samples one site apart cannot tell $k$ from $k - 2\pi/a$: :term[aliasing], the same effect that makes wagon wheels spin backwards on film. :preset[Try it]{a=1 k=4.5 m=0}
 - **The continuum limit.** Shrink $a$. The zone edge $\pi/a$ moves right, and any fixed $k$ ends up in the well-described region.
 :::
 
@@ -342,11 +342,11 @@ Read off the pieces: the carrier moves at $v_p$; the envelope is centred at $x =
 The cause is simple. A packet of width $\sigma$ contains wavenumbers spread by $\Delta k\sim1/\sigma$; if $v_g$ depends on $k$, these travel at speeds that differ by $\omega''\Delta k$. For Klein–Gordon $\omega'' = m^2/\omega^3$, so a massless field in one dimension does not spread at all. **Mass causes dispersion.** For a slow packet, $\omega \approx m + k^2/2m$ and $\omega''\approx1/m$: exactly the spreading of a free Schrödinger wave packet.
 
 :::applet{#lattice-kg title="Klein–Gordon on a lattice"}
-- **Crests run through the packet.** With the defaults ($m=1$, $k_0=1.5$), the blue dot rides a crest. It moves faster than the orange triangle, slides out of the front of the envelope and fades. In the history map the crest stripes lean further than the 45° light rays (faster than light), while the band of the packet leans less (slower). The measured envelope speed matches $d\omega/dk$.
-- **Energy follows the envelope.** Switch to "Energy density". Energy moves with the group, not the crests, and the total $E$ stays constant. The ratio $P/E$ equals the group velocity: each mode carries momentum and energy in the ratio $k:\omega$.
-- **Mass makes packets spread.** Set $k_0 = 0.5$, $\sigma = 3$: the packet broadens quickly. Raise $\sigma$ to 12 and it barely spreads ($t_* \propto \sigma^2$). Set $m=0$: the packet moves at the speed of light without changing shape.
-- **Lattice artifacts.** Set $m=0$, $a=1$, $k_0=3$ (close to the zone edge $\pi/a$). Even with no mass, the packet crawls and spreads, because the lattice dispersion curve bends over. The continuum value in brackets is what the packet "should" do.
-- **A pulse released from rest.** With $m=0$ it splits into two half-height copies moving at $\pm1$. With $m>0$ the leading edges still travel along the light cone, but the field left behind rings at frequency $\approx m$. Nothing appears outside the cone.
+- **Crests run through the packet.** With the defaults ($m=1$, $k_0=1.5$), the blue dot rides a crest. It moves faster than the orange triangle, slides out of the front of the envelope and fades. In the history map the crest stripes lean further than the 45° light rays (faster than light), while the band of the packet leans less (slower). The measured envelope speed matches $d\omega/dk$. :preset[Try it]{mode=packet show=field m=1 k0=1.5 sig=6 a=0.25}
+- **Energy follows the envelope.** Switch to "Energy density". Energy moves with the group, not the crests, and the total $E$ stays constant. The ratio $P/E$ equals the group velocity: each mode carries momentum and energy in the ratio $k:\omega$. :preset[Try it]{mode=packet show=energy m=1 k0=1.5 sig=6 a=0.25}
+- **Mass makes packets spread.** Set $k_0 = 0.5$, $\sigma = 3$: the packet broadens quickly. Raise $\sigma$ to 12 and it barely spreads ($t_* \propto \sigma^2$). Set $m=0$: the packet moves at the speed of light without changing shape. :preset[Try it]{mode=packet show=field m=1 k0=0.5 sig=3 a=0.25}
+- **Lattice artifacts.** Set $m=0$, $a=1$, $k_0=3$ (close to the zone edge $\pi/a$). Even with no mass, the packet crawls and spreads, because the lattice dispersion curve bends over. The continuum value in brackets is what the packet "should" do. :preset[Try it]{mode=packet show=field m=0 k0=3 sig=6 a=1}
+- **A pulse released from rest.** With $m=0$ it splits into two half-height copies moving at $\pm1$. With $m>0$ the leading edges still travel along the light cone, but the field left behind rings at frequency $\approx m$. Nothing appears outside the cone. :preset[Try it]{mode=pulse show=field m=1 sig=1 a=0.25}
 :::
 
 ### What actually limits the speed?

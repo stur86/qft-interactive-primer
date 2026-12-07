@@ -1,13 +1,16 @@
 /**
  * Chain of N masses with fixed ends: a kick or pluck at one mass, evolved
  * exactly as a sum of normal modes (computed numerically, see chainModel.ts). Tap a mode bar or a dispersion dot to
- * isolate one mode.
+ * isolate one mode. The space–time map (masses across, time up) is computed
+ * for the whole window up front; Play moves a "now" line through it.
  */
 import { useMemo, useRef, useState } from "react";
 import { buildChain, displacement, type ChainModel as Model } from "./chainModel";
-import { AppletLayout, View, Slider, Segmented, PlayControls, ControlGroup, Readouts, useAnimationFrame, useCanvas, useColors, usePlaying, MONO, type Colors } from "../kit";
+import { AppletLayout, View, Slider, Segmented, PlayControls, ControlGroup, Readouts, useAnimationFrame, useCanvas, useColors, usePlaying, MONO, type Colors, usePreset, presetNumber } from "../kit";
 
-const COLS = 260;
+const ROWS = 240;
+/** Margins of the space–time map (the bottom one holds the labels and colour bar). */
+const ST = { L: 8, R: 8, T: 4, B: 22 };
 
 export default function Chain() {
   const C = useColors();
@@ -19,18 +22,32 @@ export default function Chain() {
   const [iso, setIso] = useState<number | null>(null);
   const [playing, setPlaying] = usePlaying();
   const [epoch, setEpoch] = useState(0); // bump to restart
+  usePreset((p) => {
+    const pN = presetNumber(p, "N"), pj = presetNumber(p, "j0"), pm = presetNumber(p, "mu"), pmode = presetNumber(p, "mode");
+    if (pN !== undefined) setN(pN);
+    if (pj !== undefined) setJ0(pj);
+    if (pm !== undefined) setMu(pm);
+    if (p.init === "kick" || p.init === "pluck") setKick(p.init === "kick");
+    setIso(pmode !== undefined && pmode >= 1 ? pmode - 1 : null); // preset counts modes from 1
+    setEpoch((e) => e + 1);
+  });
   const [tShown, setTShown] = useState(0);
 
   const model = useMemo(() => buildChain(N, mu, Math.min(j0, N), kick, iso), [N, mu, j0, kick, iso, epoch]);
-  const sim = useRef({ t: 0, cols: [] as Float64Array[], next: 0, colDt: 0.1 });
+  // The whole history window, one row per time step (exact mode sum).
+  const history = useMemo(() => {
+    const dt = (2.2 * (N + 1)) / ROWS;
+    return { dt, tEnd: dt * (ROWS - 1), rows: Array.from({ length: ROWS }, (_, r) => displacement(model, r * dt)) };
+  }, [model, N]);
+  const sim = useRef({ t: 0 });
   const last = useRef<Model | null>(null);
   if (last.current !== model) {
     last.current = model;
-    sim.current = { t: 0, cols: [], next: 0, colDt: (2.2 * (N + 1)) / COLS };
+    sim.current = { t: 0 };
   }
 
   const [chainRef, redrawChain] = useCanvas((g, W, H) => drawChain(g, W, H, model, displacement(model, sim.current.t), C, j0));
-  const [stRef, redrawST] = useCanvas((g, W, H) => drawSpaceTime(g, W, H, model, sim.current.cols, sim.current.colDt, C));
+  const [stRef, redrawST] = useCanvas((g, W, H) => drawSpaceTime(g, W, H, model, history, sim.current.t, C));
   const [modesRef] = useCanvas((g, W, H) => drawModes(g, W, H, model, C));
   const [dispRef] = useCanvas((g, W, H) => drawDispersion(g, W, H, model, mu, C));
 
@@ -38,17 +55,19 @@ export default function Chain() {
     const s = sim.current;
     if (playing) {
       s.t += dt * speed * 6;
-      while (s.next <= s.t) {
-        s.cols.push(displacement(model, s.next));
-        if (s.cols.length > COLS) s.cols.shift();
-        s.next += s.colDt;
-      }
+      if (s.t > history.tEnd) s.t = 0;
     }
     redrawChain();
     redrawST();
     if (Math.abs(s.t - tShown) > 0.09) setTShown(s.t);
   });
 
+  const onHistory = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.type === "pointermove" && !e.buttons) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const f = 1 - (e.clientY - r.top - ST.T) / (r.height - ST.T - ST.B);
+    sim.current.t = Math.max(0, Math.min(1, f)) * history.tEnd;
+  };
   const pick = (n: number) => setIso((cur) => (cur === n ? null : n));
   const onModesClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -74,8 +93,8 @@ export default function Chain() {
           <View label="The chain (displacement drawn vertically)">
             <canvas ref={chainRef} className="w-full h-36 block" />
           </View>
-          <View label="Space–time map: mass index j down the side, time across (now at the right). Orange = up, blue = down.">
-            <canvas ref={stRef} className="w-full h-48 block" />
+          <View label="Space–time map: mass j across, time upwards. The line is now; click or drag to move it.">
+            <canvas ref={stRef} className="w-full h-60 block cursor-row-resize touch-none" onPointerDown={onHistory} onPointerMove={onHistory} aria-label="Space–time map of the chain; click to set the time" />
           </View>
           <div className="grid sm:grid-cols-2 gap-3">
             <View label="Mode content (tap a bar)">
@@ -103,7 +122,7 @@ export default function Chain() {
                 { value: "pluck", label: "Pluck (position)" },
               ]}
             />
-            <PlayControls playing={playing} onToggle={() => setPlaying((p) => !p)} onRestart={() => setEpoch((e) => e + 1)}>
+            <PlayControls playing={playing} onToggle={() => setPlaying((p) => !p)} onRestart={() => (sim.current.t = 0)}>
               {iso !== null && (
                 <button className="btn btn-sm btn-ghost" onClick={() => setIso(null)}>
                   Back to the kick
@@ -162,46 +181,67 @@ function drawChain(g: CanvasRenderingContext2D, W: number, H: number, m: Model, 
 
 const off = typeof document !== "undefined" ? document.createElement("canvas") : null;
 
-function drawSpaceTime(g: CanvasRenderingContext2D, W: number, H: number, m: Model, cols: Float64Array[], colDt: number, C: Colors) {
+/** Diverging heat-map colour: blue down, orange up. */
+function heat(v: number, C: Colors): [number, number, number] {
+  const p = C.rgb.bg;
+  v = Math.max(-1, Math.min(1, v));
+  const a = Math.abs(v) ** 0.7, tg = v >= 0 ? C.rgb.secondary : C.rgb.primary;
+  return [p[0] + (tg[0] - p[0]) * a, p[1] + (tg[1] - p[1]) * a, p[2] + (tg[2] - p[2]) * a];
+}
+
+function drawSpaceTime(
+  g: CanvasRenderingContext2D, W: number, H: number, m: Model,
+  hist: { dt: number; tEnd: number; rows: Float64Array[] }, t: number, C: Colors,
+) {
   const N = m.N;
-  const L = 26, R = 6, T = 4, B = 16;
-  const w = W - L - R, h = H - T - B;
-  off!.width = COLS;
-  off!.height = N;
+  const { L, R, T, B } = ST, w = W - L - R, h = H - T - B;
+  off!.width = N;
+  off!.height = ROWS;
   const octx = off!.getContext("2d")!;
-  const img = octx.createImageData(COLS, N);
-  const p = C.rgb.bg, wa = C.rgb.secondary, co = C.rgb.primary;
-  const start = COLS - cols.length;
-  for (let i = 0; i < COLS; i++) {
-    const col = cols[i - start];
+  const img = octx.createImageData(N, ROWS);
+  for (let r = 0; r < ROWS; r++) {
+    const row = hist.rows[ROWS - 1 - r]!; // top row is the latest time
     for (let j = 0; j < N; j++) {
-      const k = 4 * (j * COLS + i);
-      let v = col ? col[j]! / m.scale : 0;
-      v = Math.max(-1, Math.min(1, v));
-      const a = Math.abs(v) ** 0.7;
-      const tg = v >= 0 ? wa : co;
-      img.data[k] = p[0] + (tg[0] - p[0]) * a;
-      img.data[k + 1] = p[1] + (tg[1] - p[1]) * a;
-      img.data[k + 2] = p[2] + (tg[2] - p[2]) * a;
-      img.data[k + 3] = 255;
+      const k = 4 * (r * N + j);
+      const [cr, cg, cb] = heat(row[j]! / m.scale, C);
+      img.data[k] = cr; img.data[k + 1] = cg; img.data[k + 2] = cb; img.data[k + 3] = 255;
     }
   }
   octx.putImageData(img, 0, 0);
   g.imageSmoothingEnabled = false;
   g.drawImage(off!, L, T, w, h);
+  const yNow = T + h - (h * (t / hist.dt + 0.5)) / ROWS;
+  g.fillStyle = C.alpha("bg", 0.55);
+  g.fillRect(L, T, w, yNow - T);
   g.strokeStyle = C.line;
+  g.lineWidth = 1;
   g.strokeRect(L + 0.5, T + 0.5, w - 1, h - 1);
+  g.strokeStyle = C.fg;
+  g.lineWidth = 1.5;
+  g.beginPath();
+  g.moveTo(L, yNow);
+  g.lineTo(L + w, yNow);
+  g.stroke();
+  const yb = H - 6;
   g.fillStyle = C.muted;
   g.font = MONO;
-  g.textAlign = "right";
-  g.fillText("1", L - 5, T + 10);
-  g.fillText(String(N), L - 5, T + h);
   g.textAlign = "left";
-  g.fillText("← past", L + 2, H - 3);
+  g.fillText("j = 1", L, yb);
   g.textAlign = "right";
-  g.fillText("now", L + w, H - 3);
-  g.textAlign = "center";
-  g.fillText(`window ${(COLS * colDt).toFixed(0)} time units`, L + w / 2, H - 3);
+  g.fillText(`t: 0 → ${hist.tEnd.toFixed(0)} (up) · j = ${N}`, L + w, yb);
+  const bw = Math.min(110, w * 0.22), bx = L + w * 0.36 - bw / 2;
+  for (let i = 0; i < bw; i++) {
+    const [cr, cg, cb] = heat(-1 + (2 * (i + 0.5)) / bw, C);
+    g.fillStyle = `rgb(${cr},${cg},${cb})`;
+    g.fillRect(bx + i, yb - 8, 1, 8);
+  }
+  g.strokeStyle = C.line;
+  g.strokeRect(bx + 0.5, yb - 7.5, bw - 1, 8);
+  g.fillStyle = C.muted;
+  g.textAlign = "right";
+  g.fillText("down", bx - 4, yb);
+  g.textAlign = "left";
+  g.fillText("up", bx + bw + 4, yb);
 }
 
 function drawModes(g: CanvasRenderingContext2D, W: number, H: number, m: Model, C: Colors) {

@@ -4,7 +4,7 @@
  */
 import { useState } from "react";
 import { Mafs, Coordinates, Plot as MPlot, Line, Text } from "mafs";
-import { AppletLayout, View, Slider, ControlGroup, Readouts, useColors } from "../kit";
+import { AppletLayout, View, Slider, ControlGroup, Readouts, useColors, usePreset, presetNumber } from "../kit";
 import { HBARC, yukawa, yukawaForce } from "./propagator";
 
 const MARKERS = [
@@ -21,6 +21,10 @@ export default function Yukawa() {
   const C = useColors();
   const [massless, setMassless] = useState(false);
   const [u, setU] = useState(Math.log10(139.57));
+  usePreset((p) => {
+    const pm = presetNumber(p, "mass");
+    if (pm !== undefined) choose(pm);
+  });
   const mass = massless ? 0 : 10 ** u; // MeV
   const mInv = mass / HBARC; // fm⁻¹
   const range = mass > 0 ? HBARC / mass : Infinity; // fm

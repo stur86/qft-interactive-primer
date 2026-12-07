@@ -1,9 +1,11 @@
 /**
  * Klein–Gordon field on a ring, evolved exactly: wave packets and pulses,
  * space–time history, lattice dispersion with phase/group slopes, E and P.
+ * The whole history window is computed up front (the evolution is exact), and
+ * Play moves a "now" line through it; click the history to jump in time.
  */
 import { useEffect, useRef, useState } from "react";
-import { AppletLayout, View, Slider, Segmented, PlayControls, ControlGroup, Readouts, useAnimationFrame, useCanvas, useColors, usePlaying, MONO, type Colors } from "../kit";
+import { AppletLayout, View, Slider, Segmented, PlayControls, ControlGroup, Readouts, useAnimationFrame, useCanvas, useColors, usePlaying, MONO, type Colors, usePreset, presetNumber } from "../kit";
 import { kgBuild, kgCompute, latticeOmega, type KGState } from "./kg";
 
 const LDOM = 120;
@@ -24,9 +26,9 @@ interface Sim {
   ed0: number;
   rowsF: Float32Array[];
   rowsE: Float32Array[];
-  rowT: number[];
-  next: number;
   dtRow: number;
+  /** Last time in the window; Play loops back to 0 after it. */
+  tEnd: number;
   cols: number;
   track: { x0: number; xu: number } | null;
 }
@@ -58,8 +60,7 @@ function pushRow(sim: Sim, t: number) {
     rf[c] = S.phi[j]!;
     re[c] = S.ed[j]! / sim.ed0;
   }
-  sim.rowsF.push(rf); sim.rowsE.push(re); sim.rowT.push(t);
-  if (sim.rowsF.length > ROWS) { sim.rowsF.shift(); sim.rowsE.shift(); sim.rowT.shift(); }
+  sim.rowsF.push(rf); sim.rowsE.push(re);
 }
 
 function setup(p: Params, aspect: number): Sim {
@@ -70,20 +71,33 @@ function setup(p: Params, aspect: number): Sim {
   // Scale time so that light rays are at 45° in the history plot.
   const Tw = LDOM * aspect;
   const sim: Sim = {
-    S, t: 0, ed0: mx, rowsF: [], rowsE: [], rowT: [], next: 0, dtRow: Tw / ROWS, cols: Math.min(S.N, 400),
+    S, t: 0, ed0: mx, rowsF: [], rowsE: [], dtRow: Tw / ROWS, tEnd: (Tw * (ROWS - 1)) / ROWS, cols: Math.min(S.N, 400),
     track: p.mode === "packet" ? { x0: peakX(S), xu: peakX(S) } : null,
   };
-  pushRow(sim, 0);
-  sim.next = sim.dtRow;
+  for (let r = 0; r < ROWS; r++) {
+    kgCompute(S, r * sim.dtRow);
+    pushRow(sim, r * sim.dtRow);
+  }
+  kgCompute(S, 0);
   return sim;
 }
 
-function advance(sim: Sim, t: number) {
-  while (sim.next <= t) {
-    kgCompute(sim.S, sim.next);
-    pushRow(sim, sim.next);
-    sim.next += sim.dtRow;
+/** Jump to time t, restarting the envelope tracker from t = 0 when going back. */
+function seek(sim: Sim, t: number) {
+  if (sim.track) {
+    let from = sim.t;
+    if (t < sim.t) {
+      sim.track.xu = sim.track.x0;
+      from = 0;
+    }
+    // walk in steps shorter than the packet width so the tracker follows it
+    for (let tt = from + 1; tt < t; tt += 1) advance(sim, tt);
   }
+  sim.t = t;
+  advance(sim, t);
+}
+
+function advance(sim: Sim, t: number) {
   kgCompute(sim.S, t);
   if (sim.track) {
     let d = peakX(sim.S) - wrap(sim.track.xu);
@@ -105,6 +119,17 @@ export default function LatticeKG() {
   const aspect = useRef(0.5);
 
   const set = (patch: Partial<Params>) => setP((old) => ({ ...old, ...patch }));
+  usePreset((q) => {
+    const patch: Partial<Params> = {};
+    if (q.mode === "packet" || q.mode === "pulse") patch.mode = q.mode;
+    if (q.show === "field" || q.show === "energy") patch.show = q.show;
+    for (const k of ["m", "k0", "sig", "a"] as const) {
+      const v = presetNumber(q, k);
+      if (v !== undefined) patch[k] = v;
+    }
+    set(patch);
+    setEpoch((e) => e + 1);
+  });
   const setMode = (mode: Params["mode"]) => {
     sigMemo.current[p.mode] = p.sig;
     set({ mode, sig: sigMemo.current[mode] });
@@ -131,8 +156,9 @@ export default function LatticeKG() {
   useAnimationFrame((dt) => {
     const s = sim.current;
     if (!s || !playing) return;
-    s.t += dt * speed * 5;
-    advance(s, s.t);
+    const t = s.t + dt * speed * 5;
+    if (t > s.tEnd) seek(s, 0);
+    else { s.t = t; advance(s, t); }
     redrawField();
     redrawST();
     if (++frame.current % 6 === 0) force((x) => x + 1); // refresh readouts ~10×/s
@@ -140,6 +166,15 @@ export default function LatticeKG() {
 
   const s = sim.current!;
   const pr = preds(p, s.S);
+  const onHistory = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.type === "pointermove" && !e.buttons) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const f = 1 - (e.clientY - r.top - ST.T) / (r.height - ST.T - ST.B);
+    seek(s, Math.max(0, Math.min(1, f)) * s.tEnd);
+    redrawField();
+    redrawST();
+    force((x) => x + 1);
+  };
   const packet = p.mode === "packet";
 
   return (
@@ -164,8 +199,8 @@ export default function LatticeKG() {
           >
             <canvas ref={fieldRef} className="w-full h-40 block" />
           </View>
-          <View label={`History: x across, t upwards (45° = speed of light) · ${p.show === "energy" ? "energy density" : "field φ (orange +, blue −)"}`}>
-            <canvas ref={stRef} className="w-full h-56 block" />
+          <View label={`History: x across, t upwards (45° = speed of light) · ${p.show === "energy" ? "energy density" : "field φ"}. The line is now; click or drag to move it.`}>
+            <canvas ref={stRef} className="w-full h-60 block cursor-row-resize touch-none" onPointerDown={onHistory} onPointerMove={onHistory} aria-label="Space–time history of the field; click to set the time" />
           </View>
           <View label="Lattice ω(k) (solid) · continuum (dashed) · light line ω = k (dotted)">
             <canvas ref={dispRef} className="w-full h-40 block" />
@@ -186,7 +221,7 @@ export default function LatticeKG() {
             )}
             <Slider label="Lattice spacing a" value={p.a} onChange={(a) => set({ a })} min={0.1} max={1} step={0.05} format={(v) => v.toFixed(2)} />
             <Slider label="Playback speed" value={speed} onChange={setSpeed} min={0.25} max={3} step={0.25} format={(v) => `${v}×`} />
-            <PlayControls playing={playing} onToggle={() => setPlaying((x) => !x)} onRestart={() => setEpoch((e) => e + 1)} />
+            <PlayControls playing={playing} onToggle={() => setPlaying((x) => !x)} onRestart={() => (seek(s, 0), redrawField(), redrawST(), force((x) => x + 1))} />
           </ControlGroup>
           <Readouts
             items={[
@@ -274,45 +309,48 @@ function drawField(g: CanvasRenderingContext2D, W: number, H: number, sim: Sim, 
 }
 
 const off = typeof document !== "undefined" ? document.createElement("canvas") : null;
+/** Margins of the history plot (the bottom one holds the axis labels and colour bar). */
+const ST = { L: 8, R: 8, T: 6, B: 22 };
+
+/** Heat-map colour: field φ diverging (blue −, orange +), energy density sequential. */
+function heat(v: number, show: Params["show"], C: Colors): [number, number, number] {
+  const bg = C.rgb.bg;
+  let tg: [number, number, number];
+  if (show === "energy") { v = Math.max(0, Math.min(1, v)) ** 0.6; tg = C.rgb.secondary; }
+  else { v = Math.max(-1, Math.min(1, v)); tg = v >= 0 ? C.rgb.secondary : C.rgb.primary; v = Math.abs(v) ** 0.6; }
+  return [bg[0] + (tg[0] - bg[0]) * v, bg[1] + (tg[1] - bg[1]) * v, bg[2] + (tg[2] - bg[2]) * v];
+}
 
 function drawSpaceTime(g: CanvasRenderingContext2D, W: number, H: number, sim: Sim, p: Params, C: Colors) {
-  const L = 8, R = 8, T = 6, B = 16, w = W - L - R, h = H - T - B;
+  const { L, R, T, B } = ST, w = W - L - R, h = H - T - B;
   const COLS = sim.cols;
   off!.width = COLS; off!.height = ROWS;
   const octx = off!.getContext("2d")!;
   const img = octx.createImageData(COLS, ROWS);
-  const bg = C.rgb.bg, wa = C.rgb.secondary, co = C.rgb.primary;
   const rows = p.show === "energy" ? sim.rowsE : sim.rowsF;
-  const n = rows.length;
   for (let r = 0; r < ROWS; r++) {
-    const row = n - 1 - r >= 0 ? rows[n - 1 - r] : null; // r = 0 (top) is the newest
+    const row = rows[ROWS - 1 - r]; // r = 0 (top) is the latest time
     for (let c = 0; c < COLS; c++) {
       const k = 4 * (r * COLS + c);
-      let v = row ? row[c]! : 0;
-      let tg: [number, number, number];
-      if (p.show === "energy") { v = Math.max(0, Math.min(1, v)) ** 0.6; tg = wa; }
-      else { v = Math.max(-1, Math.min(1, v)); tg = v >= 0 ? wa : co; v = Math.abs(v) ** 0.6; }
-      img.data[k] = bg[0] + (tg[0] - bg[0]) * v;
-      img.data[k + 1] = bg[1] + (tg[1] - bg[1]) * v;
-      img.data[k + 2] = bg[2] + (tg[2] - bg[2]) * v;
-      img.data[k + 3] = 255;
+      const [cr, cg, cb] = heat(row ? row[c]! : 0, p.show, C);
+      img.data[k] = cr; img.data[k + 1] = cg; img.data[k + 2] = cb; img.data[k + 3] = 255;
     }
   }
   octx.putImageData(img, 0, 0);
   g.imageSmoothingEnabled = false;
   g.drawImage(off!, L, T, w, h);
-  g.strokeStyle = C.line; g.strokeRect(L + 0.5, T + 0.5, w - 1, h - 1);
-  if (!n) return;
-  const tNew = sim.rowT[n - 1]!;
   const X = (x: number) => L + (w * x) / LDOM;
-  const Yt = (tt: number) => T + (h * ((tNew - tt) / sim.dtRow + 0.5)) / ROWS;
-  const tOld = Math.max(0, tNew - (ROWS - 1) * sim.dtRow);
+  const Yt = (tt: number) => T + h - (h * (tt / sim.dtRow + 0.5)) / ROWS;
+  // the future (above now) is faded
+  const yNow = Yt(sim.t);
+  g.fillStyle = C.alpha("bg", 0.55); g.fillRect(L, T, w, yNow - T);
+  g.strokeStyle = C.line; g.lineWidth = 1; g.strokeRect(L + 0.5, T + 0.5, w - 1, h - 1);
   const path = (v: number, col: string, dash: number[]) => {
     g.save(); g.beginPath(); g.rect(L, T, w, h); g.clip();
     g.setLineDash(dash); g.strokeStyle = col; g.lineWidth = 1.3; g.beginPath();
     let prev: number | null = null;
     for (let i = 0; i <= 120; i++) {
-      const tt = tOld + ((tNew - tOld) * i) / 120;
+      const tt = (sim.tEnd * i) / 120;
       const x = wrap(sim.S.x0 + v * tt);
       if (prev === null || Math.abs(x - prev) > LDOM / 2) g.moveTo(X(x), Yt(tt));
       else g.lineTo(X(x), Yt(tt));
@@ -320,11 +358,24 @@ function drawSpaceTime(g: CanvasRenderingContext2D, W: number, H: number, sim: S
     }
     g.stroke(); g.setLineDash([]); g.restore();
   };
-  if (tOld < LDOM / 2) { path(1, C.muted, [2, 3]); path(-1, C.muted, [2, 3]); }
+  path(1, C.muted, [2, 3]); path(-1, C.muted, [2, 3]);
   if (p.mode === "packet") path(preds(p, sim.S).vg, C.alpha("fg", 0.55), [6, 4]);
-  g.fillStyle = C.muted; g.font = MONO;
-  g.textAlign = "left"; g.fillText("x = 0", L, H - 3);
-  g.textAlign = "right"; g.fillText(`t: ${tOld.toFixed(0)} → ${tNew.toFixed(0)} (up)`, L + w, H - 3);
+  g.strokeStyle = C.fg; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(L, yNow); g.lineTo(L + w, yNow); g.stroke();
+  // labels and colour bar
+  const yb = H - 6;
+  g.fillStyle = C.muted; g.font = MONO; g.textBaseline = "alphabetic";
+  g.textAlign = "left"; g.fillText("x = 0", L, yb);
+  g.textAlign = "right"; g.fillText(`t: 0 → ${sim.tEnd.toFixed(0)} (up)`, L + w, yb);
+  const bw = Math.min(140, w * 0.3), bx = L + w / 2 - bw / 2, lo = p.show === "energy" ? 0 : -1;
+  for (let i = 0; i < bw; i++) {
+    const [cr, cg, cb] = heat(lo + ((1 - lo) * (i + 0.5)) / bw, p.show, C);
+    g.fillStyle = `rgb(${cr},${cg},${cb})`; g.fillRect(bx + i, yb - 8, 1, 8);
+  }
+  g.strokeStyle = C.line; g.strokeRect(bx + 0.5, yb - 7.5, bw - 1, 8);
+  g.fillStyle = C.muted;
+  g.textAlign = "right"; g.fillText(p.show === "energy" ? "0" : "φ −", bx - 4, yb);
+  g.textAlign = "left"; g.fillText(p.show === "energy" ? "peak" : "+", bx + bw + 4, yb);
 }
 
 function drawDispersion(g: CanvasRenderingContext2D, W: number, H: number, S: KGState, p: Params, C: Colors) {

@@ -60,9 +60,11 @@ A side note.
 
 ```markdown
 :::applet{#lattice-kg title="Klein–Gordon on a lattice"}
-- **Crests run through the packet.** ...
+- **Crests run through the packet.** ... :preset[Try it]{mode=packet m=1 k0=1.5}
 :::
 ```
+
+**Presets.** `:preset[label]{key=value …}` inside an applet's notes is a button that sets the applet's controls, so the reader lands on the case a bullet describes. Put it at the end of the bullet. Only the keys the applet lists in `params` in `src/applets/registry.ts` are allowed; `bun test` checks this.
 
 ### Exercises and derivations
 
@@ -135,7 +137,11 @@ Two or three sentences, Markdown and math allowed. No nested ::: blocks.
    - `useColors()` gives theme colours (light/dark aware) for canvas drawing; Mafs follows the theme by itself.
    - `useAnimationFrame(cb, active)` for animation; `usePlaying()` starts paused if the reader prefers reduced motion.
    - Numerics with [numeric-2](https://stur86.github.io/numeric-2/docs/) (FFT, eigensolvers, ODEs, random numbers). Put the physics in a pure `.ts` module with a unit test, and keep the `.tsx` file for drawing and controls.
-3. Register it in `src/applets/registry.ts` with an id and a one-line blurb.
-4. Use it in Markdown with `:::applet{#id title="…"}`.
+3. Register it in `src/applets/registry.ts` with an id, a one-line blurb, and `params`: the keys its presets may set.
+4. Accept presets with `usePreset((p) => …)` from the kit. Values arrive as strings; parse numbers with `presetNumber(p, key)` and ignore keys you do not recognise.
+5. Use it in Markdown with `:::applet{#id title="…"}`.
+6. Choose defaults that already show the effect the notes describe. A space–time map should show its whole window from the start (compute it up front and let Play move a "now" line), with $x$ across and $t$ up. Every heat map gets a colour bar.
+
+**Precomputed data.** Heavy numerics (exact diagonalisation, large Monte Carlo runs) run offline. The generators live in `scripts/data/`, a [uv](https://docs.astral.sh/uv/) project with numpy and scipy. Run one from the repository root, for example `uv run --project scripts/data python scripts/data/six_site_spectrum.py`. Each writes its JSON next to the applet that reads it (here `src/applets/ch2/spectra.json`). Commit the script and the JSON together.
 
 Applets load lazily, so they do not slow down the first page load.

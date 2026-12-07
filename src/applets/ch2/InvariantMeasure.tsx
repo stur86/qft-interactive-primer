@@ -1,14 +1,19 @@
 /** Boosting a set of momentum states along the mass shell (1+1 D, m = 1): why dp/2E. */
 import { useState } from "react";
 import { Mafs, Coordinates, Plot as MPlot, Line, Point, Text } from "mafs";
-import { AppletLayout, View, Slider, Segmented, Readouts, ControlGroup, useColors } from "../kit";
+import { AppletLayout, View, Slider, Segmented, Readouts, ControlGroup, useColors, usePreset, presetNumber } from "../kit";
 
 const PM = 4.2;
 
 export default function InvariantMeasure() {
   const C = useColors();
   const [set, setSet] = useState<"p" | "eta">("p");
-  const [beta, setBeta] = useState(0);
+  const [beta, setBeta] = useState(0.8);
+  usePreset((p) => {
+    if (p.set === "p" || p.set === "eta") setSet(p.set);
+    const b = presetNumber(p, "beta");
+    if (b !== undefined) setBeta(b);
+  });
   // Rapidities of the original set.
   const base = Array.from({ length: 25 }, (_, i) => i - 12).map((i) => (set === "p" ? Math.asinh(0.25 * i) : 0.15 * i));
   const col = set === "p" ? C.secondary : C.accent;

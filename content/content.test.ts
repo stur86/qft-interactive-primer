@@ -87,6 +87,24 @@ describe("links and applets", () => {
     expect(bad).toEqual([]);
   });
 
+  test("presets sit inside applet notes and use only keys the applet declares", () => {
+    const bad: string[] = [];
+    for (const d of trees) {
+      const inside = new Set<unknown>();
+      for (const a of elements(d.tree, "x-applet")) {
+        const params = applets[a.properties.appletId]?.params ?? [];
+        for (const p of elements(a, "x-preset")) {
+          inside.add(p);
+          const keys = Object.keys(JSON.parse(p.properties.values) as Record<string, string>);
+          if (!keys.length) bad.push(`${d.name}: empty preset in ${a.properties.appletId}`);
+          for (const k of keys) if (!params.includes(k)) bad.push(`${d.name}: ${a.properties.appletId} has no preset key "${k}"`);
+        }
+      }
+      for (const p of elements(d.tree, "x-preset")) if (!inside.has(p)) bad.push(`${d.name}: preset outside an applet`);
+    }
+    expect(bad).toEqual([]);
+  });
+
   test("every applet is registered", () => {
     const bad: string[] = [];
     for (const d of trees) for (const a of elements(d.tree, "x-applet")) if (!applets[a.properties.appletId]) bad.push(`${d.name}: ${a.properties.appletId}`);

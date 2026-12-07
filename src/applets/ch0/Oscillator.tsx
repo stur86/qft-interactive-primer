@@ -1,7 +1,7 @@
 /** Number states and coherent states of the quantum harmonic oscillator (m = ω = ħ = 1). */
 import { useState } from "react";
 import { Mafs, Coordinates, Plot as MPlot, Line, Polygon, Point, Text } from "mafs";
-import { AppletLayout, View, Slider, Segmented, PlayControls, Readouts, ControlGroup, useAnimationFrame, useColors, usePlaying } from "../kit";
+import { AppletLayout, View, Slider, Segmented, PlayControls, Readouts, ControlGroup, useAnimationFrame, useColors, usePlaying, usePreset, presetNumber } from "../kit";
 
 const XR = 6.2;
 const EMAX = 13;
@@ -33,6 +33,12 @@ export default function Oscillator() {
   const [alpha, setAlpha] = useState(2);
   const [t, setT] = useState(0);
   const [playing, setPlaying] = usePlaying();
+  usePreset((p) => {
+    if (p.state === "number" || p.state === "coherent") setMode(p.state === "number" ? "num" : "coh");
+    const pn = presetNumber(p, "n"), pa = presetNumber(p, "alpha");
+    if (pn !== undefined) setN(pn);
+    if (pa !== undefined) setAlpha(pa);
+  });
   useAnimationFrame((dt) => setT((x) => x + dt * 1.8), playing);
 
   let shapes: React.ReactNode;
