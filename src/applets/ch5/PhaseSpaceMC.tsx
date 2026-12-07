@@ -56,7 +56,10 @@ export default function PhaseSpaceMC() {
   const hist = useMemo(() => histogram(run, n, m), [run, n, m]);
   const events = hist.reduce((a, b) => a + b, 0);
   const expected = useMemo(() => expectedHistogram(m, res, events), [m, resKey, events]); // eslint-disable-line react-hooks/exhaustive-deps
-  const hTop = Math.max(1, ...hist, ...expected) * 1.15;
+  // leave room above the highest tick label, and below the axis for the x labels
+  const hMax = Math.max(1, ...hist, ...expected) * 1.1;
+  const hStep = niceStep(hMax);
+  const hTop = Math.ceil(hMax / hStep) * hStep + hStep * 0.4;
 
   const [dalitzRef] = useCanvas((g, W, H) => drawDalitz(g, W, H, C, run, n, m, res));
   const binW = (mhi - mlo) / BINS;
@@ -111,7 +114,7 @@ export default function PhaseSpaceMC() {
               { label: "expected", color: C.secondary },
             ]}
           >
-            <Plot x={[-0.04, 1.02]} y={[-hTop * 0.06, hTop]} height={170} xStep={0.1} yStep={niceStep(hTop)} yLabels={(v) => String(Math.round(v))}>
+            <Plot x={[-0.04, 1.02]} y={[-hTop * 0.16, hTop]} height={170} xStep={0.1} yStep={hStep} yLabels={(v) => (v < 0 ? "" : String(Math.round(v)))}>
               {hist.map((c, i) =>
                 c > 0 ? (
                   <Polygon
