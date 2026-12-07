@@ -190,7 +190,7 @@ export default function Minkowski() {
               { label: "P in B's frame", value: `t′ = ${tp.toFixed(2)}, x′ = ${xp.toFixed(2)}` },
               { label: "Interval s² (both frames)", value: `${s2.toFixed(3)} = ${s2p.toFixed(3)}` },
               { label: "Separation of P from origin", value: kind },
-              { label: "γ, rapidity η", value: `γ = ${gam.toFixed(3)}, η = ${Math.atanh(v).toFixed(3)}` },
+              { label: "γ, rapidity ζ", value: `γ = ${gam.toFixed(3)}, ζ = ${Math.atanh(v).toFixed(3)}` },
             ]}
           />
         </>

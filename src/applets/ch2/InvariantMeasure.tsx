@@ -72,12 +72,12 @@ export default function InvariantMeasure() {
                 { value: "eta", label: "dp/2E (rapidity)" },
               ]}
             />
-            <Slider label="Boost rapidity β" value={beta} onChange={setBeta} min={-1.5} max={1.5} step={0.01} format={(v) => v.toFixed(2)} />
+            <Slider label="Boost rapidity Δζ" value={beta} onChange={setBeta} min={-1.5} max={1.5} step={0.01} format={(v) => v.toFixed(2)} />
           </ControlGroup>
           <Readouts
             items={[
               { label: "Gaps in p (states with |p| < 2.5)", value: range(dp) },
-              { label: "Gaps in rapidity η", value: range(de) },
+              { label: "Gaps in rapidity ζ", value: range(de) },
             ]}
           />
         </>

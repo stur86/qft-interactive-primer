@@ -3,6 +3,7 @@
 - Chapter 0 and the glossary write the Compton wavelength as $\hbar/(mc) = \hbar c/(mc^2)$, so it is clear which constants divide and how the number in fm comes out.
 - The constants and changelog pop-ups now fit on a phone screen.
 - Number answers on phones open the full keyboard, so scientific notation such as `6.6e-22` can be typed.
+- Rapidity is now written $\zeta$ instead of $\eta$, which is the metric. The boost in the Chapter 2 invariant-measure applet is $\Delta\zeta$ instead of $\beta$, which usually means a velocity.
 
 ## 0.6.0 — 2026-12-07
 

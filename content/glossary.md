@@ -49,7 +49,7 @@ A linear map $x'^\mu = \Lambda^\mu{}_\nu x^\nu$ that keeps the interval fixed: $
 :::
 
 :::define{#rapidity term="Rapidity" see="/chapter/units-spacetime-oscillators#boosts-are-hyperbolic-rotations"}
-The "hyperbolic angle" $\eta$ of a boost, with $v = \tanh\eta$ and $\gamma = \cosh\eta$. Rapidities of boosts along one axis simply add.
+The "hyperbolic angle" $\zeta$ of a boost, with $v = \tanh\zeta$ and $\gamma = \cosh\zeta$. Rapidities of boosts along one axis simply add. This book writes $\zeta$ because $\eta$ is the metric. Particle physicists usually write rapidity as $y$, and use $\eta$ for a different quantity, the pseudorapidity $-\ln\tan(\theta/2)$.
 :::
 
 :::define{#klein-gordon term="Klein–Gordon equation" aliases="Klein-Gordon equation, Klein–Gordon, KG equation" see="/chapter/classical-fields#deriving-it"}
