@@ -7,6 +7,7 @@ import ch00 from "./chapters/00-oscillators.md" with { type: "text" };
 import ch01 from "./chapters/01-classical-fields.md" with { type: "text" };
 import ch02 from "./chapters/02-canonical-quantisation.md" with { type: "text" };
 import ch03 from "./chapters/03-causality-propagators.md" with { type: "text" };
+import ch04 from "./chapters/04-feynman-diagrams.md" with { type: "text" };
 import home from "./home.md" with { type: "text" };
 import glossary from "./glossary.md" with { type: "text" };
 import bibliography from "./bibliography.md" with { type: "text" };
@@ -33,7 +34,7 @@ export function splitFrontMatter(src: string): { meta: Record<string, unknown>; 
   return { meta: (parseYaml(m[1]!) ?? {}) as Record<string, unknown>, body: src.slice(m[0].length) };
 }
 
-const chapterSources = [ch00, ch01, ch02, ch03];
+const chapterSources = [ch00, ch01, ch02, ch03, ch04];
 
 export const chapters: Chapter[] = chapterSources
   .map((src) => {
@@ -44,7 +45,6 @@ export const chapters: Chapter[] = chapterSources
 
 /** Chapters in the course plan that are not written yet. */
 export const plannedChapters: ChapterMeta[] = [
-  { number: 4, slug: "feynman-diagrams", part: "II. Interactions", title: "Perturbation theory and Feynman diagrams", short: "Feynman diagrams", summary: "Interaction picture, Dyson series, Wick's theorem, Feynman rules and symmetry factors." },
   { number: 5, slug: "scattering", part: "II. Interactions", title: "Scattering", short: "Scattering", summary: "S-matrix, LSZ reduction, cross sections, decay rates and phase space." },
   { number: 6, slug: "path-integrals", part: "II. Interactions", title: "Path integrals", short: "Path integrals", summary: "From the quantum-mechanical path integral to Z[J]; Euclidean time and statistical mechanics." },
   { number: 7, slug: "renormalisation", part: "II. Interactions", title: "Loops and renormalisation", short: "Renormalisation", summary: "Divergent loops, regularisation, counterterms, running couplings and the renormalisation group." },
