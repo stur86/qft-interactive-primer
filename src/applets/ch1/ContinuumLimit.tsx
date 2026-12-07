@@ -1,7 +1,7 @@
 /** A travelling wave on a lattice versus the continuum: dispersion error and aliasing. */
 import { useState } from "react";
 import { Mafs, Coordinates, Plot as MPlot, Line, Point, Polyline, Text } from "mafs";
-import { AppletLayout, View, Slider, PlayControls, Readouts, ControlGroup, useAnimationFrame, useColors, usePlaying } from "../kit";
+import { AppletLayout, View, Slider, PlayControls, Readouts, ControlGroup, useAnimationFrame, useColors, usePlaying, usePreset, presetNumber } from "../kit";
 
 const XR = 16;
 const KMAX = 6.4;
@@ -13,6 +13,12 @@ export default function ContinuumLimit() {
   const [m, setM] = useState(0);
   const [t, setT] = useState(0);
   const [playing, setPlaying] = usePlaying();
+  usePreset((p) => {
+    const pa = presetNumber(p, "a"), pk = presetNumber(p, "k"), pm = presetNumber(p, "m");
+    if (pa !== undefined) setA(pa);
+    if (pk !== undefined) setK(pk);
+    if (pm !== undefined) setM(pm);
+  });
   useAnimationFrame((dt) => setT((x) => x + dt * 1.2), playing);
 
   const wl = (q: number) => Math.sqrt(m * m + (4 / (a * a)) * Math.sin((q * a) / 2) ** 2);

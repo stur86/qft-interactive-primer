@@ -4,7 +4,7 @@
  */
 import { useState } from "react";
 import { Mafs, Coordinates, Plot as MPlot, Line, Point, Polyline, Text } from "mafs";
-import { AppletLayout, View, Slider, Segmented, ControlGroup, Readouts, useColors } from "../kit";
+import { AppletLayout, View, Slider, Segmented, ControlGroup, Readouts, useColors, usePreset, presetNumber } from "../kit";
 import { modePropagator, prescriptionOf, prescriptionSides, type PoleSides, type Prescription } from "./propagator";
 
 const PX = 4; // half-width of the p⁰ window
@@ -53,6 +53,13 @@ export default function Contour() {
   const [E, setE] = useState(1.5);
   const [t, setT] = useState(3);
   const [view, setView] = useState<"contour" | "ieps">("contour");
+  usePreset((p) => {
+    if (p.presc && p.presc in prescriptionSides) setSides(prescriptionSides[p.presc as Prescription]);
+    if (p.view === "contour" || p.view === "ieps") setView(p.view);
+    const pE = presetNumber(p, "E"), pt = presetNumber(p, "t");
+    if (pE !== undefined) setE(pE);
+    if (pt !== undefined) setT(pt);
+  });
   const name = prescriptionOf(sides);
 
   // Which poles the closed loop encloses for this sign of t

@@ -41,7 +41,7 @@ const CONTAINERS = new Set([
   "define",
 ]);
 const LEAVES = new Set(["chapter-list", "applet", "hint", "explain"]);
-const TEXTS = new Set(["term"]);
+const TEXTS = new Set(["term", "preset"]);
 
 function setH(node: AnyNode, hName: string, props: Record<string, string | number | boolean>) {
   node.data = node.data ?? {};
@@ -86,6 +86,13 @@ export function remarkBookDirectives(options: DirectiveOptions = {}) {
           const text = `:${node.name}${label}${attrsToString(node.attributes)}`;
           (parent as Parent).children.splice(index!, 1, { type: "text", value: text } as RootContent);
           return SKIP;
+        }
+        if (node.name === "preset") {
+          // :preset[Try it]{m=0.5 lam=12}: a button in applet notes that sets the controls
+          const values: Record<string, string> = {};
+          for (const [k, v] of Object.entries(attrs)) if (k !== "id" && k !== "class") values[k] = String(v ?? "");
+          setH(node, "x-preset", { values: JSON.stringify(values) });
+          return;
         }
         setH(node, "x-term", { termId: attrs.id ?? "", text: plain(node) });
         return;

@@ -198,6 +198,6 @@ A shorter survey chapter; the reader chooses what to follow up.
 
 - **Numerics:** numeric-2 throughout. Planned uses: `ifft` for mode sums (done in Ch. 1) and the split-operator Dirac evolution (Ch. 9); `eighTridiagonal`/`eigh` for lattice normal modes (done in Ch. 0) and small exact diagonalisations; `defaultRng` for all Monte Carlo (Ch. 5, 6, 8, 12), seeded so runs are reproducible; `ode.dopri` for classical field or particle trajectories where no closed form exists (e.g. kink solutions, Ch. 8); `interpolate.spline` for smooth curves from precomputed data.
 - **Applet infrastructure for Part II:** a Web Worker helper in `src/applets/kit` for Monte Carlo applets (Ch. 6, 7, 8, 12). Special functions numeric-2 lacks live in the kit (`bessel.ts`: $J_1$, $Y_1$, $I_1$, $K_1$, done for Ch. 3).
-- **Precomputed data:** keep generator scripts in `scripts/data/` (e.g. regenerate `spectra.json` for Ch. 2).
+- **Precomputed data:** generator scripts live in `scripts/data/`, a uv project (numpy, scipy). `six_site_spectrum.py` writes `src/applets/ch2/spectra.json`: energies, bare quanta ⟨N⟩ and spectral weights for every level.
 - **Glossary growth:** about 10 new entries per chapter, each linked to its section.
 - **Review pass after each Part:** reread the Part with *Fill in derivations* on to check that it reads as continuous text, and check that every forward reference ("Chapter N shows…") still matches the plan.

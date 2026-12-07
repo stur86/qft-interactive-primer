@@ -107,11 +107,11 @@ $$
 For $m\tau\gg1$ this behaves like $e^{-imt}/t^{3/2}$: a particle at rest has energy $m$, so its amplitude rotates at frequency $m$ while it spreads. Two features matter below. Inside the cone $D$ has an **imaginary part**, and that part changes sign between the future ($t>0$) and the past ($t<0$). On the cone itself there is also a singular term proportional to $\delta\big((x-y)^2\big)$, again imaginary and odd in $t$.
 
 :::applet{#propagator-map title="The amplitude D(x) over spacetime"}
-- **Re D leaks out.** With "Re D" shown, the colour extends outside the dashed light cone and fades over a distance of about $1/m$. Raise $m$: the leak shrinks. On the slice plot at $t=0$, the curve at large $|x|$ runs parallel to the dashed $e^{-m\rho}$ slope.
-- **Im D does not.** Switch to "Im D". Outside the cone it is exactly zero: background colour, and no curve on the slice. All of it sits inside the cone and on the cone itself (the solid line).
-- **Future versus past.** Put the probe inside the cone at $t>0$, then move the slice to $-t$. Re D is the same; Im D flips sign. The readout $2i\,\mathrm{Im}\,D$ is the commutator of the next section.
-- **Massless field.** Set $m=0$. Outside the cone Re D falls only like $1/x^2$. Im D vanishes everywhere except *on* the cone: a massless disturbance travels exactly at the speed of light and leaves nothing behind.
-- **Rings inside the cone.** With $m=2$ or more, Re D and Im D oscillate along the time axis at frequency $m$ (the dips on the log plot are the zeros of $J_1$ and $Y_1$).
+- **Re D leaks out.** With "Re D" shown, the colour extends outside the dashed light cone and fades over a distance of about $1/m$. Raise $m$: the leak shrinks. On the slice plot at $t=0$, the curve at large $|x|$ runs parallel to the dashed $e^{-m\rho}$ slope. :preset[Try it]{part=re m=1 t=0 x=2.5}
+- **Im D does not.** Switch to "Im D". Outside the cone it is exactly zero: background colour, and no curve on the slice. All of it sits inside the cone and on the cone itself (the solid line). :preset[Try it]{part=im m=1 t=0 x=2.5}
+- **Future versus past.** Put the probe inside the cone at $t>0$, then move the slice to $-t$. Re D is the same; Im D flips sign. The readout $2i\,\mathrm{Im}\,D$ is the commutator of the next section. :preset[Try it]{part=im m=1 t=3 x=1}
+- **Massless field.** Set $m=0$. Outside the cone Re D falls only like $1/x^2$. Im D vanishes everywhere except *on* the cone: a massless disturbance travels exactly at the speed of light and leaves nothing behind. :preset[Try it]{part=re m=0 t=0 x=2.5}
+- **Rings inside the cone.** With $m=2$ or more, Re D and Im D oscillate along the time axis at frequency $m$ (the dips on the log plot are the zeros of $J_1$ and $Y_1$). :preset[Try it]{part=re m=2 t=4 x=0}
 :::
 
 ## Microcausality
@@ -266,11 +266,11 @@ $$
 The first term is a sharp front on the light cone. The second is a wake *inside* the cone that rings at frequency $m$. For $m=0$ the wake is absent: a flash of light passes and is gone. This is the ringing tail you saw behind the pulse in the [lattice applet](/chapter/classical-fields#wave-packets-and-why-they-spread).
 
 :::applet{#contour title="Contours, poles and boundary conditions"}
-- **Retarded.** Choose "Retarded". For $t<0$ the closing arc is above, and no pole is inside: $G=0$. For $t>0$ both poles are inside, and $G = -i\sin(Et)/E$, the kicked oscillator (times $-i$, because this is $D_R$ and $G_R = iD_R$).
-- **Advanced.** The mirror image: the field rings *before* the kick and is silent afterwards. A valid solution of the equation, but not a sensible response.
-- **Feynman.** Pass above $+E$ and below $-E$. For $t>0$ only $e^{-iEt}$ survives (positive frequency, moving forward in time); for $t<0$ only $e^{+iEt}$. $|G|$ is constant: no switching on and off.
+- **Retarded.** Choose "Retarded". For $t<0$ the closing arc is above, and no pole is inside: $G=0$. For $t>0$ both poles are inside, and $G = -i\sin(Et)/E$, the kicked oscillator (times $-i$, because this is $D_R$ and $G_R = iD_R$). :preset[Try it]{presc=retarded view=contour t=2}
+- **Advanced.** The mirror image: the field rings *before* the kick and is silent afterwards. A valid solution of the equation, but not a sensible response. :preset[Try it]{presc=advanced view=contour t=-2}
+- **Feynman.** Pass above $+E$ and below $-E$. For $t>0$ only $e^{-iEt}$ survives (positive frequency, moving forward in time); for $t<0$ only $e^{+iEt}$. $|G|$ is constant: no switching on and off. :preset[Try it]{presc=feynman view=contour t=2}
 - **Flip one pole at a time.** Every pair of choices differs by one pole's contribution, $e^{\mp iEt}/2E$: a free solution. The jump in slope at $t=0$ is the same for all four, which is what makes each of them a Green's function.
-- **Shifted poles.** Switch "Draw as" to "Shifted poles". Passing *above* a pole is the same as moving the pole slightly *below* the real axis and integrating straight along it. That is the $i\epsilon$ trick of the next section.
+- **Shifted poles.** Switch "Draw as" to "Shifted poles". Passing *above* a pole is the same as moving the pole slightly *below* the real axis and integrating straight along it. That is the $i\epsilon$ trick of the next section. :preset[Try it]{presc=feynman view=ieps}
 :::
 
 ## Time ordering and the Feynman propagator
@@ -480,9 +480,9 @@ A popular heuristic says the same: to emit a particle of mass $m$ the sources mu
 One more fact, for later: the sign depends on the spin of the exchanged particle. Exchanging a scalar (spin 0) makes like sources **attract**, as found here. Exchanging a vector (spin 1), such as the photon, makes like charges **repel**. Chapter 10 shows where the extra sign comes from.
 
 :::applet{#yukawa title="The Yukawa potential"}
-- **Range on a log scale.** The top plot shows $V/V_{\text{massless}} = e^{-r/\text{range}}$ against $\log r$. Choose "pion": the force switches off around $1.4$ fm. Choose "W boson": it switches off almost 600 times closer in.
+- **Range on a log scale.** The top plot shows $V/V_{\text{massless}} = e^{-r/\text{range}}$ against $\log r$. Choose "pion": the force switches off around $1.4$ fm. Choose "W boson": it switches off almost 600 times closer in. :preset[Try it]{mass=139.57}
 - **Same shape, different scale.** Drag the mass slider. On the log axis the curve only slides sideways: every Yukawa potential is the same function of $r/\text{range}$.
-- **Massless.** Choose "massless": the curve is flat at 1, the potential is the pure $1/r$ of the dashed line, and the range readout is infinite.
+- **Massless.** Choose "massless": the curve is flat at 1, the potential is the pure $1/r$ of the dashed line, and the range readout is infinite. :preset[Try it]{mass=0}
 - **Short distances.** In the bottom plot, at $r\ll1/m$ the Yukawa potential and force track the $1/r$ curve closely. At short distances the mass of the exchanged particle does not matter: the same lesson as $D(x)$ at short distances.
 :::
 

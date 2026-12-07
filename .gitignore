@@ -35,3 +35,7 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # Existing files
 old_project/
+
+# Python (scripts/data is a uv project)
+.venv/
+__pycache__/

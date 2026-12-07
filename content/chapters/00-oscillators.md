@@ -140,10 +140,13 @@ $$
 
 the spacetime version of $O^{\mathsf T} O = 1$ for rotations.
 
-:::applet{#minkowski title="A Minkowski diagram under a boost"}
-- The boosted axes close in towards the light cone like scissors. They never cross it, because no boost reaches $v=1$.
-- P slides along its hyperbola when you change $v$. Its coordinates change; $s^2$ does not.
-- Put P outside the light cone (spacelike) with small $t>0$. Some boosts give $t'<0$: the observers disagree about whether P happened before or after the origin. Inside the cone this never happens.
+:::applet{#minkowski title="Two observers, two meanings of now"}
+- **Each observer has a "now".** A stands still; B moves at $v$. The green line is everything that happens at the same time for the chosen observer, and it sweeps up as that observer's clock runs. The strip below lays the line flat: it is what that observer would call "the world at this instant".
+- **Their "nows" are tilted.** Switch between A and B. A's now is horizontal. B's now is tilted along the $x'$ axis, so B pairs events into "simultaneous" differently. The two observers slice the same spacetime in different ways. :preset[Try it]{v=0.6 frame=B tau=1.5}
+- **Each sees the other's clock run slow.** In A's now, B's clock reads $\tau/\gamma$. Switch to B's now: A's clock reads $\tau/\gamma$ too. No contradiction, because they compare clocks at different pairs of events. Compare the dots on the two worldlines: one per unit of each clock's own time.
+- **Light is the same for both.** In either strip the two light pulses, sent from the origin at time 0, sit at $\pm\tau$: the speed of light is 1 in every frame.
+- **The axes close like scissors.** Change $v$. B's axes $t'$ and $x'$ close in towards the light cone. They never cross it, because no boost reaches $v=1$. P slides along its hyperbola: its coordinates change; $s^2$ does not.
+- **Before or after?** Put P outside the light cone (spacelike) with small $t>0$. Some boosts give $t'<0$: play B's now and P happens before B's clock passes 0. Inside the cone this never happens. :preset[Try it]{v=0.8 frame=B px=1.6 pt=0.6 tau=0}
 :::
 
 :::::exercise{#ch0-boost title="Boosts keep the metric" kind="derivation"}
@@ -341,8 +344,8 @@ It evolves as $|\alpha\rangle \to |\alpha e^{-i\omega t}\rangle$, so $\langle\ha
 
 :::applet{#oscillator title="Number states and coherent states"}
 - In a number state the density does not move, while the thin line (the real part of $\psi$) rotates in phase. The phase changes, but nothing you can observe moves.
-- For large $n$, compare the filled density with the dashed curve: the classical probability of finding the particle at $x$ (largest at the turning points, where it moves slowly). On average the quantum density approaches it: the correspondence principle.
-- Switch to a coherent state. The packet keeps its shape and swings like a classical particle (the dot). The bars show that its number of quanta is not definite. Increase $\alpha$: the spread in $n$ grows like $\alpha$, but relative to the mean $\alpha^2$ it shrinks.
+- For large $n$, compare the filled density with the dashed curve: the classical probability of finding the particle at $x$ (largest at the turning points, where it moves slowly). On average the quantum density approaches it: the correspondence principle. :preset[Try it]{state=number n=12}
+- Switch to a coherent state. The packet keeps its shape and swings like a classical particle (the dot). The bars show that its number of quanta is not definite. Increase $\alpha$: the spread in $n$ grows like $\alpha$, but relative to the mean $\alpha^2$ it shrinks. :preset[Try it]{state=coherent alpha=2.5}
 :::
 
 :::aside{title="Why this matters later"}
@@ -445,9 +448,9 @@ $$
 A disturbance that is local in space is a superposition of modes that are each spread over the whole chain. This is the classical version of a familiar quantum fact: a position eigenstate contains every momentum. The simulation evaluates this sum exactly.
 
 :::applet{#chain title="Coupled masses and normal modes"}
-- **One mode alone.** Tap a bar. Every mass moves at the same frequency with a fixed shape: one mode is one oscillator. In the quantum chain, one quantum of this mode is one "particle" with wavenumber $q_n$.
-- **A light cone on a lattice.** In the space–time map the disturbance stays inside a wedge whose edges move one site per unit time. That speed is the largest group velocity, $\max\, d\omega/dq = 1$ for $\mu=0$. The lattice has its own causal structure, the ancestor of the light cone.
-- **Mass makes a gap.** Raise $\mu$. The dispersion curve lifts off zero, and every mode now has $\omega\ge\mu$. The front still moves at nearly the same speed, but a ringing wake at frequency $\approx\mu$ stays behind. In particle language: even a motionless quantum costs energy $\mu$, its rest mass.
+- **One mode alone.** Tap a bar. Every mass moves at the same frequency with a fixed shape: one mode is one oscillator. In the quantum chain, one quantum of this mode is one "particle" with wavenumber $q_n$. :preset[Try it]{mode=3}
+- **A light cone on a lattice.** In the space–time map the disturbance stays inside a wedge whose edges move one site per unit time. That speed is the largest group velocity, $\max\, d\omega/dq = 1$ for $\mu=0$. The lattice has its own causal structure, the ancestor of the light cone. :preset[Try it]{N=60 j0=30 mu=0 init=kick}
+- **Mass makes a gap.** Raise $\mu$. The dispersion curve lifts off zero, and every mode now has $\omega\ge\mu$. The front still moves at nearly the same speed, but a ringing wake at frequency $\approx\mu$ stays behind. In particle language: even a motionless quantum costs energy $\mu$, its rest mass. :preset[Try it]{N=60 j0=30 mu=1.2 init=kick}
 - **The continuum limit.** At small $q$ the dots sit on the dashed curve $\sqrt{\mu^2+q^2}$. Long-wavelength modes cannot tell that the chain is made of discrete masses. That observation is the start of Chapter 1.
 :::
 

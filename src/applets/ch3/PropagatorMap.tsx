@@ -4,7 +4,7 @@
  * and a log-scale slice at fixed time.
  */
 import { useMemo, useState } from "react";
-import { AppletLayout, View, Slider, Segmented, ControlGroup, Readouts, useCanvas, useColors, MONO, type Colors } from "../kit";
+import { AppletLayout, View, Slider, Segmented, ControlGroup, Readouts, useCanvas, useColors, MONO, type Colors, usePreset, presetNumber } from "../kit";
 import { wightman, log10WightmanSpacelike } from "./propagator";
 
 const L = 6; // half-width of the plotted region (x and t)
@@ -33,6 +33,13 @@ export default function PropagatorMap() {
   const [part, setPart] = useState<Part>("re");
   const [t0, setT0] = useState(0);
   const [xp, setXp] = useState(2.5);
+  usePreset((p) => {
+    if (p.part === "re" || p.part === "im") setPart(p.part);
+    const pm = presetNumber(p, "m"), pt = presetNumber(p, "t"), px = presetNumber(p, "x");
+    if (pm !== undefined) setM(pm);
+    if (pt !== undefined) setT0(pt);
+    if (px !== undefined) setXp(px);
+  });
 
   // Shaded grid, recomputed only when the mass or the part changes.
   const grid = useMemo(() => {
@@ -107,10 +114,32 @@ export default function PropagatorMap() {
 
 const off = typeof document !== "undefined" ? document.createElement("canvas") : null;
 
+const CB = 64;
+
 function square(W: number, H: number) {
-  const S = Math.min(W - 16, H - 22);
-  const x0 = (W - S) / 2, y0 = 4;
+  // CB: room on the right for the colour bar
+  const S = Math.min(W - 16 - CB, H - 22);
+  const x0 = (W - CB - S) / 2, y0 = 4;
   return { S, x0, y0, X: (x: number) => x0 + ((x + L) / (2 * L)) * S, Y: (t: number) => y0 + ((L - t) / (2 * L)) * S };
+}
+
+/** Vertical colour bar for the signed log scale: + at the top, − at the bottom. */
+function drawColourBar(g: CanvasRenderingContext2D, bx: number, y0: number, S: number, C: Colors, part: Part) {
+  const bw = 10, bg = C.rgb.bg;
+  for (let i = 0; i < S; i++) {
+    const u = 1 - (2 * (i + 0.5)) / S, a = Math.abs(u), tg = u >= 0 ? C.rgb.secondary : C.rgb.primary;
+    g.fillStyle = `rgb(${bg[0] + (tg[0] - bg[0]) * a},${bg[1] + (tg[1] - bg[1]) * a},${bg[2] + (tg[2] - bg[2]) * a})`;
+    g.fillRect(bx, y0 + i, bw, 1);
+  }
+  g.strokeStyle = C.line; g.lineWidth = 1; g.strokeRect(bx + 0.5, y0 + 0.5, bw - 1, S - 1);
+  g.font = MONO; g.fillStyle = C.muted; g.textAlign = "left";
+  const Yu = (u: number) => y0 + ((1 - u) / 2) * S;
+  for (const e of [-1, -3, -5]) {
+    const u = (e - LO) / (HI - LO);
+    for (const sg of [1, -1]) g.fillText(`${sg > 0 ? "+" : "−"}10${e === -1 ? "⁻¹" : e === -3 ? "⁻³" : "⁻⁵"}`, bx + bw + 3, Yu(sg * u) + 4);
+  }
+  g.fillText("0", bx + bw + 3, Yu(0) + 4);
+  g.textAlign = "center"; g.fillText(part === "re" ? "Re D" : "Im D", bx + bw / 2, y0 + S + 14);
 }
 
 function drawMap(g: CanvasRenderingContext2D, W: number, H: number, grid: Float32Array, C: Colors, m: number, part: Part, t0: number, xp: number) {
@@ -130,6 +159,7 @@ function drawMap(g: CanvasRenderingContext2D, W: number, H: number, grid: Float3
   g.imageSmoothingEnabled = true;
   g.drawImage(off!, x0, y0, S, S);
   g.strokeStyle = C.line; g.strokeRect(x0 + 0.5, y0 + 0.5, S - 1, S - 1);
+  drawColourBar(g, x0 + S + 10, y0, S, C, part);
 
   // light cone; for Im D it also carries a δ(x²) term
   const onCone = part === "im";

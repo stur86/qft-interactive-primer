@@ -363,3 +363,5 @@ export function fmt(n: number, digits = 2) {
   if (Math.abs(n) < 1e-9) return "0";
   return Number(n.toFixed(digits)).toString();
 }
+
+export { usePreset, presetNumber, PresetProvider, usePresetDispatch, type Preset } from "./presets";
