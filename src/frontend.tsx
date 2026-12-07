@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { Router } from "wouter";
 import { App } from "./app/App";
 import { basePath } from "./app/base";
+import { prefetchChapters } from "../content/site";
 import "katex/dist/katex.min.css";
 import "mafs/core.css";
 import "./index.css";
@@ -22,3 +23,6 @@ if (import.meta.hot) {
 } else {
   createRoot(elem).render(app);
 }
+
+// Start downloading the chapters now; the browser fetches them in the background.
+void prefetchChapters(location.pathname);

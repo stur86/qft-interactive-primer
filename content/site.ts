@@ -64,6 +64,21 @@ export function loadChapter(slug: string): Promise<Root> {
   return p;
 }
 
+/**
+ * Fetch every chapter in the background, one after another, starting with the
+ * one in the URL and then by distance from it (from Chapter 0 on the home page
+ * and other pages), so later visits find them ready.
+ * Skipped when the reader has asked the browser to save data.
+ */
+export async function prefetchChapters(path: string) {
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (conn?.saveData) return;
+  const at = chapters.findIndex((c) => path.includes(`/chapter/${c.slug}`));
+  const from = at < 0 ? 0 : at;
+  const order = chapters.map((c, i) => [Math.abs(i - from) + (i < from ? 0.5 : 0), c.slug] as const).sort((a, b) => a[0] - b[0]);
+  for (const [, slug] of order) await loadChapter(slug).catch(() => {});
+}
+
 export function chapterBySlug(slug: string) {
   return chapters.find((c) => c.slug === slug);
 }

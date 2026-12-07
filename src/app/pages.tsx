@@ -45,17 +45,6 @@ export function ChapterPage({ slug, onToc }: { slug: string; onToc: (t: TocItem[
     if (ch) document.title = `${ch.number}. ${ch.title} · QFT primer`;
   }, [ch]);
 
-  // While the reader is idle, fetch the neighbouring chapters, so moving to them is instant.
-  useEffect(() => {
-    if (!ch) return;
-    const i = chapters.indexOf(ch);
-    const near = [chapters[i + 1], chapters[i - 1]].filter((c) => c !== undefined);
-    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1000));
-    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
-    const id = idle(() => near.forEach((c) => void loadChapter(c.slug).catch(() => {})));
-    return () => cancel(id);
-  }, [ch]);
-
   if (!ch) return <NotFound />;
   const idx = chapters.indexOf(ch);
   const prev = chapters[idx - 1];
