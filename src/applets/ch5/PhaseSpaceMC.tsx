@@ -270,7 +270,7 @@ function drawDalitz(g: CanvasRenderingContext2D, W: number, H: number, C: Colors
   }
   g.fillText("x = m₁₂²", x0 + S / 2, y0 + S + 27);
   g.save();
-  g.translate(12, y0 + S / 2);
+  g.translate(x0 - 36, y0 + S / 2); // just left of the tick labels
   g.rotate(-Math.PI / 2);
   g.fillText("y = m₂₃²", 0, 0);
   g.restore();
