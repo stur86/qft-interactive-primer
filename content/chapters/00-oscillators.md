@@ -394,7 +394,20 @@ Each mass is pulled by its neighbours, so all $N$ equations are coupled. In matr
 
 ### Normal modes: the right variables
 
-$K$ is real and symmetric, so it has orthonormal eigenvectors $\mathbf u_n$ with eigenvalues $\omega_n^2$. Expand $x_j = \sum_n u_n(j)\,Q_n$. Because the $\mathbf u_n$ are orthonormal, the Lagrangian becomes diagonal:
+$K$ is real and symmetric, so it has orthonormal eigenvectors: $K\mathbf u_n = \omega_n^2\mathbf u_n$ and $\mathbf u_n\cdot\mathbf u_m = \delta_{nm}$. They form a basis of $\mathbb R^N$, and the basis is the same at all times because $K$ does not change. So at every instant we can write the configuration in this basis:
+
+$$
+x_j(t) = \sum_n u_n(j)\,Q_n(t), \qquad Q_n(t) = \mathbf u_n\cdot\mathbf x(t).
+$$
+
+This is not an assumption about the motion. It is a change of coordinates, like rotating the axes: the $Q_n$ are the components of $\mathbf x$ along the $\mathbf u_n$. The basis vectors are constant, so all the time dependence sits in the components, and $\dot x_j = \sum_n u_n(j)\,\dot Q_n$.
+
+Now put this into the Lagrangian. Expanding the spring terms (with $x_0 = x_{N+1} = 0$) shows that $L = \frac12\dot{\mathbf x}\cdot\dot{\mathbf x} - \frac12\mathbf x\cdot K\mathbf x$. Then:
+
+- Kinetic term: $\dot{\mathbf x}\cdot\dot{\mathbf x} = \sum_{n,m}\dot Q_n\dot Q_m\,\mathbf u_n\cdot\mathbf u_m = \sum_n \dot Q_n^2$, because the $\mathbf u_n$ are orthonormal.
+- Potential term: $\mathbf x\cdot K\mathbf x = \sum_{n,m}Q_nQ_m\,\mathbf u_n\cdot K\mathbf u_m = \sum_{n,m}Q_nQ_m\,\omega_m^2\delta_{nm} = \sum_n\omega_n^2Q_n^2$, because they are also eigenvectors of $K$.
+
+No cross terms survive, so the Lagrangian is diagonal:
 
 $$
 L = \sum_{n=1}^N \left( \tfrac12 \dot Q_n^2 - \tfrac12 \omega_n^2 Q_n^2 \right).

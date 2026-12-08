@@ -67,7 +67,7 @@ $$
 = \tfrac12\,\partial_\mu\varphi\,\partial^\mu\varphi - \tfrac12 m^2\varphi^2 .
 $$
 
-Every index is contracted, so $\Lag$ is a :term[Lorentz scalar]. That is surprising: a mattress has a preferred rest frame. The symmetry appeared only because we kept long wavelengths and threw away the grid, with the sound speed playing the role of $c$.
+Every index is contracted, so $\Lag$ is a :term[Lorentz scalar]. That is surprising. The discrete mattress has a preferred rest frame: the one where the grid is at rest. The continuum $\Lag$ has none. The symmetry appeared only because we kept long wavelengths and threw away the grid, with the sound speed playing the role of $c$. At wavelengths near the grid spacing the lattice dispersion relation $\omega^2 = \mu^2 + 4\sin^2(q/2)$ bends away from $\omega^2 = \mu^2 + q^2$, and the rest frame shows itself again.
 
 QFT turns this around. We do not assume a medium. We *postulate* the Lorentz-invariant $\Lag$, and $c$ is the speed of light. The chain is scaffolding: it gives intuition for each term, and it returns later as a tool, because putting a field on a lattice is how you simulate it ([Chapter 6](/chapter/path-integrals#fields-on-a-lattice)) and how you control its infinities ([Chapter 7](/chapter/renormalisation#a-cutoff)).
 
