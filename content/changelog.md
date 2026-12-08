@@ -1,3 +1,8 @@
+## 0.8.2 — 2026-12-08
+
+- Chapter 0 now explains why the normal-mode coordinates make the chain's Lagrangian diagonal: they are a fixed change of basis, and the kinetic and potential terms separate for two different reasons.
+- Chapter 1 now says clearly that only the discrete mattress has a preferred rest frame, and how short wavelengths reveal it.
+
 ## 0.8.1 — 2026-12-08
 
 - Chapter 0 has a new step-by-step derivation: the coherent state found from its eigenvalue equation $\hat a|\alpha\rangle = \alpha|\alpha\rangle$, including where its Poisson distribution of quanta comes from.
