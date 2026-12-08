@@ -1,3 +1,10 @@
+## 0.8.0 — 2026-12-08
+
+- **Chapter 7: Loops and renormalisation.** The one-loop correction to scattering in $\varphi^4$ theory, computed with Feynman parameters; power counting and which diagrams diverge; regularisation with a cutoff and in $4 - \varepsilon$ dimensions; renormalised couplings, counterterms and mass renormalisation; the running coupling and its beta function, $\beta = 3\lambda^2/16\pi^2$; Wilson's renormalisation group; and effective field theories.
+- Three new applets: **The bubble integral with a cutoff**, which shows the logarithmic divergence and the finite difference between two momenta; **Running couplings**, comparing $\varphi^4$, QED and QCD; and **Block-spin renormalisation**, which coarse-grains the live lattice field of Chapter 6 and shows the flow towards or away from the critical point.
+- Chapters 1–6 now link forward to the sections of Chapter 7 they mention, including the derivation of the resonance width promised in Chapter 5.
+- Twenty-one new glossary entries, from *Feynman parameter* to *effective field theory*; *mass renormalisation* now points to Chapter 7.
+
 ## 0.7.0 — 2026-12-08
 
 - **Chapter 6: Path integrals.** Quantum mechanics and quantum fields as sums over histories: time slicing, the classical limit by stationary phase, Euclidean time and the link to statistical mechanics, the ground state and energy gaps from Euclidean correlators, the generating functional $Z[J]$, and the Feynman rules of Chapter 4 rederived from Gaussian integrals.

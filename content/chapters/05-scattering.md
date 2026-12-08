@@ -164,7 +164,7 @@ In terms of diagrams, the formula says:
 2. **Amputate.** The product of poles on the right is the external propagators. Dividing by it removes the external lines. What is left is the :term[amputation] of [Chapter 4](/chapter/feynman-diagrams#the-rules).
 3. **Put the external momenta on shell**, $p^2 = m^2$, and multiply by $\sqrt Z$ for each external particle. At tree level $Z = 1$.
 
-Loops on an external line are not amputated diagrams of the process: they are part of the full external propagator, and go into $Z$ and the physical mass (Chapter 7).
+Loops on an external line are not amputated diagrams of the process: they are part of the full external propagator, and go into $Z$ and the physical mass ([Chapter 7](/chapter/renormalisation#mass-renormalisation)).
 
 :::key
 $i\mathcal M\,(2\pi)^4\delta^4(P_i - P_f)$ is the sum of all **connected, amputated** diagrams, with on-shell external momenta (and a $\sqrt Z$ per external line, 1 at tree level). Everything else in Chapter 4's Feynman rules stays as it was.
@@ -407,7 +407,7 @@ $$
 \frac{i}{s - M^2 + iM\Gamma} ,
 $$
 
-and $|\mathcal M|^2$ has a peak of width $\Gamma$ in $\sqrt s$, the Breit–Wigner shape of the resonance in the Monte Carlo applet. Deriving the $iM\Gamma$ needs loop diagrams, summed to all orders: Chapter 7 does it. Measuring the width of a peak is how the lifetimes of very short-lived particles, such as the $Z$ boson ($\tau\approx3\times10^{-25}$ s), are found.
+and $|\mathcal M|^2$ has a peak of width $\Gamma$ in $\sqrt s$, the Breit–Wigner shape of the resonance in the Monte Carlo applet. Deriving the $iM\Gamma$ needs loop diagrams, summed to all orders: [Chapter 7](/chapter/renormalisation#mass-renormalisation) does it. Measuring the width of a peak is how the lifetimes of very short-lived particles, such as the $Z$ boson ($\tau\approx3\times10^{-25}$ s), are found.
 
 ## Cross sections
 
@@ -483,7 +483,7 @@ At large $k$ the integrand falls like $1/k^4$ and $d^4k$ grows like $k^3dk$, so 
 - The divergent part does not depend on $s$, $t$ or $u$. It only shifts the constant $\lambda$. If $\lambda$ is *defined* as the measured amplitude at some reference energy, the divergence disappears from every prediction.
 - What is left depends on the energy through $\log(s/s_0)$, with $s_0$ the reference energy. The strength of the interaction effectively changes with the energy of the collision, by a relative amount of order $\frac{\lambda}{16\pi^2}\log(s/s_0)$.
 
-Both are the start of renormalisation and the running coupling, the subject of Chapter 7.
+Both are the start of renormalisation and the running coupling, the subject of [Chapter 7](/chapter/renormalisation).
 
 ## Check your understanding
 

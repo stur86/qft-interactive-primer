@@ -461,7 +461,7 @@ $$
 E = \int d^3x\,\Big[\tfrac12\,\varphi\,(-\nabla^2+m^2)\varphi - J\varphi\Big] = -\frac12\int d^3x\;J\,\varphi .
 $$
 
-Write $\varphi = \varphi_1 + \varphi_2$, the fields of the two sources. The terms $J_1\varphi_1$ and $J_2\varphi_2$ are each source's energy in its own field. They do not depend on the separation (and are infinite for point sources: another divergence for Chapter 7). The cross terms are equal, and give the interaction energy
+Write $\varphi = \varphi_1 + \varphi_2$, the fields of the two sources. The terms $J_1\varphi_1$ and $J_2\varphi_2$ are each source's energy in its own field. They do not depend on the separation (and are infinite for point sources: another divergence for [Chapter 7](/chapter/renormalisation)). The cross terms are equal, and give the interaction energy
 
 $$
 V(r) = -\int d^3x\,J_1\varphi_2 = -g\,\varphi_2(\mathbf x_1) = -\frac{g^2}{4\pi r}\,e^{-mr}, \qquad r = |\mathbf x_1-\mathbf x_2| .

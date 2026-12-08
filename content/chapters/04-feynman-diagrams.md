@@ -553,7 +553,7 @@ $$
 \frac{-i\lambda}{2}\int\frac{d^4k}{(2\pi)^4}\,\frac{i}{k^2-m^2+i\epsilon}
 $$
 
-times the two external propagators. The loop momentum $k$ is not fixed: the loop starts and ends at the same vertex. After the Wick rotation of [Chapter 3](/chapter/causality-propagators#wick-rotation-a-first-look) the integral is $\int\frac{d^4k_E}{(2\pi)^4}\frac{1}{k_E^2+m^2}$. At large $k_E$ it behaves like $\int k_E^3\,dk_E/k_E^2$, which grows like the square of the cutoff. It is infinite. This diagram shifts the mass of the particle, the effect seen in the six-site spectrum, where the lattice spacing made it finite. Making sense of such infinities is the subject of Chapter 7.
+times the two external propagators. The loop momentum $k$ is not fixed: the loop starts and ends at the same vertex. After the Wick rotation of [Chapter 3](/chapter/causality-propagators#wick-rotation-a-first-look) the integral is $\int\frac{d^4k_E}{(2\pi)^4}\frac{1}{k_E^2+m^2}$. At large $k_E$ it behaves like $\int k_E^3\,dk_E/k_E^2$, which grows like the square of the cutoff. It is infinite. This diagram shifts the mass of the particle, the effect seen in the six-site spectrum, where the lattice spacing made it finite. Making sense of such infinities is the subject of [Chapter 7](/chapter/renormalisation#mass-renormalisation).
 
 :::key
 In momentum space: a propagator $i/(p^2-m^2+i\epsilon)$ for each internal line, $-i\lambda$ for each vertex, momentum conservation at every vertex, an integral $\int d^4k/(2\pi)^4$ for each of the $L = I - V + 1$ loops, and a factor $1/S$. Tree diagrams are finite algebraic expressions; loop diagrams are integrals, and some of them diverge.

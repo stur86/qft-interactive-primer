@@ -109,7 +109,7 @@ On a lattice, wavenumbers $k$ and $k + 2\pi/a$ give identical values at every si
 :::
 
 :::define{#cutoff term="Cutoff" aliases="UV cutoff, momentum cutoff" see="/chapter/canonical-quantisation#two-infinities-in-one-term"}
-A largest momentum $\Lambda$ (or smallest length, like a lattice spacing) put in by hand to make divergent sums finite. Physical results must not depend on it in the end (Chapter 7).
+A largest momentum $\Lambda$ (or smallest length, like a lattice spacing) put in by hand to make divergent sums finite. Physical results must not depend on it in the end ([Chapter 7](/chapter/renormalisation#a-cutoff)).
 :::
 
 :::define{#hamiltonian-density term="Hamiltonian density" see="/chapter/classical-fields#the-hamiltonian"}
@@ -176,8 +176,8 @@ The attraction between two parallel conducting plates caused by the change in va
 The naive estimate of the vacuum energy density, with a Planck-scale cutoff, is about $10^{120}$ times bigger than the dark-energy density we observe. Why it is so small is unknown.
 :::
 
-:::define{#mass-renormalisation term="Mass renormalisation" see="/chapter/canonical-quantisation#seeing-particles-in-a-spectrum"}
-With interactions, the measured mass of a particle (the energy gap at zero momentum) differs from the mass parameter in the Lagrangian. Renormalisation expresses predictions in terms of the measured mass.
+:::define{#mass-renormalisation term="Mass renormalisation" see="/chapter/renormalisation#mass-renormalisation"}
+With interactions, the measured mass of a particle (the energy gap at zero momentum) differs from the mass parameter in the Lagrangian. In $\varphi^4$ theory the first shift is $\delta m^2 = \frac{\lambda}{2}\langle\varphi^2\rangle$, of order $\lambda\Lambda^2/32\pi^2$. Renormalisation expresses predictions in terms of the measured mass.
 :::
 
 :::define{#on-shell term="On shell" aliases="on-shell, mass shell" see="/chapter/canonical-quantisation#time-evolution-where-the-negative-frequencies-went"}
@@ -394,4 +394,88 @@ The distance $\xi$ over which fluctuations are correlated, $\langle\varphi_x\var
 
 :::define{#critical-point term="Critical point" aliases="critical slowing down" see="/chapter/path-integrals#mass-is-an-inverse-length"}
 The point of a continuous phase transition, where the correlation length becomes infinite. Fluctuations appear on every scale, local Monte Carlo updates slow down, and the particle mass in lattice units goes to zero: the continuum limit of a lattice field theory.
+:::
+
+:::define{#feynman-parameter term="Feynman parameter" aliases="Feynman parameters" see="/chapter/renormalisation#feynman-parameters"}
+A number $x$ between 0 and 1 used to merge two denominators into one: $\frac{1}{AB} = \int_0^1\frac{dx}{(xA + (1-x)B)^2}$. After a shift of the loop momentum, the loop integral depends only on its length.
+:::
+
+:::define{#superficial-degree-of-divergence term="Superficial degree of divergence" aliases="power counting, superficial degree" see="/chapter/renormalisation#power-counting"}
+The power $D$ of the cutoff with which a diagram grows when all loop momenta grow together: $D = 4L - 2I$ for scalar loops in four dimensions. $D > 0$ means a power divergence, $D = 0$ a logarithm. In $\varphi^4$ theory, $D = 4 - E$ for a diagram with $E$ external lines.
+:::
+
+:::define{#renormalisable term="Renormalisable" aliases="renormalisability, non-renormalisable, super-renormalisable" see="/chapter/renormalisation#what-the-dimension-of-a-coupling-says"}
+A theory whose couplings all have mass dimension zero or more. Its divergences occur in a finite set of amplitudes, and a finite number of measured parameters absorbs them at every order. A coupling of negative dimension makes the theory non-renormalisable: still useful, as an effective field theory.
+:::
+
+:::define{#ultraviolet-divergence term="Ultraviolet divergence" aliases="ultraviolet divergences, UV divergence, UV divergences" see="/chapter/renormalisation#infrared-divergences"}
+A loop integral that grows without limit because of large loop momenta (short distances). It is handled by regularisation and absorbed into measured parameters by renormalisation.
+:::
+
+:::define{#infrared-divergence term="Infrared divergence" aliases="infrared divergences, IR divergence, IR divergences" see="/chapter/renormalisation#infrared-divergences"}
+A divergence from small loop momenta (long distances), possible when a particle is massless. It signals a question no detector can answer, such as a process with no soft massless particles emitted at all, and cancels in properly asked ones.
+:::
+
+:::define{#regularisation term="Regularisation" aliases="regulator, regulators, regularise, regularised" see="/chapter/renormalisation#a-cutoff"}
+Any temporary way of making a divergent integral finite, so it can be handled: a momentum cutoff, a lattice, or dimensional regularisation. Physical predictions, once expressed in terms of measured quantities, do not depend on the choice.
+:::
+
+:::define{#dimensional-regularisation term="Dimensional regularisation" aliases="dim reg" see="/chapter/renormalisation#dimensional-regularisation"}
+Computing loop integrals in $d = 4 - \varepsilon$ dimensions, where they converge, as functions of $d$. Logarithmic divergences become poles $2/\varepsilon$. It keeps Lorentz and gauge symmetry intact, and is the standard tool for loop calculations.
+:::
+
+:::define{#bare-coupling term="Bare coupling" aliases="bare couplings, bare parameter, bare parameters, bare mass" see="/chapter/renormalisation#bare-and-measured-couplings"}
+A parameter as written in the Lagrangian, such as $\lambda_0$ or $m_0$. With a cutoff it depends on $\Lambda$, and it is never measured directly: predictions are expressed in terms of renormalised parameters instead.
+:::
+
+:::define{#renormalisation-condition term="Renormalisation condition" aliases="renormalisation conditions, renormalised coupling, renormalised couplings" see="/chapter/renormalisation#bare-and-measured-couplings"}
+The definition of a renormalised parameter by a measurement, for example $\lambda(\mu) = -\mathcal M$ at $s = t = u = -\mu^2$. It fixes what the counterterms must be.
+:::
+
+:::define{#renormalisation term="Renormalisation" aliases="renormalise, renormalised" see="/chapter/renormalisation#a-finite-prediction"}
+Rewriting predictions in terms of measured parameters instead of the bare ones in the Lagrangian. The divergences of loop diagrams cancel in the process, and what is left is finite and independent of the regulator.
+:::
+
+:::define{#counterterm term="Counterterm" aliases="counterterms" see="/chapter/renormalisation#counterterms"}
+The difference between a bare parameter and the renormalised one, such as $\delta_\lambda = \lambda_0 - \lambda$, written as an extra term in the Lagrangian and treated as an extra vertex. Its value is fixed by a renormalisation condition, and it cancels the divergences of loops.
+:::
+
+:::define{#beta-function term="Beta function" aliases="beta functions, β function" see="/chapter/renormalisation#the-beta-function"}
+The rate at which a renormalised coupling changes with the scale where it is defined, $\beta(g) = \mu\,dg/d\mu$. In $\varphi^4$ theory, $\beta = 3\lambda^2/16\pi^2$ at one loop. Its sign tells whether the interaction strengthens or weakens at high energy.
+:::
+
+:::define{#running-coupling term="Running coupling" aliases="running couplings, running" see="/chapter/renormalisation#the-beta-function"}
+A coupling defined at a scale $\mu$, which changes with $\mu$ according to its beta function. $\lambda(\mu)$ is the effective strength of the interaction in processes at energy $\mu$.
+:::
+
+:::define{#landau-pole term="Landau pole" see="/chapter/renormalisation#solving-the-flow"}
+The scale where a coupling with a positive beta function becomes infinite at one loop, $\mu_0e^{1/bg}$ for $\mu\,dg/d\mu = bg^2$. Perturbation theory fails before it, but it shows that such a theory cannot hold to arbitrarily high energy.
+:::
+
+:::define{#asymptotic-freedom term="Asymptotic freedom" aliases="asymptotically free" see="/chapter/renormalisation#the-sign-of-the-beta-function"}
+A negative beta function: the coupling weakens at high energy. In QCD, quarks hit hard behave almost as free particles, while at low energy the coupling grows and binds them into hadrons.
+:::
+
+:::define{#renormalisation-group term="Renormalisation group" aliases="RG, renormalisation group flow, RG flow" see="/chapter/renormalisation#integrating-out-short-distances"}
+The change of a theory's couplings as short-distance modes are integrated out and the cutoff is lowered step by step. The running of couplings with the scale $\mu$ is the same flow.
+:::
+
+:::define{#block-spin term="Block spin" aliases="block spins, block-spin, block-spin transformation" see="/chapter/renormalisation#block-spins"}
+A renormalisation-group step on a lattice: replace each block of sites, such as $2\times2$, by its average. The result is a coarser lattice describing the same long-distance physics, with new effective couplings.
+:::
+
+:::define{#fixed-point term="Fixed point" aliases="fixed points, critical fixed point" see="/chapter/renormalisation#fixed-points"}
+A theory that the renormalisation group leaves unchanged. It looks the same at every scale, so its correlation length is zero or infinite. A critical point is a fixed point, and continuum field theories live close to one.
+:::
+
+:::define{#universality term="Universality" aliases="universal, universality class" see="/chapter/renormalisation#fixed-points"}
+Different microscopic systems that flow to the same fixed point share the same long-distance behaviour near their critical points: a lattice field, a magnet and a liquid can have identical critical properties.
+:::
+
+:::define{#relevant-operator term="Relevant operator" aliases="relevant operators, relevant coupling, relevant couplings, irrelevant operator, irrelevant operators, irrelevant coupling, marginal coupling, marginal operator" see="/chapter/renormalisation#relevant-and-irrelevant"}
+How a coupling behaves at long distances. Near a free theory it follows from the mass dimension: $[g] > 0$ grows (relevant), $[g] < 0$ fades like a power of $E/\Lambda$ (irrelevant), and $[g] = 0$ (marginal) is decided by the beta function.
+:::
+
+:::define{#effective-field-theory term="Effective field theory" aliases="effective field theories, EFT, effective theory, effective theories" see="/chapter/renormalisation#why-the-world-looks-renormalisable"}
+A theory valid below some scale $M$, containing every interaction its symmetries allow, with irrelevant ones suppressed by powers of $1/M$. Fermi's theory of the weak interaction and gravity are examples.
 :::
