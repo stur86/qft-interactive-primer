@@ -340,6 +340,32 @@ $$
 \hat a|\alpha\rangle = \alpha|\alpha\rangle, \qquad |\alpha\rangle = e^{-|\alpha|^2/2}\sum_{n=0}^\infty \frac{\alpha^n}{\sqrt{n!}}\,|n\rangle .
 $$
 
+The series is not a guess. It is the only state that solves the eigenvalue equation, and three short steps find it.
+
+:::::exercise{#ch0-coherent title="The coherent state from its eigenvalue equation" kind="derivation"}
+Write the unknown state in the number basis, $|\alpha\rangle = \sum_n c_n|n\rangle$, and demand $\hat a|\alpha\rangle = \alpha|\alpha\rangle$.
+
+::::step{type="latex" prefix="c_{n+1} =" answer="\frac{\alpha c_n}{\sqrt{n+1}}"}
+Use $\hat a|n\rangle = \sqrt n\,|n-1\rangle$. The $n=0$ term drops out, because $\hat a|0\rangle = 0$. Shift the index so that the sum runs over $|n\rangle$: $\hat a|\alpha\rangle = \sum_n c_{n+1}\sqrt{n+1}\,|n\rangle$. This must equal $\alpha\sum_n c_n|n\rangle$. Compare the coefficients of each $|n\rangle$. What is $c_{n+1}$?
+::hint[The coefficient of $|n\rangle$ on the left is $c_{n+1}\sqrt{n+1}$; on the right it is $\alpha c_n$.]
+::explain[This is a recursion: each coefficient fixes the next one. Lowering by one quantum must give back the same state times $\alpha$, so the weight of $n+1$ quanta is tied to the weight of $n$.]
+::::
+
+::::step{type="latex" prefix="c_n =" answer="\frac{\alpha^n}{\sqrt{n!}}c_0"}
+Apply the recursion $n$ times, starting from $c_0$. What is $c_n$?
+::hint[$c_1 = \alpha c_0$, $c_2 = \alpha c_1/\sqrt2 = \alpha^2 c_0/\sqrt{2}$, $c_3 = \alpha^3 c_0/\sqrt{3\cdot 2}$.]
+::explain[Each step brings one factor of $\alpha$ and one factor $1/\sqrt{k}$, and the product of the $\sqrt k$ is $\sqrt{n!}$. Nothing restricts $\alpha$: every complex number is an eigenvalue. This is possible because $\hat a$ is not Hermitian, so its eigenvalues need not be real.]
+::::
+
+::::step{type="latex" prefix="c_0 =" answer="e^{-|\alpha|^2/2}"}
+Only $c_0$ is left, and normalisation fixes it. Using $\sum_n |\alpha|^{2n}/n! = e^{|\alpha|^2}$, the norm is $\sum_n|c_n|^2 = |c_0|^2 e^{|\alpha|^2}$. Choose $c_0$ real and positive so that the state has norm 1. What is $c_0$?
+::hint[Solve $|c_0|^2 e^{|\alpha|^2} = 1$.]
+:::explain
+$c_0 = e^{-|\alpha|^2/2}$, which gives the series above. The probability of finding $n$ quanta is $|c_n|^2 = e^{-|\alpha|^2}|\alpha|^{2n}/n!$: a Poisson distribution with mean $|\alpha|^2$. That is where the spread in the number of quanta, quoted below, comes from.
+:::
+::::
+:::::
+
 It evolves as $|\alpha\rangle \to |\alpha e^{-i\omega t}\rangle$, so $\langle\hat x\rangle(t) = \sqrt{2/m\omega}\;\mathrm{Re}\big(\alpha e^{-i\omega t}\big)$: exactly the classical motion with complex amplitude $\alpha$. Its number of quanta has a Poisson distribution with mean $|\alpha|^2$ and spread $|\alpha|$. The *relative* spread $1/|\alpha|$ shrinks as the amplitude grows, which is why large oscillations look classical.
 
 :::applet{#oscillator title="Number states and coherent states"}
