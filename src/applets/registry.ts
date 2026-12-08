@@ -83,4 +83,14 @@ export const applets: Record<string, AppletEntry> = {
     blurb: "Three-body phase space by Monte Carlo on the Dalitz plane, with its error bar and an invariant-mass histogram.",
     params: ["N", "m", "me", "mr"],
   },
+  "euclidean-oscillator": {
+    component: lazy(() => import("./ch6/EuclideanOscillator")),
+    blurb: "The path integral of one particle, sampled by Monte Carlo: random paths, the ground-state wavefunction, and the energy gap.",
+    params: ["pot", "f", "a", "beta"],
+  },
+  "lattice-phi4-2d": {
+    component: lazy(() => import("./ch6/LatticePhi4")),
+    blurb: "φ⁴ theory on a two-dimensional lattice, sampled live: lower the mass parameter and watch the field order.",
+    params: ["m2", "start"],
+  },
 };

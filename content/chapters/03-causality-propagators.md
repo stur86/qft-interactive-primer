@@ -404,7 +404,7 @@ $$
 \int\frac{dp^0\,d^3p}{(2\pi)^4}\;\frac{i}{p^2-m^2+i\epsilon}\;\longrightarrow\;\int\frac{d^4p_E}{(2\pi)^4}\;\frac{1}{p_E^2+m^2} .
 $$
 
-This is the :term[Wick rotation]. The result has no poles, no $i\epsilon$ and no oscillating signs. It is the propagator of a field in four-dimensional *Euclidean* space, where all four directions are alike. Rotating time as well, $t = -i\tau$, turns the whole quantum field theory into something that looks like statistical mechanics. Chapter 6 uses this to turn path integrals into sums over configurations with positive weights, which a computer can sample.
+This is the :term[Wick rotation]. The result has no poles, no $i\epsilon$ and no oscillating signs. It is the propagator of a field in four-dimensional *Euclidean* space, where all four directions are alike. Rotating time as well, $t = -i\tau$, turns the whole quantum field theory into something that looks like statistical mechanics. [Chapter 6](/chapter/path-integrals#euclidean-time) uses this to turn path integrals into sums over configurations with positive weights, which a computer can sample.
 
 The $i\epsilon$ is exactly the information that says which way to rotate. The other prescriptions cannot be rotated this way: the retarded poles, for instance, sit in the third and fourth quadrants, and the rotation would sweep through one of them.
 
@@ -579,7 +579,7 @@ The Wick rotation swings the $p^0$ contour anticlockwise from the real axis onto
 - [ ] Yes: any prescription can be rotated
 - [ ] Yes, but only for $m=0$
 :::explain
-Only the Feynman prescription leaves the first and third quadrants empty. That is why Euclidean methods (Chapter 6) compute time-ordered correlators, and why real-time response functions must be recovered from them by a separate, harder analytic continuation.
+Only the Feynman prescription leaves the first and third quadrants empty. That is why Euclidean methods ([Chapter 6](/chapter/path-integrals#euclidean-time)) compute time-ordered correlators, and why real-time response functions must be recovered from them by a separate, harder analytic continuation.
 :::
 ::::
 :::::
@@ -592,7 +592,7 @@ Only the Feynman prescription leaves the first and third quadrants empty. That i
 | $[\varphi(x),\varphi(y)]$ | $D(x-y)-D(y-x) = 2i\,\mathrm{Im}\,D$ | | zero outside the cone: microcausality |
 | $D_R(x-y)$ | $\theta(x^0-y^0)\,\langle[\varphi(x),\varphi(y)]\rangle$ | $\dfrac{i}{(p^0+i\epsilon)^2-\mathbf p^2-m^2}$ | response to a source, confined to the future cone |
 | $D_F(x-y)$ | $\langle0\vert T\varphi(x)\varphi(y)\vert0\rangle$ | $\dfrac{i}{p^2-m^2+i\epsilon}$ | internal lines of Feynman diagrams |
-| Euclidean $D_F$ | after Wick rotation | $\dfrac{1}{p_E^2+m^2}$ | path integrals and the lattice (Chapter 6) |
+| Euclidean $D_F$ | after Wick rotation | $\dfrac{1}{p_E^2+m^2}$ | path integrals and the lattice ([Chapter 6](/chapter/path-integrals#the-free-field-is-a-gaussian)) |
 | Static exchange | $p^0 = 0$ | $\dfrac{1}{\mathbf k^2+m^2}$ | Yukawa potential $-\dfrac{g^2}{4\pi r}e^{-mr}$ |
 
 Three ideas to carry forward:

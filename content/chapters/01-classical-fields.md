@@ -69,7 +69,7 @@ $$
 
 Every index is contracted, so $\Lag$ is a :term[Lorentz scalar]. That is surprising: a mattress has a preferred rest frame. The symmetry appeared only because we kept long wavelengths and threw away the grid, with the sound speed playing the role of $c$.
 
-QFT turns this around. We do not assume a medium. We *postulate* the Lorentz-invariant $\Lag$, and $c$ is the speed of light. The chain is scaffolding: it gives intuition for each term, and it returns later as a tool, because putting a field on a lattice is how you simulate it (Chapter 6) and how you control its infinities (Chapter 7).
+QFT turns this around. We do not assume a medium. We *postulate* the Lorentz-invariant $\Lag$, and $c$ is the speed of light. The chain is scaffolding: it gives intuition for each term, and it returns later as a tool, because putting a field on a lattice is how you simulate it ([Chapter 6](/chapter/path-integrals#fields-on-a-lattice)) and how you control its infinities (Chapter 7).
 
 ### What the limit throws away
 
