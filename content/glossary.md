@@ -347,3 +347,51 @@ A scatter plot of three-body decays in the invariant masses $m_{12}^2$ and $m_{2
 :::define{#monte-carlo-integration term="Monte Carlo integration" aliases="Monte Carlo, MC integration" see="/chapter/scattering#three-bodies-and-the-dalitz-plot"}
 Estimating an integral as the average of the integrand at random points. The statistical error falls like $1/\sqrt N$ in any number of dimensions, which makes it the standard tool for many-particle phase space.
 :::
+
+:::define{#time-slicing term="Time slicing" see="/chapter/path-integrals#time-slicing"}
+Cutting a time evolution $e^{-iHT}$ into many short steps and inserting a complete set of position states between them. Each short step is easy to evaluate, and the integrals over the intermediate positions become the integral over paths.
+:::
+
+:::define{#path-integral term="Path integral" aliases="path integrals, sum over paths, sum over histories, functional integral" see="/chapter/path-integrals#time-slicing"}
+The amplitude $\langle x_f|e^{-iHT}|x_i\rangle = \int\mathcal Dx\,e^{iS[x]}$, written as a sum over every path from $x_i$ to $x_f$, each with the phase $e^{iS}$ of its classical action. For fields, the integral runs over all field configurations in spacetime.
+:::
+
+:::define{#stationary-phase term="Stationary phase" aliases="stationary-phase approximation, method of stationary phase" see="/chapter/path-integrals#stationary-phase"}
+An integral of a fast-oscillating phase $e^{if(x)/\hbar}$ is dominated by points where $f'(x) = 0$, because elsewhere neighbouring contributions cancel. Applied to the path integral, it picks out the classical paths, $\delta S = 0$.
+:::
+
+:::define{#euclidean-time term="Euclidean time" aliases="imaginary time" see="/chapter/path-integrals#rotating-time"}
+Time rotated to the imaginary axis, $t = -i\tau$. The evolution $e^{-iHt}$ becomes the real exponential $e^{-H\tau}$, and the spacetime interval becomes a sum of four squares, as in Euclidean geometry.
+:::
+
+:::define{#euclidean-action term="Euclidean action" aliases="S_E" see="/chapter/path-integrals#rotating-time"}
+The action after $t = -i\tau$, $S_E = \int d\tau\big(\frac m2\dot x^2 + V\big)$, with kinetic and potential energy added. Paths are weighted by the positive number $e^{-S_E}$ instead of the phase $e^{iS}$.
+:::
+
+:::define{#partition-function term="Partition function" aliases="partition functions" see="/chapter/path-integrals#a-link-to-statistical-mechanics"}
+$Z = \operatorname{Tr}e^{-\beta H} = \sum_ne^{-\beta E_n}$, the normalisation of thermal probabilities at temperature $1/\beta$. As a path integral, it is the integral of $e^{-S_E}$ over closed paths of Euclidean length $\beta$.
+:::
+
+:::define{#metropolis-algorithm term="Metropolis algorithm" aliases="Metropolis, Metropolis Monte Carlo" see="/chapter/path-integrals#paths-on-a-computer"}
+A way to draw configurations with probability proportional to $e^{-S}$: propose a small random change and accept it with probability $\min(1, e^{-\Delta S})$. After many steps the configurations follow the target distribution.
+:::
+
+:::define{#generating-functional term="Generating functional" aliases="Z[J], generating functionals" see="/chapter/path-integrals#sources-and-functional-derivatives"}
+The path integral with a source, $Z[J] = \int\mathcal D\varphi\,e^{iS + i\int J\varphi}$. Its functional derivatives at $J = 0$ give every time-ordered correlation function, and $\log Z[J]$ gives the connected ones.
+:::
+
+:::define{#functional-derivative term="Functional derivative" aliases="functional derivatives" see="/chapter/path-integrals#sources-and-functional-derivatives"}
+The derivative of a functional, a number that depends on a whole function, with respect to the value of that function at one point: $\delta J(y)/\delta J(x) = \delta^4(x-y)$. On a lattice it is an ordinary partial derivative with respect to one site, divided by the cell volume.
+:::
+
+:::define{#phase-transition term="Phase transition" aliases="phase transitions" see="/chapter/path-integrals#a-magnet-in-disguise"}
+A sudden change in the large-scale behaviour of a system as a parameter crosses a critical value: for example, a lattice field that averages to zero on one side and picks a nonzero average $\langle\varphi\rangle$ on the other.
+:::
+
+:::define{#correlation-length term="Correlation length" see="/chapter/path-integrals#mass-is-an-inverse-length"}
+The distance $\xi$ over which fluctuations are correlated, $\langle\varphi_x\varphi_0\rangle\sim e^{-|x|/\xi}$. In a Euclidean field theory it is the inverse of the particle mass, $m = 1/\xi$.
+:::
+
+:::define{#critical-point term="Critical point" aliases="critical slowing down" see="/chapter/path-integrals#mass-is-an-inverse-length"}
+The point of a continuous phase transition, where the correlation length becomes infinite. Fluctuations appear on every scale, local Monte Carlo updates slow down, and the particle mass in lattice units goes to zero: the continuum limit of a lattice field theory.
+:::

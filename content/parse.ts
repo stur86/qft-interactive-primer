@@ -23,7 +23,6 @@ export function splitFrontMatter(src: string): { meta: Record<string, unknown>; 
 
 /** Chapters in the course plan that are not written yet. */
 export const plannedChapters: ChapterMeta[] = [
-  { number: 6, slug: "path-integrals", part: "II. Interactions", title: "Path integrals", short: "Path integrals", summary: "From the quantum-mechanical path integral to Z[J]; Euclidean time and statistical mechanics." },
   { number: 7, slug: "renormalisation", part: "II. Interactions", title: "Loops and renormalisation", short: "Renormalisation", summary: "Divergent loops, regularisation, counterterms, running couplings and the renormalisation group." },
   { number: 8, slug: "symmetry-breaking", part: "II. Interactions", title: "Symmetries and their breaking", short: "Symmetry breaking", summary: "Global U(1), spontaneous symmetry breaking, Goldstone bosons and the Higgs mechanism." },
   { number: 9, slug: "fermions", part: "III. Spin and gauge fields", title: "Fermions", short: "Fermions", summary: "Spinors, the Dirac equation, anticommutators and the spin–statistics connection." },

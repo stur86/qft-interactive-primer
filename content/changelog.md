@@ -1,3 +1,10 @@
+## 0.7.0 — 2026-12-08
+
+- **Chapter 6: Path integrals.** Quantum mechanics and quantum fields as sums over histories: time slicing, the classical limit by stationary phase, Euclidean time and the link to statistical mechanics, the ground state and energy gaps from Euclidean correlators, the generating functional $Z[J]$, and the Feynman rules of Chapter 4 rederived from Gaussian integrals.
+- Two new applets that run live Monte Carlo simulations: **Monte Carlo paths in Euclidean time**, which samples paths of a particle in a harmonic or double-well potential and reads off its wavefunction and energy gap, and **φ⁴ theory on a two-dimensional lattice**, which shows a quantum field ordering through a phase transition.
+- Chapters 1, 3, 4 and 5 now link forward to the sections of Chapter 6 they mention.
+- Twelve new glossary entries, from *path integral* to *critical point*.
+
 ## 0.6.1 — 2026-12-07
 
 - Chapter 0 and the glossary write the Compton wavelength as $\hbar/(mc) = \hbar c/(mc^2)$, so it is clear which constants divide and how the number in fm comes out.

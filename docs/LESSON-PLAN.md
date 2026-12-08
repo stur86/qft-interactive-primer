@@ -16,8 +16,8 @@ The plan for the whole book, written for this framework: each chapter lists its 
 | | 3 Causality and propagators | ✅ |
 | II. Interactions | 4 Perturbation theory and Feynman diagrams | ✅ |
 | | 5 Scattering | ✅ |
-| | 6 Path integrals | 🟡 |
-| | 7 Loops and renormalisation | ⬜ |
+| | 6 Path integrals | ✅ |
+| | 7 Loops and renormalisation | 🟡 |
 | | 8 Symmetries and their breaking | ⬜ |
 | III. Spin and gauge fields | 9 Fermions | ⬜ |
 | | 10 Quantum electrodynamics | ⬜ |
@@ -104,18 +104,19 @@ Goal of Part II: compute something measurable (a cross section, a decay rate) an
 - **Glossary:** S-matrix, scattering amplitude, LSZ reduction, cross section, decay rate, phase space, Mandelstam variables.
 - **Milestone:** tree-level $2\to2$ cross section in $\varphi^4$.
 
-### 6. Path integrals 🟡
+### 6. Path integrals ✅
 
 - **Sections:** the QM path integral from time slicing; the classical limit (stationary phase); Euclidean time, $e^{-S_E}$ as a probability, and the link to statistical mechanics; the ground state from long Euclidean time; fields: the generating functional $Z[J]$, the free $Z[J] = Z[0]\,e^{-\frac12\int J D J}$, propagator from the Gaussian integral; correlators as derivatives of $Z[J]$; perturbation theory again, now from the path integral (same diagrams as Chapter 4).
 - **Derivations:** Gaussian integral with a source (latex: completing the square); $\langle x(\tau)x(0)\rangle$ for the Euclidean oscillator, $\frac{1}{2\omega}e^{-\omega|\tau|}$ (latex); $\delta^2 Z/\delta J\delta J$ gives $D$ (choice).
 - **Applets:**
-  - `euclidean-oscillator`: Metropolis Monte Carlo of the Euclidean oscillator path integral, live paths, measured $\langle x^2\rangle$ and the ground-state energy from the correlator decay vs the exact $\omega/2$. Runs in a Web Worker.
-  - `lattice-phi4-2d`: 2D lattice $\varphi^4$ (or Ising limit) Monte Carlo with a temperature/mass slider; the field configuration and the magnetisation histogram show a phase transition. Web Worker.
+  - `euclidean-oscillator`: Metropolis Monte Carlo of the Euclidean path integral (harmonic or double well): live paths, the histogram of $x$ against the exact thermal $|\psi|^2$, the correlator on a log scale and the gap read off it, the virial energy; all compared with exact diagonalisation (`eighTridiagonal`). Shows lattice artefacts at large $a$ and tunnelling.
+  - `lattice-phi4-2d`: 64×64 lattice $\varphi^4$ ($\lambda = 6$) with an $m^2$ slider; the field heat map, the magnetisation trace and histogram show the transition near $m^2\approx-1.26$, and critical slowing down.
+  - Both run on the main thread with a time budget per animation frame (about 7 ms of sweeps), which keeps the page responsive without a Web Worker.
 - **Exercises:** dimension of the measure / why $i\epsilon$ ↔ Euclidean (choice); $E_0$ read from a correlator (number); stationary phase gives the classical path (choice).
-- **Glossary:** path integral, Euclidean time, Wick rotation (link back), generating functional, partition function, Metropolis algorithm.
+- **Glossary:** time slicing, path integral, stationary phase, Euclidean time, Euclidean action, partition function, Metropolis algorithm, generating functional, functional derivative, phase transition, correlation length, critical point; Wick rotation linked back.
 - **Milestone:** recover the propagator from the Gaussian path integral.
 
-### 7. Loops and renormalisation ⬜
+### 7. Loops and renormalisation 🟡
 
 - **Sections:** the one-loop correction to $2\to2$ in $\varphi^4$ and why it diverges; power counting and the superficial degree of divergence (back to field dimensions of Chapter 1); regularisation (cutoff, then dimensional regularisation, explained as a tool); counterterms and renormalised parameters; renormalisation conditions; the running coupling and the beta function $\beta = \frac{3\lambda^2}{16\pi^2}$; Wilson's picture: integrating out short scales, fixed points, relevant/irrelevant operators; renormalisable vs not (why $\varphi^6$ in $d=4$ is an effective theory); mass renormalisation (link to the six-site spectrum).
 - **Derivations:** Feynman parameters for $\frac{1}{AB}$ (latex); the log divergence of the bubble with a cutoff (latex: coefficient of $\log\Lambda$); the beta function from $\mu\,d\lambda/d\mu$ (latex).
@@ -133,7 +134,7 @@ Goal of Part II: compute something measurable (a cross section, a decay rate) an
 - **Derivations:** expand around the minimum, $m_h^2 = 2\mu^2$, Goldstone mass 0 (latex); covariant derivative makes $\mathcal L$ gauge invariant (choice); vector mass $m_A = ev$ (latex).
 - **Applets:**
   - `mexican-hat`: 3D surface (or contour view) of $V(\phi)$ with a sliding parameter through the transition; small oscillations about the minimum show the radial (massive) and angular (massless) modes as dispersion curves.
-  - `ssb-lattice`: 2D lattice simulation of a complex field (or XY model) showing the order parameter appearing as the temperature/mass parameter crosses zero (reuses the Chapter 6 Monte Carlo worker).
+  - `ssb-lattice`: 2D lattice simulation of a complex field (or XY model) showing the order parameter appearing as the temperature/mass parameter crosses zero (reuses the Chapter 6 lattice sampler, `src/applets/ch6/lattice.ts`).
 - **Exercises:** count degrees of freedom before/after Higgs (number: 4 = 4); Goldstone count for $O(N)\to O(N-1)$ (latex: $N-1$); explicit breaking gives the Goldstone a small mass (choice).
 - **Glossary:** spontaneous symmetry breaking, vacuum manifold, order parameter, Goldstone boson, gauge symmetry, covariant derivative, Higgs mechanism, longitudinal polarisation.
 - **Milestone:** degrees-of-freedom count before and after the Higgs mechanism.
@@ -197,7 +198,7 @@ A shorter survey chapter; the reader chooses what to follow up.
 ## Cross-cutting work
 
 - **Numerics:** numeric-2 throughout. Planned uses: `ifft` for mode sums (done in Ch. 1) and the split-operator Dirac evolution (Ch. 9); `eighTridiagonal`/`eigh` for lattice normal modes (done in Ch. 0) and small exact diagonalisations; `defaultRng` for all Monte Carlo (Ch. 5, 6, 8, 12), seeded so runs are reproducible; `ode.dopri` for classical field or particle trajectories where no closed form exists (e.g. kink solutions, Ch. 8); `interpolate.spline` for smooth curves from precomputed data.
-- **Applet infrastructure for Part II:** a Web Worker helper in `src/applets/kit` for Monte Carlo applets (Ch. 6, 7, 8, 12). Special functions numeric-2 lacks live in the kit (`bessel.ts`: $J_1$, $Y_1$, $I_1$, $K_1$, done for Ch. 3).
+- **Applet infrastructure for Part II:** Monte Carlo applets sweep on the main thread for a fixed time per animation frame (Ch. 6); move to a Web Worker only if a later simulation needs more than a few ms per frame. Special functions numeric-2 lacks live in the kit (`bessel.ts`: $J_1$, $Y_1$, $I_1$, $K_1$, done for Ch. 3).
 - **Precomputed data:** generator scripts live in `scripts/data/`, a uv project (numpy, scipy). `six_site_spectrum.py` writes `src/applets/ch2/spectra.json`: energies, bare quanta ⟨N⟩ and spectral weights for every level.
 - **Glossary growth:** about 10 new entries per chapter, each linked to its section.
 - **Review pass after each Part:** reread the Part with *Fill in derivations* on to check that it reads as continuous text, and check that every forward reference ("Chapter N shows…") still matches the plan.
