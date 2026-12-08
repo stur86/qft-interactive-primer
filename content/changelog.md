@@ -1,3 +1,7 @@
+## 0.8.1 — 2026-12-08
+
+- Chapter 0 has a new step-by-step derivation: the coherent state found from its eigenvalue equation $\hat a|\alpha\rangle = \alpha|\alpha\rangle$, including where its Poisson distribution of quanta comes from.
+
 ## 0.8.0 — 2026-12-08
 
 - **Chapter 7: Loops and renormalisation.** The one-loop correction to scattering in $\varphi^4$ theory, computed with Feynman parameters; power counting and which diagrams diverge; regularisation with a cutoff and in $4 - \varepsilon$ dimensions; renormalised couplings, counterterms and mass renormalisation; the running coupling and its beta function, $\beta = 3\lambda^2/16\pi^2$; Wilson's renormalisation group; and effective field theories.
