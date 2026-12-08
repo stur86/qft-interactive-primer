@@ -134,6 +134,7 @@ Optional on any step: `prefix` and `suffix` (LaTeX shown around the input), `dis
 
 **How LaTeX answers are checked.** Both expressions are parsed with the Cortex Compute Engine and evaluated at several random points; equal values everywhere means equivalent. So `\omega n + \omega/2` matches `\omega(n+\tfrac12)`. Consequences for writing questions:
 
+- `\log` is read as the natural logarithm, as in the text (`\ln` is accepted too).
 - Symbols commute. Do not ask for an answer whose correctness depends on operator order (`\hat a\hat a^\dagger` vs `\hat a^\dagger\hat a`). Ask for a scalar (a commutator's value), or name the combination (`\hat N`).
 - `\hat`, `\mathbf`, `\vec` are ignored; `x^\dagger` becomes a separate symbol `x_{dag}`. `\nabla`, `\partial`, `\Box` are treated as plain symbols.
 - If the answer is an equation (`\omega^2 = k^2+m^2`), the reader must type an equivalent equation. If it is an expression, the reader may type either the expression or `anything = expression`.

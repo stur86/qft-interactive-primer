@@ -465,7 +465,7 @@ $$
 m = \frac{1}{\xi\,a} .
 $$
 
-Near the transition, $\xi$ grows to many lattice spacings, and the particle becomes light compared with $1/a$. This is how a continuum quantum field theory is reached from a lattice. Keep the physical mass $m$ fixed and let $a\to0$: then $\xi = 1/(ma)$ must grow without limit. The lattice must be tuned towards the :term[critical point], where $\xi\to\infty$. Chapter 7 develops this picture, the renormalisation group, and uses it to understand why infinities appear in loops and how they are tamed.
+Near the transition, $\xi$ grows to many lattice spacings, and the particle becomes light compared with $1/a$. This is how a continuum quantum field theory is reached from a lattice. Keep the physical mass $m$ fixed and let $a\to0$: then $\xi = 1/(ma)$ must grow without limit. The lattice must be tuned towards the :term[critical point], where $\xi\to\infty$. [Chapter 7](/chapter/renormalisation#wilsons-picture) develops this picture, the renormalisation group, and uses it to understand why infinities appear in loops and how they are tamed.
 
 | Euclidean field theory | Statistical mechanics |
 |---|---|
@@ -581,4 +581,4 @@ Three ideas to carry forward:
 2. In Euclidean time the weights become $e^{-S_E}$, positive and real. Quantum field theory turns into statistical mechanics in one more dimension. Correlators decay as $e^{-m\tau}$, so masses can be read off a simulation.
 3. Perturbation theory is derivatives acting on a Gaussian: the diagrams and symmetry factors of Chapter 4 come out of a Taylor series. $Z[J]$ generates all correlators, and $\log Z$ the connected ones.
 
-**Next (Chapter 7, in preparation):** the loop diagrams of Chapter 5 diverge. Chapter 7 regulates them, absorbs the divergences into the couplings, and finds that the couplings must change with the energy scale. The lattice comes back as Wilson's picture of renormalisation: integrating out short distances, with the critical point of this chapter as its fixed point.
+**Next ([Chapter 7](/chapter/renormalisation)):** the loop diagrams of Chapter 5 diverge. Chapter 7 regulates them, absorbs the divergences into the couplings, and finds that the couplings must change with the energy scale. The lattice comes back as Wilson's picture of renormalisation: integrating out short distances, with the critical point of this chapter as its fixed point.

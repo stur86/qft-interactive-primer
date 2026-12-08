@@ -48,6 +48,8 @@ export function normaliseLatex(src: string): string {
   // Daggers / conjugates become a distinct symbol: a^\dagger -> a_{dag}
   s = s.replace(/\^\s*\{\s*\\dagger\s*\}|\^\s*\\dagger/g, "_{dag}");
   s = s.replace(/\^\s*\{\s*\*\s*\}|\^\s*\*/g, "_{star}");
+  // The book writes log for the natural logarithm; the parser reads \log as base 10.
+  s = s.replace(/\\log(?![a-zA-Z])/g, "\\ln");
   s = s.replace(/\\cdot|\\times/g, "\\cdot ");
   s = s.replace(/\\hbar/g, "\\hbar ");
   // Differential operators become opaque symbols: answers that use them are

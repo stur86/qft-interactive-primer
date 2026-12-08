@@ -69,7 +69,7 @@ $$
 
 Every index is contracted, so $\Lag$ is a :term[Lorentz scalar]. That is surprising: a mattress has a preferred rest frame. The symmetry appeared only because we kept long wavelengths and threw away the grid, with the sound speed playing the role of $c$.
 
-QFT turns this around. We do not assume a medium. We *postulate* the Lorentz-invariant $\Lag$, and $c$ is the speed of light. The chain is scaffolding: it gives intuition for each term, and it returns later as a tool, because putting a field on a lattice is how you simulate it ([Chapter 6](/chapter/path-integrals#fields-on-a-lattice)) and how you control its infinities (Chapter 7).
+QFT turns this around. We do not assume a medium. We *postulate* the Lorentz-invariant $\Lag$, and $c$ is the speed of light. The chain is scaffolding: it gives intuition for each term, and it returns later as a tool, because putting a field on a lattice is how you simulate it ([Chapter 6](/chapter/path-integrals#fields-on-a-lattice)) and how you control its infinities ([Chapter 7](/chapter/renormalisation#a-cutoff)).
 
 ### What the limit throws away
 
@@ -79,7 +79,7 @@ $$
 \omega_{\text{lat}}^2 = \mu^2 + \frac{4}{a^2}\sin^2\frac{ka}{2} \;\xrightarrow{\;ka\,\ll\,1\;}\; \mu^2 + k^2 .
 $$
 
-The limit $a\to0$ at fixed $k$ makes the approximation exact for every $k$. It also adds new modes at ever shorter wavelengths, so a field has infinitely many degrees of freedom per unit length. Classically this is harmless. In quantum mechanics each mode has zero-point fluctuations, and summing infinitely many of them gives the infinities of Chapter 7, where the spacing $a$ comes back as a :term[cutoff].
+The limit $a\to0$ at fixed $k$ makes the approximation exact for every $k$. It also adds new modes at ever shorter wavelengths, so a field has infinitely many degrees of freedom per unit length. Classically this is harmless. In quantum mechanics each mode has zero-point fluctuations, and summing infinitely many of them gives the infinities of [Chapter 7](/chapter/renormalisation#where-it-diverges), where the spacing $a$ comes back as a :term[cutoff].
 
 :::applet{#continuum-limit title="What the continuum limit keeps"}
 - **Long waves are fine.** With $ka \lesssim 0.5$ (more than about 12 sites per wavelength), the dots sit on the grey curve and the two frequencies agree to about 1%. :preset[Try it]{a=0.5 k=0.8 m=0}
@@ -110,7 +110,7 @@ So in our $d=4$ world, what is $[\varphi]$?
 ::::step{type="latex" prefix="[\lambda] =" answer="4-d"}
 Now add an interaction $\frac{\lambda}{4!}\varphi^4$. What is the dimension of $\lambda$, in $d$ dimensions?
 :::explain
-$[\lambda] + 4[\varphi] = d$, so $[\lambda] = d - 2(d-2) = 4-d$: dimensionless in $d=4$. A term $g\varphi^6$ in $d=4$ gives $[g] = -2$. A coupling with negative mass dimension has an effect that grows with energy, like $(E/M)^2$. Chapter 7 shows that this is what separates renormalisable from non-renormalisable interactions.
+$[\lambda] + 4[\varphi] = d$, so $[\lambda] = d - 2(d-2) = 4-d$: dimensionless in $d=4$. A term $g\varphi^6$ in $d=4$ gives $[g] = -2$. A coupling with negative mass dimension has an effect that grows with energy, like $(E/M)^2$. [Chapter 7](/chapter/renormalisation#what-the-dimension-of-a-coupling-says) shows that this is what separates renormalisable from non-renormalisable interactions.
 :::
 ::::
 :::::

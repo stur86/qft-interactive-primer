@@ -8,6 +8,12 @@ test("equivalent algebraic forms are accepted", async () => {
   expect(await checkLatex("e^{-i\\omega t}", ["\\cos(\\omega t) - i\\sin(\\omega t)"])).toBe(true);
 });
 
+test("log is the natural logarithm, as in the text", async () => {
+  expect(await checkLatex("\\ln\\frac{Q^2}{\\mu^2}", ["\\log\\frac{Q^2}{\\mu^2}"])).toBe(true);
+  expect(await checkLatex("2\\log Q-2\\ln\\mu", ["\\log\\frac{Q^2}{\\mu^2}"])).toBe(true);
+  expect(await checkLatex("\\log\\frac{\\mu^2}{Q^2}", ["\\log\\frac{Q^2}{\\mu^2}"])).toBe(false);
+});
+
 test("wrong answers are rejected", async () => {
   expect(await checkLatex("\\omega n", ["\\omega\\left(n+\\tfrac12\\right)"])).toBe(false);
   expect(await checkLatex("2", ["1"])).toBe(false);

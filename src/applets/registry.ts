@@ -93,4 +93,19 @@ export const applets: Record<string, AppletEntry> = {
     blurb: "φ⁴ theory on a two-dimensional lattice, sampled live: lower the mass parameter and watch the field order.",
     params: ["m2", "start"],
   },
+  "loop-integral": {
+    component: lazy(() => import("./ch7/LoopIntegral")),
+    blurb: "The one-loop bubble with a momentum cutoff: each value grows like log Λ, but the difference between two momenta converges.",
+    params: ["p1", "p2", "L"],
+  },
+  "running-coupling": {
+    component: lazy(() => import("./ch7/RunningCoupling")),
+    blurb: "Couplings that change with the energy scale: φ⁴ and QED grow towards a Landau pole, QCD weakens at high energy.",
+    params: ["theory", "g", "mu"],
+  },
+  "block-spin": {
+    component: lazy(() => import("./ch7/BlockSpin")),
+    blurb: "Block-spin renormalisation of the live φ⁴ lattice: average 2 × 2 blocks again and again, and watch the configuration flow.",
+    params: ["m2", "start"],
+  },
 };

@@ -17,8 +17,8 @@ The plan for the whole book, written for this framework: each chapter lists its 
 | II. Interactions | 4 Perturbation theory and Feynman diagrams | ✅ |
 | | 5 Scattering | ✅ |
 | | 6 Path integrals | ✅ |
-| | 7 Loops and renormalisation | 🟡 |
-| | 8 Symmetries and their breaking | ⬜ |
+| | 7 Loops and renormalisation | ✅ |
+| | 8 Symmetries and their breaking | 🟡 |
 | III. Spin and gauge fields | 9 Fermions | ⬜ |
 | | 10 Quantum electrodynamics | ⬜ |
 | | 11 QED at one loop | ⬜ |
@@ -116,19 +116,19 @@ Goal of Part II: compute something measurable (a cross section, a decay rate) an
 - **Glossary:** time slicing, path integral, stationary phase, Euclidean time, Euclidean action, partition function, Metropolis algorithm, generating functional, functional derivative, phase transition, correlation length, critical point; Wick rotation linked back.
 - **Milestone:** recover the propagator from the Gaussian path integral.
 
-### 7. Loops and renormalisation 🟡
+### 7. Loops and renormalisation ✅
 
 - **Sections:** the one-loop correction to $2\to2$ in $\varphi^4$ and why it diverges; power counting and the superficial degree of divergence (back to field dimensions of Chapter 1); regularisation (cutoff, then dimensional regularisation, explained as a tool); counterterms and renormalised parameters; renormalisation conditions; the running coupling and the beta function $\beta = \frac{3\lambda^2}{16\pi^2}$; Wilson's picture: integrating out short scales, fixed points, relevant/irrelevant operators; renormalisable vs not (why $\varphi^6$ in $d=4$ is an effective theory); mass renormalisation (link to the six-site spectrum).
 - **Derivations:** Feynman parameters for $\frac{1}{AB}$ (latex); the log divergence of the bubble with a cutoff (latex: coefficient of $\log\Lambda$); the beta function from $\mu\,d\lambda/d\mu$ (latex).
 - **Applets:**
-  - `loop-integral`: the bubble integral evaluated numerically with a cutoff; plot vs $\Lambda$ showing the $\log\Lambda$ growth, and how the *difference* between two momenta converges.
-  - `running-coupling`: $\lambda(\mu)$ from the one-loop beta function, with the Landau pole; compare with QED's $\alpha(\mu)$ (preview of Ch. 11).
-  - `block-spin`: block-spin RG on configurations from the Chapter 6 simulator; watch couplings flow to a fixed point or away.
+  - `loop-integral`: the Euclidean bubble with a hard cutoff, reduced to one radial integral (angular part exact); the contribution per $e$-fold of $k$ levelling off at $1/8\pi^2$, $B$ against $\Lambda$ with its Feynman-parameter form, and the difference between two momenta converging to $-\frac{1}{16\pi^2}\int dx\log(\Delta_1/\Delta_2)$.
+  - `running-coupling`: one-loop running solved exactly, against the first correction only, with the Landau pole; $\varphi^4$ (adjustable $\lambda(\mu_0)$), QED with the electron only (and the measured $1/128$ at $m_Z$), and QCD with five quarks (asymptotic freedom).
+  - `block-spin`: the Chapter 6 lattice ($64^2$, $\lambda = 6$) blocked $2\times2$ four times; the maps at each level, and the neighbour correlation $r_\ell$ as a stand-in for the effective coupling, flowing to 0, to 1, or staying near 0.7 at $m^2\approx-1.26$ (judged from $32^2$ to $8^2$ after $10^4$ sweeps; the $4^2$ level is too small to trust).
 - **Exercises:** superficial degree of divergence for given diagrams (number); dimension of couplings and renormalisability (choice); sign of $\beta$ and what it means (choice); solve the one-loop running equation (latex).
 - **Glossary:** divergence (UV, IR), regularisation, dimensional regularisation, counterterm, renormalisation condition, running coupling, beta function, Landau pole, fixed point, relevant/irrelevant operator, effective field theory, renormalisable.
 - **Milestone:** one-loop $2\to2$ in $\varphi^4$ and its beta function.
 
-### 8. Symmetries and their breaking ⬜
+### 8. Symmetries and their breaking 🟡
 
 - **Sections:** global U(1) and its charge (recap of Ch. 1–2); spontaneous symmetry breaking with the Mexican-hat potential; the vacuum manifold; Goldstone's theorem and the massless mode; the pion as an (approximate) Goldstone boson; gauging the U(1): covariant derivative, scalar QED; the Higgs mechanism (the Goldstone mode becomes the longitudinal polarisation of a massive vector); counting degrees of freedom before and after.
 - **Derivations:** expand around the minimum, $m_h^2 = 2\mu^2$, Goldstone mass 0 (latex); covariant derivative makes $\mathcal L$ gauge invariant (choice); vector mass $m_A = ev$ (latex).
