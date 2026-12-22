@@ -1,6 +1,6 @@
 # Applet review and ideas
 
-A review of the 19 applets in Chapters 0–7, and proposals for broader ones. This is a proposal, not the plan: when an idea is accepted, move it to `docs/LESSON-PLAN.md`. Built so far: `phase-paths` and `scattering-lab`. Their descriptions there replace the proposals here.
+A review of the 19 applets in Chapters 0–7, and proposals for broader ones. This is a proposal, not the plan: when an idea is accepted, move it to `docs/LESSON-PLAN.md`. Built so far: `phase-paths`, `scattering-lab`, `mode-collider` and `quantum-snapshot`. Their descriptions there replace the proposals here.
 
 ## The diagnosis
 
@@ -112,7 +112,7 @@ Narrow applets still have a place next to the derivation they check. They should
 ## Suggested order of work
 
 1. ✅ `phase-paths` and `scattering-lab`: closed forms, cheap, and they fill clear gaps.
-2. `mode-collider` and `quantum-snapshot`: the most valuable, because they show the thread of the book in quantum form. Their layout needs more care.
+2. ✅ `mode-collider` and `quantum-snapshot`: the most valuable, because they show the thread of the book in quantum form. Their layout needs more care.
 3. `field-sources`, then retire `yukawa`.
 4. `symmetry-lab`.
 5. The Chapter 8 changes, when that chapter is written. Settle the `ssb-lattice` question first.
