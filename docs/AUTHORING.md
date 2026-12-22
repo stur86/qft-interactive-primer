@@ -38,7 +38,7 @@ Standard GitHub Markdown, plus math and directives.
 
 **Math.** `$...$` inline, `$$...$$` display (KaTeX). Shared macros (`src/markdown/katex.ts`): `\Lag` → $\mathcal L$, `\Ham` → $\mathcal H$, `\bp` → $\mathbf p$, `\bk`, `\bx`, `\by`, `\bq`, `\ad` → $\hat a^\dagger$.
 
-**Links.** Internal links are paths: `[Chapter 1](/chapter/classical-fields#two-velocities)`.
+**Links.** Internal links are paths: `[Chapter 1](/chapter/classical-fields#two-velocities)`. `bun test` checks that the page and the section exist. Superscripts are dropped from section ids: `### Scattering in φ⁴ theory` is `#scattering-in-φ-theory`.
 
 **Glossary term.** `:term[Fock space]` looks up the entry by name or alias (case-insensitive, simple plurals). Use `:term[shown text]{#entry-id}` to point at an entry explicitly.
 

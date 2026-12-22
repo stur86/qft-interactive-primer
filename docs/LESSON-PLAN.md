@@ -48,9 +48,9 @@ Goal of Part I: by its end the reader knows what a quantum field *is*, why its q
 
 ### 2. Canonical quantisation ✅
 
-- **Sections:** $[\varphi,\pi] = i\delta^3$ as the limit of the lattice rule; ladder operators per mode; $H$, the two infinities of the vacuum energy, normal ordering, Casimir and cosmological constant; Fock space, what a particle is, where it is; exact spectrum of a six-site field; Heisenberg picture and negative frequencies; invariant measure and relativistic normalisation; complex field and antiparticles.
+- **Sections:** $[\varphi,\pi] = i\delta^3$ as the limit of the lattice rule; ladder operators per mode; $H$, the two infinities of the vacuum energy, normal ordering, Casimir and cosmological constant; Fock space, what a particle is, where it is; what a measurement of the whole field gives (vacuum, one particle, coherent state); exact spectrum of a six-site field; Heisenberg picture and negative frequencies; invariant measure and relativistic normalisation; complex field and antiparticles.
 - **Derivations:** lattice limit of the commutator; $[a_{\mathbf p},a^\dagger_{\mathbf q}]$; energy of one- and two-particle states; $d^3p/2E$ from $\delta(p^2-m^2)$.
-- **Applets:** `spectrum` (precomputed ED), `invariant-measure`.
+- **Applets:** `quantum-snapshot` (repeated measurements of the whole field on a ring, sampled exactly; detector size), `spectrum` (precomputed ED), `invariant-measure`.
 - **Milestone:** $[a_{\mathbf p},a^\dagger_{\mathbf q}] = (2\pi)^3\delta^3(\mathbf p-\mathbf q)$ from $[\varphi,\pi] = i\delta^3$.
 
 ### 3. Causality and propagators ✅
@@ -87,6 +87,7 @@ Goal of Part II: compute something measurable (a cross section, a decay rate) an
 - **Teaching device:** the "baby problem" first — the zero-dimensional integral $Z(\lambda) = \int d\varphi\, e^{-\frac12\varphi^2 - \frac{\lambda}{4!}\varphi^4}$, whose perturbation series is counted by the same diagrams with the same symmetry factors.
 - **Derivations:** $U_I(t,t_0)$ as a time-ordered exponential; Wick's theorem for four fields (choice: which pairings); the $\varphi^4$ vertex factor $-i\lambda$ (latex); symmetry factor of the figure-eight and the sunset (number).
 - **Applets:**
+  - `mode-collider`: $\varphi^4$ on a $3\times3$ lattice with at most four quanta and zero total momentum (61 states), diagonalised live; mode occupations, probabilities against time and against $\Delta E$, and the Dyson series to order $\lambda$ or $\lambda^2$ on top. Allowing six quanta changes the transfer time by about 2% or less.
   - `wick-counter`: pick $n$ fields and a vertex type; the applet enumerates all Wick contractions (in TS, small $n$), groups them into diagrams, and shows each diagram with its multiplicity and symmetry factor. Replaces the old "Python script" build.
   - `baby-integral`: the zero-dimensional $Z(\lambda)$ computed exactly by quadrature vs the perturbation series to order $N$; shows the series as asymptotic (best order, then divergence).
 - **Exercises:** count contractions of $\langle\varphi^6\rangle$ (number: 15); symmetry factors of three diagrams (number); momentum-space amplitude of tree-level $2\to2$ in $\varphi^3$ with s, t, u channels (choice + latex); which diagrams are connected/amputated (choice).
@@ -95,11 +96,12 @@ Goal of Part II: compute something measurable (a cross section, a decay rate) an
 
 ### 5. Scattering ✅
 
-- **Sections:** what an experiment measures; in/out states and the S-matrix; $S = 1 + iT$ and $\mathcal M$; LSZ reduction (stated with a careful motivation from $\langle0|\varphi|p\rangle = e^{-ip\cdot x}$, not proved in full generality); Mandelstam variables; phase space, decay rates and cross sections; $2\to2$ in $\varphi^4$ and $\varphi^3$; a first look at what loops will do.
+- **Sections:** what an experiment measures; in/out states and the S-matrix; $S = 1 + iT$ and $\mathcal M$; LSZ reduction (stated with a careful motivation from $\langle0|\varphi|p\rangle = e^{-ip\cdot x}$, not proved in full generality); Mandelstam variables; phase space, decay rates and cross sections; $2\to2$ in $\varphi^4$ and $\varphi^3$; a heavy target and momentum transfer as resolution; a first look at what loops will do.
 - **Derivations:** two-body phase space $\int d\Pi_2 = \frac{|\mathbf p|}{4\pi E_{\rm cm}}\int\frac{d\Omega}{4\pi}$ ($=1/8\pi$ for massless particles) (latex steps); $\Gamma$ for $\varphi\to\chi\chi$ (latex); $d\sigma/d\Omega = \frac{\lambda^2}{64\pi^2 s}$ (latex).
 - **Applets:**
   - `phase-space-mc`: Monte Carlo integration of 2- and 3-body phase space in the browser; running estimate vs exact value, error bar shrinking like $1/\sqrt N$; histogram of an invariant mass (Dalitz-plot view for 3 bodies).
   - `mandelstam`: $2\to2$ kinematics; drag the scattering angle and energy, see $s,t,u$ with $s+t+u = \sum m^2$ and the physical region.
+  - `scattering-lab`: a beam on a heavy target that exchanges a particle of mass $m$, $d\sigma/d\Omega = \kappa^2/(\mathbf q^2+m^2)^2$, sampled in closed form; $\sigma$ from counting, the angular distribution on a log scale, and a mystery target whose mass the reader infers (all with the same $\kappa/m^2$, so a slow beam cannot tell them apart).
 - **Exercises:** $s+t+u$ (latex); decay rate units (choice); a numerical lifetime from a coupling (number); why the $\varphi^4$ tree-level cross section is isotropic (choice).
 - **Glossary:** S-matrix, scattering amplitude, LSZ reduction, cross section, decay rate, phase space, Mandelstam variables.
 - **Milestone:** tree-level $2\to2$ cross section in $\varphi^4$.
@@ -109,6 +111,7 @@ Goal of Part II: compute something measurable (a cross section, a decay rate) an
 - **Sections:** the QM path integral from time slicing; the classical limit (stationary phase); Euclidean time, $e^{-S_E}$ as a probability, and the link to statistical mechanics; the ground state from long Euclidean time; fields: the generating functional $Z[J]$, the free $Z[J] = Z[0]\,e^{-\frac12\int J D J}$, propagator from the Gaussian integral; correlators as derivatives of $Z[J]$; perturbation theory again, now from the path integral (same diagrams as Chapter 4).
 - **Derivations:** Gaussian integral with a source (latex: completing the square); $\langle x(\tau)x(0)\rangle$ for the Euclidean oscillator, $\frac{1}{2\omega}e^{-\omega|\tau|}$ (latex); $\delta^2 Z/\delta J\delta J$ gives $D$ (choice).
 - **Applets:**
+  - `phase-paths` (movable detector, a bracket that sums any group of paths, optional phase of the straight path): a free particle with one intermediate position; the paths with their arrows $e^{iS/\hbar}$, the arrows end to end (Cornu spiral, exact Fresnel integrals), and the brightness on a screen behind a wall with one slit, two slits, or every cancelling path blocked.
   - `euclidean-oscillator`: Metropolis Monte Carlo of the Euclidean path integral (harmonic or double well): live paths, the histogram of $x$ against the exact thermal $|\psi|^2$, the correlator on a log scale and the gap read off it, the virial energy; all compared with exact diagonalisation (`eighTridiagonal`). Shows lattice artefacts at large $a$ and tunnelling.
   - `lattice-phi4-2d`: 64×64 lattice $\varphi^4$ ($\lambda = 6$) with an $m^2$ slider; the field heat map, the magnetisation trace and histogram show the transition near $m^2\approx-1.26$, and critical slowing down.
   - Both run on the main thread with a time budget per animation frame (about 7 ms of sweeps), which keeps the page responsive without a Web Worker.

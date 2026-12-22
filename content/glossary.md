@@ -84,6 +84,10 @@ A collective motion in which every part of a system oscillates at the same frequ
 One quantum of a normal mode of a crystal lattice: a "particle" of sound with definite energy and (crystal) momentum.
 :::
 
+:::define{#wave-functional term="Wave functional" see="/chapter/canonical-quantisation#what-a-measurement-of-the-field-shows"}
+The amplitude $\Psi[\varphi]$ for finding the whole field in the configuration $\varphi(\mathbf x)$ at one instant: the wavefunction of a field. In the vacuum it is a Gaussian, with variance $1/2\omega_{\mathbf k}$ in each mode.
+:::
+
 :::define{#fock-space term="Fock space" aliases="Fock state, Fock states" see="/chapter/canonical-quantisation#many-particles-and-fock-space"}
 The space of states with any number of particles, spanned by occupation-number states: the vacuum, one-particle states, two-particle states, and so on.
 :::
@@ -300,6 +304,10 @@ The probability per unit time that an unstable particle decays, $\Gamma$; its li
 The scattering probability expressed as an area: events per second = $\sigma$ × flux × number of targets. Measured in barns ($10^{-28}$ m²); $d\sigma/d\Omega$ gives the distribution in angle. Computed as $|\mathcal M|^2$ integrated over phase space, divided by the flux factor.
 :::
 
+:::define{#momentum-transfer term="Momentum transfer" aliases="momentum transfers" see="/chapter/scattering#scattering-as-a-microscope"}
+The momentum $\mathbf q$ that a scattered particle gives to the target, $\mathbf q^2 = 2p^2(1-\cos\theta)$ for a heavy target ($t = -\mathbf q^2$). It sets the resolution: details smaller than about $1/|\mathbf q|$ stay invisible.
+:::
+
 :::define{#in-out-states term="In and out states" aliases="in state, out state, in-states, out-states, asymptotic states" see="/chapter/scattering#in-and-out"}
 States that look like free particles with given momenta in the far past (in) or the far future (out), when the particles are far apart. Their overlap is the S-matrix element of a process.
 :::
@@ -358,6 +366,14 @@ The amplitude $\langle x_f|e^{-iHT}|x_i\rangle = \int\mathcal Dx\,e^{iS[x]}$, wr
 
 :::define{#stationary-phase term="Stationary phase" aliases="stationary-phase approximation, method of stationary phase" see="/chapter/path-integrals#stationary-phase"}
 An integral of a fast-oscillating phase $e^{if(x)/\hbar}$ is dominated by points where $f'(x) = 0$, because elsewhere neighbouring contributions cancel. Applied to the path integral, it picks out the classical paths, $\delta S = 0$.
+:::
+
+:::define{#de-broglie-wavelength term="de Broglie wavelength" aliases="de Broglie wavelengths, de Broglie wave" see="/chapter/path-integrals#adding-up-the-arrows"}
+The wavelength of a particle of momentum $p$: $\lambda = 2\pi\hbar/p$. Over this distance the phase of its amplitude makes one full turn.
+:::
+
+:::define{#cornu-spiral term="Cornu spiral" aliases="Cornu spirals" see="/chapter/path-integrals#adding-up-the-arrows"}
+The S-shaped curve, with a spiral at each end, made by laying arrows end to end when their angle grows as the square of the distance from the middle one. It gives the sum over paths of a free particle, and the diffraction of light at a slit.
 :::
 
 :::define{#euclidean-time term="Euclidean time" aliases="imaginary time" see="/chapter/path-integrals#rotating-time"}

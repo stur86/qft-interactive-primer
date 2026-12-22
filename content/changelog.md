@@ -1,3 +1,11 @@
+## 0.8.3 — 2026-12-22
+
+- New applet in Chapter 2, **What does a quantum field look like?** Measure a whole field at one instant, again and again, in the vacuum, with one particle, or in a classical-looking wave. One particle turns out not to be a bump in the average field. It comes with a new section, *What a measurement of the field shows*.
+- New applet in Chapter 4, **What an interaction does to quanta.** Watch two quanta scatter in a field small enough to solve exactly, and see where the Dyson series follows the exact answer and where it fails. It comes with a new section, *Watching quanta scatter*.
+- New applet in Chapter 5, **What can you learn by throwing things?** Fire a beam at a target, measure its cross section by counting, and work out the mass of a hidden exchanged particle from where the hits land. It comes with a new section, *Scattering as a microscope*, on momentum transfer and resolution.
+- New applet in Chapter 6, **Every path has an arrow.** Add up the phases of all the paths of a particle, make $\hbar$ smaller, and block some paths with a wall: sometimes that makes the detector brighter. Move the detector to see how the sum depends on the destination, bracket some of the paths to see what they contribute, and find the de Broglie wave. It comes with a new section, *Adding up the arrows*.
+- A link from Chapter 4 to the cross section in Chapter 5 now goes to the right place.
+
 ## 0.8.2 — 2026-12-08
 
 - Chapter 0 now explains why the normal-mode coordinates make the chain's Lagrangian diagonal: they are a fixed change of basis, and the kinetic and potential terms separate for two different reasons.

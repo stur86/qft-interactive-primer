@@ -232,6 +232,44 @@ $$
 
 since only the $a^\dagger$ term survives. Compare the position eigenstate of ordinary QM, $|\mathbf x\rangle = \int\frac{d^3p}{(2\pi)^3}e^{-i\mathbf p\cdot\mathbf x}|\mathbf p\rangle$. So $\varphi(\mathbf x)$ creates one particle "at $\mathbf x$", up to the extra weight $1/\sqrt{2E_{\mathbf p}}$. That weight suppresses momenta above $m$, so the particle is smeared over about a Compton wavelength $1/m$. This is not a defect: Chapter 0 argued that localising a particle more sharply than $1/m$ creates extra particles. A relativistic theory has no exactly local one-particle position operator. Position in QFT is the label on the field.
 
+### What a measurement of the field shows
+
+Particles are one way to describe a state. The field itself is another. At one instant, the operators $\varphi(\mathbf x)$ at different points commute, so nothing forbids measuring all of them at once. The result is a whole function $\varphi(\mathbf x)$. What does it look like?
+
+Each mode is an oscillator, so [Chapter 0](/chapter/units-spacetime-oscillators#the-harmonic-oscillator) has the answer. In its ground state an oscillator of frequency $\omega$ has a Gaussian position distribution with variance $1/2\omega$. In the vacuum every mode is in its ground state. So the measured field is random: a sum of waves, each with a random amplitude of variance $1/2\omega_{\mathbf k}$. The probability amplitude for each outcome, $\Psi[\varphi]$, is called the :term[wave functional]. It is the wavefunction $\psi(x)$ of ordinary quantum mechanics, with a whole field configuration in place of $x$.
+
+One particle in a wave packet means one quantum in one particular combination of modes. Call $X$ the size of that combination in the measured field, in units of its vacuum spread. The first excited state of an oscillator is $\psi_1\propto X\,\psi_0$, so
+
+$$
+|\Psi_{\text{one}}|^2 = X^2\,|\Psi_{\text{vac}}|^2 .
+$$
+
+Everything apart from $X$ is as random as in the vacuum. $X$ itself is never zero, and is positive as often as negative.
+
+A real detector has a size. It does not read $\varphi$ at a point, but an average over a small region of width $\ell$. The applet measures a field in one space dimension, on a ring of length 16. Every measurement prepares the state afresh.
+
+:::applet{#quantum-snapshot title="What does a quantum field look like?"}
+- **The vacuum is not zero.** No particles, yet every measurement gives a different, restless field. Its average is zero everywhere, and its spread is the same everywhere: that is how empty space looks. :preset[Try it]{state=vacuum ell=0.4 m=1}
+- **One particle is not a bump.** Before looking at the middle plot, guess the average field of one particle in a packet at $x=0$. It is zero, as in the vacuum: $\varphi$ changes the number of quanta by one, so $\langle\varphi\rangle = 0$ in any state with a definite number. What changes is the *spread*, which rises where the particle is. :preset[Try it]{state=one ell=0.4 m=1}
+- **Two humps.** In the bottom plot, the reading at $x=0$ is now rarely zero: it is pushed up or down, with equal chance. This is $|\psi_1|^2$ of the oscillator, with a zero in the middle. A detector about as wide as the packet picks out exactly that mode, and the two humps separate completely. :preset[Try it]{state=one ell=1 m=1}
+- **A classical wave has many quanta.** In a coherent state the average is a definite bump, and the noise around it is that of the vacuum. With 16 quanta the bump stands far above the noise. With one, on average, it is hard to see in a single measurement. :preset[Try it]{state=coherent quanta=16 ell=0.4 m=1}
+- **Small detectors see more noise.** Shrink $\ell$ from 1 to a single site: the vacuum spread grows from 0.35 to 0.81, because short waves no longer average out. With the lattice spacing taken to zero it would grow without limit. In one dimension it grows only like the square root of a logarithm, in three like $1/\ell$. This is the first sight of the infinities of [Chapter 7](/chapter/renormalisation). :preset[Try it]{state=vacuum ell=0 m=1}
+- **Heavy fields are stiffer.** Raise $m$. The variance $1/2\omega$ of the long waves falls, so the field is quieter, and what is left varies over shorter distances. :preset[Try it]{state=vacuum ell=0.4 m=3}
+:::
+
+:::::exercise{#ch2-field-average title="The average field of a particle"}
+::::step{type="choice"}
+Which state has $\langle\varphi(\mathbf x)\rangle\neq0$?
+
+- [ ] One particle in a narrow wave packet
+- [ ] A state with exactly 100 quanta in one mode
+- [x] The superposition $\frac{1}{\sqrt2}\big(|0\rangle + a^\dagger|0\rangle\big)$ of the vacuum and one quantum in a mode
+:::explain
+$\varphi$ contains one $a$ or one $a^\dagger$, so it only connects states whose numbers of quanta differ by one. A state with a definite number gives zero, however large the number is. The superposition contains both 0 and 1 quanta, and the cross term survives. A classical wave needs an uncertain number of quanta, as in the :term[coherent state].
+:::
+::::
+:::::
+
 ## Seeing particles in a spectrum
 
 The derivation above used the mode decomposition from the start, so you might suspect that the particles were put in by hand. Here is an independent check. Take a small quantum field with **no mention of modes at all**: six sites on a ring, each with an operator pair $(\varphi_j,\pi_j)$, $[\varphi_j,\pi_k] = i\delta_{jk}$, and the lattice Hamiltonian

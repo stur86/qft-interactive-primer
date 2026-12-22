@@ -133,6 +133,65 @@ For paths, the same argument picks out the paths with $\delta S = 0$. Those are 
 Classical mechanics is the stationary-phase limit of the path integral. The principle of least action does not choose a path. All paths are taken, and those far from $\delta S = 0$ cancel each other out.
 :::
 
+### Adding up the arrows
+
+You can watch the cancellation happen. The phase $e^{iS/\hbar} = \cos(S/\hbar) + i\sin(S/\hbar)$ is a complex number of length 1. Draw it as an arrow in the complex plane, with the real part across and the imaginary part up. Every path has an arrow of the same length, and its action sets the direction: the arrow is turned by the angle $S/\hbar$.
+
+Adding complex numbers is adding arrows: put the start of each one at the tip of the one before. The arrow from the start of the chain to its end is the sum, the amplitude. The probability is the square of its length.
+
+Take a free particle and only two time slices. It starts at $x = 0$, passes through $u$ at half time, and arrives at $x_f$. In units with $m = T = 1$,
+
+$$
+S = u^2 + (x_f - u)^2 = \tfrac12x_f^2 + 2\big(u - \tfrac12x_f\big)^2 .
+$$
+
+The first term is the action of the straight path. The second is the price of a detour. Two slices are enough here: for a free particle, the sum over all the wiggles before and after half time only gives a factor that is the same for every $u$.
+
+The first term turns every arrow by the same angle, which does not change the length of the sum. So we leave it out for now, and come back to it below. The arrow of the straight path, $u = \frac12x_f$, then points along the real axis, and the others are turned by $2(u-\frac12x_f)^2/\hbar$.
+
+What shape does the chain make? Go through the paths from left to right, from $u = -\infty$ to $u = +\infty$:
+
+1. **Far to the left**, the angle changes fast from one path to the next. The arrows go round and round, and the chain curls up in a spiral. It makes almost no progress.
+2. **Near the straight path**, the angle has its minimum, so it hardly changes. The arrows line up, and the chain makes a long stride.
+3. **Far to the right**, the arrows turn fast again, and the chain winds into a second spiral.
+
+The result is an S-shaped curve with a spiral at each end, called a :term[Cornu spiral]. The amplitude is the arrow from the centre of the first spiral to the centre of the second. The applet draws this curve in its second plot, in the complex plane. The scale is chosen so that, with no wall, the total has length 1. It then points at $45°$, because the paths on both sides of the straight one have their arrows turned the same way, anticlockwise.
+
+One path per value of $u$ also makes it possible to *block* paths. Put a wall at half time, with holes in it, and add only the arrows that get through. On the second plot, this cuts pieces out of the curve and joins up what is left.
+
+A sum can also be done in groups. Put a bracket round some of the paths and add their arrows first. The result is one arrow, $A_{\rm in}$, and the paths outside the bracket give another, $A_{\rm out}$. The total is $A_{\rm in} + A_{\rm out}$, so the probability is
+
+$$
+|A_{\rm in}+A_{\rm out}|^2 = |A_{\rm in}|^2 + |A_{\rm out}|^2 + 2|A_{\rm in}||A_{\rm out}|\cos\alpha,
+$$
+
+where $\alpha$ is the angle between the two arrows. The first two terms are what each group would give alone. The last term is the interference between them. With two slits, the natural groups are the paths through each slit. For example, at the first dark fringe of the applet's two-slit setting, the two arrows have lengths 0.23 and 0.26, and the angle between them is $183°$. Their sum has a length of only 0.04.
+
+In the applet you choose the bracket. The bracketed paths are blue in every plot, and the blue arrow in the complex plane is their sum. Grey arrows are the sums of the paths to the left and to the right of the bracket. The blue curve on the detector screen shows the brightness if only the bracketed paths were open.
+
+:::applet{#phase-paths title="Every path has an arrow"}
+- **Follow one path at a time.** The chosen path sweeps from left to right, and its arrow is added to the chain. Far from the straight path the arrows turn quickly, and the chain curls into a tight spiral. Near the straight path they point the same way, and the chain makes its one long stride. The bracket marks the paths whose arrows are within a quarter turn of the straight one. Their sum has length 1.27, more than the total: the other paths together point backwards. :preset[Try it]{wall=none hbar=0.3 xf=0 u=0 phase=out bracket=near}
+- **Make $\hbar$ small.** The bracketed band of paths near the straight one shrinks like $\sqrt\hbar$, and the spirals wind up tighter. This is the classical limit: only the straight path is left. :preset[Try it]{wall=none hbar=0.02 xf=1 u=0.5 phase=out bracket=near}
+- **Less can be more.** Before pressing the button, guess: the wall lets through only the paths in a slit around the centre. Is the detector brighter or darker than with no wall? It is 1.8 times brighter, because the wall removes arrows that pointed backwards. :preset[Try it]{wall=one width=1.19 hbar=0.3 xf=0 phase=out bracket=near}
+- **Wider is darker.** Now widen that slit from 1.2 to 1.8. More paths arrive, and the brightness falls to 0.6. If each path carried a *probability*, opening more of them could only add light. :preset[Try it]{wall=one width=1.8 hbar=0.3 xf=0 phase=out bracket=near}
+- **Block every path that cancels.** Keep only the arrows with a component along the total. At $\hbar = 0.3$ the centre is more than 11 times brighter than with no wall. Optics uses the same trick to focus light without a lens (a zone plate). :preset[Try it]{wall=zones hbar=0.3 xf=0 phase=out bracket=near}
+- **Two slits.** The bright and dark fringes come from two groups of arrows that agree or oppose. The dashed curve adds the *probabilities* of the two slits: no fringes. Move the detector to a dark fringe: each slit alone would light it, and together they do not. The bracket shows the arrow of the left slit; switch to *Right slit* and the arrow has almost the same length and the opposite direction. :preset[Try it]{wall=two width=0.2 gap=1.5 hbar=0.3 xf=0.31 phase=out bracket=left}
+- **Bracket your own group.** Drag the ends of the bracket round the row of arrows, or drag its middle to move it. With no wall, the paths with $u$ between $-2.5$ and $-1.5$ make an arrow of length only 0.08, because they cancel each other. Move the same bracket over the straight path, and the length grows to 1.28. :preset[Try it]{wall=none hbar=0.3 xf=0 u=0 phase=out from=-2.5 to=-1.5}
+- **A slit becomes a shadow.** With small $\hbar$, one wide slit gives a bright patch with fairly sharp edges, where straight lines from the source through the slit would land. With a narrow slit and larger $\hbar$, the particle spreads over the whole screen. :preset[Try it]{wall=one width=1 hbar=0.02 xf=0 phase=out bracket=near}
+- **Move the detector.** Drag it along the top of the first plot. With no wall, the paths that matter move along with the straight path, but the curve keeps its shape: a free particle that starts at one point is equally likely to arrive anywhere. With two slits, the same move takes you through bright and dark fringes. :preset[Try it]{wall=two width=0.2 gap=1.5 hbar=0.3 xf=1 phase=out bracket=left}
+- **Find the wave.** Keep the phase of the straight path, and drag the detector away from the centre. The whole curve now turns, faster and faster, and the total arrow draws a wave along the screen. Halve $\hbar$ and the wavelength halves. :preset[Try it]{wall=none hbar=0.3 xf=2 phase=kept bracket=near}
+:::
+
+Now back to the term we left out. The applet has a switch that restores it, *Phase of the straight path*. The straight path has the action $\frac12x_f^2$, so it turns the total by the angle $x_f^2/2\hbar$. This does not change the brightness, but it depends on the destination. Move the detector by a small distance $dx$, and the angle grows by $x_f\,dx/\hbar$. The total makes a full turn when this is $2\pi$, that is, over a distance
+
+$$
+\lambda = \frac{2\pi\hbar}{x_f} = \frac{2\pi\hbar}{p} .
+$$
+
+In the last step, $p = mx_f/T$ is the momentum of a particle that travels from $0$ to $x_f$ in the time $T$, and $m = T = 1$. This is the :term[de Broglie wavelength]. Nobody put a wave into the calculation: it comes from the actions of the paths. It gets shorter further out, because a particle that has arrived there must have moved faster.
+
+The next section gets rid of the cancellations. They are what makes the real-time path integral hard to compute: the answer is a small remainder of a sum of many large, opposing terms.
+
 ## Euclidean time
 
 ### Rotating time
