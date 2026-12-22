@@ -43,6 +43,11 @@ export const applets: Record<string, AppletEntry> = {
     blurb: "Exact energy levels of a six-site quantum field. Do particles appear?",
     params: ["m", "lam", "nmax"],
   },
+  "quantum-snapshot": {
+    component: lazy(() => import("./ch2/QuantumSnapshot")),
+    blurb: "Measure a quantum field everywhere at one instant, again and again: the vacuum, one particle, and a classical wave.",
+    params: ["state", "ell", "m", "quanta"],
+  },
   "invariant-measure": {
     component: lazy(() => import("./ch2/InvariantMeasure")),
     blurb: "Boost a set of momentum states along the mass shell: why d³p/2E.",
@@ -67,6 +72,11 @@ export const applets: Record<string, AppletEntry> = {
     component: lazy(() => import("./ch4/BabyIntegral")),
     blurb: "A field theory in zero dimensions: the exact integral against its perturbation series.",
     params: ["lam", "N"],
+  },
+  "mode-collider": {
+    component: lazy(() => import("./ch4/ModeCollider")),
+    blurb: "Put quanta into the modes of a small field, turn on the interaction, and watch them scatter.",
+    params: ["start", "lam", "m", "order", "scale", "t"],
   },
   "wick-counter": {
     component: lazy(() => import("./ch4/WickCounter")),

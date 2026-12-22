@@ -34,6 +34,7 @@ const docs = [
   { name: "home", slug: "home", body: pages.home },
   { name: "bibliography", slug: "bib", body: pages.bibliography },
   { name: "constants", slug: "constants", body: pages.constants },
+  { name: "changelog", slug: "changelog", body: pages.changelog },
   ...glossaryEntries.map((g) => ({ name: `glossary:${g.id}`, slug: `gl-${g.id}`, body: g.body })),
 ];
 
@@ -77,12 +78,32 @@ describe("glossary", () => {
 });
 
 describe("links and applets", () => {
-  test("internal chapter links point to existing chapters", () => {
+  test("internal links point to existing pages and sections", () => {
+    // what a link can land on: headings and exercises of a page, entries of the glossary
+    const targets = new Map<string, Set<string>>([
+      ["/", new Set()],
+      ["/glossary", new Set(glossaryEntries.map((g) => g.id))],
+      ["/bibliography", new Set()],
+    ]);
+    const pageOf = (slug: string) => (slug === "home" ? "/" : slug === "bib" ? "/bibliography" : slug.startsWith("gl-") ? "/glossary" : `/chapter/${slug}`);
+    for (const d of trees) {
+      const page = pageOf(d.slug);
+      if (page.startsWith("/chapter/") && !chapters.some((c) => c.slug === d.slug)) continue;
+      const ids = targets.get(page) ?? new Set();
+      targets.set(page, ids);
+      visit(d.tree, "element", (n: any) => {
+        const id = n.tagName === "x-exercise" ? n.properties.exerciseId : n.properties.id;
+        if (id) ids.add(id);
+      });
+    }
     const bad: string[] = [];
     for (const d of trees)
       for (const a of elements(d.tree, "a")) {
         const href: string = a.properties.href ?? "";
-        if (href.startsWith("/chapter/") && !chapters.some((c) => href.slice(9).split("#")[0] === c.slug)) bad.push(`${d.name}: ${href}`);
+        if (!href.startsWith("/") && !href.startsWith("#")) continue;
+        const [page, hash] = href.split("#") as [string, string?];
+        const ids = targets.get(page || pageOf(d.slug));
+        if (!ids || (hash && !ids.has(decodeURIComponent(hash)))) bad.push(`${d.name}: ${href}`);
       }
     expect(bad).toEqual([]);
   });

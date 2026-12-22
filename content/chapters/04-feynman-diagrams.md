@@ -223,6 +223,79 @@ $$
 A time-ordered exponential is what a step-by-step propagator computes: `for t in ts: U = expm(-1j*H_I(t)*dt) @ U`. Each new step multiplies from the left, so later times end up on the left.
 :::
 
+### Watching quanta scatter
+
+What does the first term of the series do? Start in a state $|i\rangle$ of the free theory, with energy $E_i$. The amplitude to find a different free state $|f\rangle$ after a time $t$ is $\langle f|U(t,0)|i\rangle$. At first order, with $\langle f|H_I(t')|i\rangle = e^{i(E_f-E_i)t'}\langle f|H_{\rm int}|i\rangle$,
+
+$$
+\langle f|U(t,0)|i\rangle \approx -i\,\langle f|H_{\rm int}|i\rangle\int_0^t dt'\,e^{i\Delta E\,t'}, \qquad \Delta E = E_f - E_i .
+$$
+
+:::::exercise{#ch4-first-order-transition title="Which transitions build up?" kind="derivation"}
+::::step{type="latex" prefix="\left|\int_0^t dt'\,e^{i\Delta E\,t'}\right|^2 =" answer="\frac{4\sin^2(Dt/2)}{D^2}"}
+Do the integral and take the square of its absolute value. Write $D$ for $\Delta E$.
+::hint[$e^{iDt} - 1 = e^{iDt/2}\cdot2i\sin(Dt/2)$.]
+::explain[The probability is this times $|\langle f|H_{\rm int}|i\rangle|^2$. For $\Delta E\neq0$ it oscillates, with period $2\pi/|\Delta E|$, and never exceeds $4/\Delta E^2$ times the squared matrix element.]
+::::
+
+::::step{type="latex" prefix="\text{for } \Delta E\to0:\quad \left|\int_0^t dt'\right|^2 =" answer="t^2"}
+And for a final state with the same energy as the initial one?
+::explain[Now the contributions of all times add up in phase, and the probability grows without a limit, until the first-order formula stops being valid.]
+::::
+
+::::step{type="choice"}
+So what happens to a final state with the wrong energy?
+
+- [ ] It can never appear, because energy is conserved
+- [x] It appears with a small probability that comes and goes; it never builds up
+- [ ] It builds up more slowly, but wins in the end
+::explain[The *total* energy, including the interaction, is conserved exactly. The energies $E_i$ and $E_f$ are those of the free theory, and they need to match only when there is a long time to compare them. These short-lived admixtures are the states behind the phrase "virtual particles".]
+::::
+:::::
+
+Transitions that conserve the free energy grow with time, and all others only flicker. The probability of a flicker is at most of order $|\langle f|H_{\rm int}|i\rangle|^2/\Delta E^2$, and it lasts for a time of order $1/|\Delta E|$.
+
+To see this happen without expanding in $\lambda$, we need a field small enough to solve on a computer.
+
+**The field.** Take one real scalar field $\varphi$ in *two* space dimensions, on a square lattice of $3\times3$ sites with spacing 1. The edges are joined: a wave that leaves on the right comes back on the left. So $\varphi$ is nine numbers, one per site, and each becomes an operator. Two dimensions are the fewest that will do. On a line, two particles of equal mass that conserve energy and momentum can only keep or swap their momenta, and nothing would seem to happen.
+
+**The modes.** Nine sites give nine momentum modes. A wave must fit around the lattice, so each component of the momentum has three possible values:
+
+$$
+p_x,\,p_y \in \Big\{-\tfrac{2\pi}{3},\;0,\;\tfrac{2\pi}{3}\Big\}, \qquad \omega_{\mathbf p}^2 = m^2 + 4\sin^2\tfrac{p_x}{2} + 4\sin^2\tfrac{p_y}{2} .
+$$
+
+This is the lattice dispersion relation of [Chapter 1](/chapter/classical-fields#three-dimensions-and-a-surprise-symmetry), with one sine for each direction. The top picture of the applet shows these nine modes, with $p_x$ across and $p_y$ up. It also looks like a $3\times3$ grid, but it is a map of *momenta*, not of the sites. A disc on the right is a quantum moving to the right, and the centre is a quantum at rest.
+
+**The states.** A free state is a list of nine numbers: how many quanta are in each mode. The interaction $\frac{\lambda}{4!}\sum_{\rm sites}{:}\varphi^4{:}$ changes this list, but keeps the total momentum (up to multiples of $2\pi$, as for any [lattice](/chapter/classical-fields#discrete-symmetries-and-what-the-lattice-keeps)). If we start with two quanta and total momentum zero, and allow at most four quanta, there are 61 such lists. The state is then a vector of 61 amplitudes, and the computer solves its Schrödinger equation with a $61\times61$ matrix. The limit of four quanta is the only approximation.
+
+**What to expect.** Start with one quantum moving right and one moving left. Where can the pair go, with total momentum still zero? At $m = 0.8$ the free energies are:
+
+| Pair of quanta | Energy $2\omega_{\mathbf p}$ | $\Delta E$ |
+|---|---|---|
+| right and left (the start) | 3.82 | 0 |
+| up and down | 3.82 | 0 |
+| opposite corners | 5.15 | 1.34 |
+| both at rest | 1.60 | −2.22 |
+
+Only the up–down pair has the energy of the start. From the derivation above, it should build up, while the others flicker.
+
+:::applet{#mode-collider title="What an interaction does to quanta"}
+- **Head-on.** Two quanta start with opposite momenta along $x$. The discs along $x$ shrink and those along $y$ grow: the particles have scattered through $90°$. Energy is the same before and after, so the probability builds up, to 99% at $t\approx57$. :preset[Try it]{start=two lam=4 m=0.8 order=0 scale=lin t=29}
+- **No interaction, no change.** Set $\lambda = 0$. A free state stays what it is for ever: particles pass through each other. :preset[Try it]{start=two lam=0 m=0.8 order=0 scale=lin t=40}
+- **The flicker.** On the logarithmic axis the other states appear. States with four quanta, or with two quanta of the wrong energy, come and go within a few units of time, and together stay below 2%. :preset[Try it]{start=two lam=4 m=0.8 order=0 scale=log t=12}
+- **Energy decides.** In the bottom plot, the one state at $\Delta E = 0$ reaches the top. Every other state stays far below it, even though the interaction connects to many of them directly.
+- **A particle at rest is never alone.** Start with one quantum at rest. No other state has its energy, so nothing builds up, but it is a different thing from a free quantum: it always carries a small admixture of three-quanta states. This is the dressed particle of [Chapter 2](/chapter/canonical-quantisation#seeing-particles-in-a-spectrum). :preset[Try it]{start=one lam=4 m=0.8 order=0 scale=log t=12}
+- **Even nothing does something.** Start from the free vacuum. States with four quanta appear at once, with a probability of about 0.1%: the free vacuum is not the vacuum of the interacting theory. :preset[Try it]{start=none lam=4 m=0.8 order=0 scale=log t=12}
+- **Where the series fails.** Overlay the Dyson series. At early times it follows the exact curve, and order $\lambda^2$ is closer than order $\lambda$. Later both exceed a probability of 1, and the second order goes wrong *faster*. The expansion is really in $\lambda t$, not only in $\lambda$. :preset[Try it]{start=two lam=4 m=0.8 order=2 scale=lin t=15}
+:::
+
+Two things here are special to a small box. The quanta scatter back again, because there is nowhere to escape to; in infinite space, particles that have scattered fly apart and do not return. And only one state has exactly the right energy, where infinite space has a continuum of them. Chapter 5 takes that limit, and turns the growing probability into a constant *rate*.
+
+:::key
+An interaction moves quanta between modes. Transitions between states of equal free energy build up with time: that is scattering. States of different free energy are only mixed in briefly and with small probability. Perturbation theory describes both, as long as $\lambda t$ is small.
+:::
+
 ## Correlation functions
 
 ### What we compute
@@ -545,7 +618,7 @@ $$
 i\mathcal M = -i\lambda .
 $$
 
-It does not depend on the energies or angles. [Chapter 5](/chapter/scattering#scattering-in-φ⁴-theory) turns it into a cross section.
+It does not depend on the energies or angles. [Chapter 5](/chapter/scattering#scattering-in-φ-theory) turns it into a cross section.
 
 **One loop.** The loop on the line from the first-order calculation, in momentum space, is
 
