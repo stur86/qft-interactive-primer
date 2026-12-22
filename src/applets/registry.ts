@@ -83,6 +83,16 @@ export const applets: Record<string, AppletEntry> = {
     blurb: "Three-body phase space by Monte Carlo on the Dalitz plane, with its error bar and an invariant-mass histogram.",
     params: ["N", "m", "me", "mr"],
   },
+  "scattering-lab": {
+    component: lazy(() => import("./ch5/ScatteringLab")),
+    blurb: "Fire a beam at a target you cannot see, count where the particles go, and work out what force did it.",
+    params: ["p", "m", "mode", "hits"],
+  },
+  "phase-paths": {
+    component: lazy(() => import("./ch6/PhasePaths")),
+    blurb: "Every path has an arrow. Add them up, block some paths, and see where a particle can arrive.",
+    params: ["hbar", "wall", "width", "gap", "xf", "u"],
+  },
   "euclidean-oscillator": {
     component: lazy(() => import("./ch6/EuclideanOscillator")),
     blurb: "The path integral of one particle, sampled by Monte Carlo: random paths, the ground-state wavefunction, and the energy gap.",
