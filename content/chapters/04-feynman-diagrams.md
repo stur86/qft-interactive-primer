@@ -618,7 +618,7 @@ $$
 i\mathcal M = -i\lambda .
 $$
 
-It does not depend on the energies or angles. [Chapter 5](/chapter/scattering#scattering-in-φ⁴-theory) turns it into a cross section.
+It does not depend on the energies or angles. [Chapter 5](/chapter/scattering#scattering-in-φ-theory) turns it into a cross section.
 
 **One loop.** The loop on the line from the first-order calculation, in momentum space, is
 
