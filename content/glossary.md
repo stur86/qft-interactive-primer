@@ -364,6 +364,10 @@ The amplitude $\langle x_f|e^{-iHT}|x_i\rangle = \int\mathcal Dx\,e^{iS[x]}$, wr
 An integral of a fast-oscillating phase $e^{if(x)/\hbar}$ is dominated by points where $f'(x) = 0$, because elsewhere neighbouring contributions cancel. Applied to the path integral, it picks out the classical paths, $\delta S = 0$.
 :::
 
+:::define{#de-broglie-wavelength term="de Broglie wavelength" aliases="de Broglie wavelengths, de Broglie wave" see="/chapter/path-integrals#adding-up-the-arrows"}
+The wavelength of a particle of momentum $p$: $\lambda = 2\pi\hbar/p$. Over this distance the phase of its amplitude makes one full turn.
+:::
+
 :::define{#cornu-spiral term="Cornu spiral" aliases="Cornu spirals" see="/chapter/path-integrals#adding-up-the-arrows"}
 The S-shaped curve, with a spiral at each end, made by laying arrows end to end when their angle grows as the square of the distance from the middle one. It gives the sum over paths of a free particle, and the diffraction of light at a slit.
 :::

@@ -1,5 +1,5 @@
 import { test, expect } from "bun:test";
-import { amplitude, brightness, fresnel, isOpen, openings, phase, spiral } from "./paths";
+import { amplitude, brightness, fresnel, isOpen, openings, phase, spiral, straightPhase, turn } from "./paths";
 
 test("Fresnel integrals: known values, oddness, and a match where the two methods meet", () => {
   // Abramowitz & Stegun, table 7.7
@@ -57,4 +57,22 @@ test("the spiral ends at the total, and openings are respected", () => {
   expect(s.at(-1)!.z).toEqual(amplitude(open, 0.4, 0.3));
   expect(isOpen(open, 0)).toBe(false);
   expect(isOpen(open, 0.75)).toBe(true);
+});
+
+test("the phase of the straight path completes the action, S = u² + (xf − u)²", () => {
+  const u = 0.4, xf = 1.7, hbar = 0.3;
+  expect(phase(u, xf, hbar) + straightPhase(xf, hbar)).toBeCloseTo((u ** 2 + (xf - u) ** 2) / hbar, 12);
+});
+
+test("with that phase, the total turns once per de Broglie wavelength", () => {
+  const hbar = 0.05, dx = 1e-5;
+  const slope = (open: ReturnType<typeof openings>, x: number) => {
+    const at = (v: number) => turn(amplitude(open, v, hbar), straightPhase(v, hbar));
+    const [a, b] = [at(x - dx), at(x + dx)];
+    return Math.atan2(b[1] * a[0] - b[0] * a[1], a[0] * b[0] + a[1] * b[1]) / (2 * dx);
+  };
+  // no wall: p = xf
+  expect((2 * Math.PI) / slope(openings("none", 0, 0, hbar), 2)).toBeCloseTo((2 * Math.PI * hbar) / 2, 6);
+  // a narrow slit at the centre: the distance is covered in half the time, p = 2 xf
+  expect(slope(openings("one", 0.01, 0, hbar), 1.5) * hbar).toBeCloseTo(3, 3);
 });

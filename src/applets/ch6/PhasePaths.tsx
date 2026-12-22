@@ -6,7 +6,7 @@
  */
 import { useMemo, useRef, useState } from "react";
 import { AppletLayout, View, Slider, Segmented, PlayControls, ControlGroup, Readouts, useAnimationFrame, useCanvas, useColors, usePlaying, usePreset, presetNumber, MONO, type Colors } from "../kit";
-import { L, amplitude, brightness, isOpen, openings, phase, quarterTurn, spiral, type Complex, type Opening, type Wall } from "./paths";
+import { L, amplitude, brightness, isOpen, openings, phase, quarterTurn, spiral, straightPhase, turn, type Complex, type Opening, type Wall } from "./paths";
 
 const WALLS: { value: Wall; label: string }[] = [
   { value: "none", label: "No wall" },
@@ -15,6 +15,8 @@ const WALLS: { value: Wall; label: string }[] = [
   { value: "zones", label: "Block cancelling" },
 ];
 const XV = 3.25; // half-width of the pictures
+const SAMPLES = 1201; // points along the screen
+const screenX = (i: number) => -L + (2 * L * i) / (SAMPLES - 1);
 const ARROWS_H = 40; // strip of arrows under the paths
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
@@ -26,6 +28,7 @@ export default function PhasePaths() {
   const [gap, setGap] = useState(1.5);
   const [xf, setXf] = useState(0);
   const [u, setU] = useState(-1.2);
+  const [keep, setKeep] = useState(false); // keep the phase of the straight path?
   const [playing, setPlaying] = usePlaying();
   usePreset((p) => {
     const h = presetNumber(p, "hbar"), w = presetNumber(p, "width"), g = presetNumber(p, "gap"), x = presetNumber(p, "xf"), uu = presetNumber(p, "u");
@@ -35,6 +38,7 @@ export default function PhasePaths() {
     if (g !== undefined) setGap(g);
     if (x !== undefined) setXf(x);
     if (wl) setWall(wl.value);
+    if (p.phase === "kept" || p.phase === "out") setKeep(p.phase === "kept");
     if (uu !== undefined) {
       setU(uu);
       setPlaying(false);
@@ -45,22 +49,29 @@ export default function PhasePaths() {
 
   const w = wall === "two" ? Math.min(width, gap * 0.9) : width;
   const open = useMemo(() => openings(wall, w, gap, hbar), [wall, w, gap, hbar]);
-  const curl = useMemo(() => spiral(open, xf, hbar), [open, xf, hbar]);
+  const common = keep ? straightPhase(xf, hbar) : 0;
+  const curl = useMemo(() => spiral(open, xf, hbar).map((q) => ({ u: q.u, z: turn(q.z, common) })), [open, xf, hbar, common]);
   const screen = useMemo(() => {
-    const at = (o: Opening[]) => Array.from({ length: 1201 }, (_, i) => brightness(o, -L + (i * L) / 600, hbar));
+    const at = (o: Opening[]) => Array.from({ length: SAMPLES }, (_, i) => brightness(o, screenX(i), hbar));
     // what adding probabilities instead of arrows would give
     const parts = wall === "two" ? open.map((o) => at([o])) : null;
     return { total: at(open), sum: parts && parts[0]!.map((v, i) => v + parts[1]![i]!) };
   }, [open, hbar, wall]);
 
-  const total = amplitude(open, xf, hbar);
-  const running = amplitude(open, xf, hbar, u);
+  const wave = useMemo(
+    () => (keep ? Array.from({ length: SAMPLES }, (_, i) => turn(amplitude(open, screenX(i), hbar), straightPhase(screenX(i), hbar))) : null),
+    [keep, open, hbar],
+  );
+
+  const total = turn(amplitude(open, xf, hbar), common);
+  const running = turn(amplitude(open, xf, hbar, u), common);
   const pass = isOpen(open, u);
   const ph = phase(u, xf, hbar);
 
-  const [pathsRef] = useCanvas((g, W, H) => drawPaths(g, W, H, C, open, xf, u, hbar));
-  const [spiralRef] = useCanvas((g, W, H) => drawSpiral(g, W, H, C, curl, u, xf, hbar, running, total));
+  const [pathsRef] = useCanvas((g, W, H) => drawPaths(g, W, H, C, open, xf, u, hbar, common));
+  const [spiralRef] = useCanvas((g, W, H) => drawSpiral(g, W, H, C, curl, u, xf, hbar, running, total, keep));
   const [screenRef] = useCanvas((g, W, H) => drawScreen(g, W, H, C, screen.total, screen.sum, xf));
+  const [waveRef] = useCanvas((g, W, H) => wave && drawWave(g, W, H, C, wave, xf));
 
   // drag the middle of the path, or its end point (the detector)
   const drag = useRef<"u" | "xf" | null>(null);
@@ -76,13 +87,20 @@ export default function PhasePaths() {
     if (drag.current === "xf") setXf(x);
   };
   const drop = () => (drag.current = null);
+  // on the plots of the screen, dragging anywhere moves the detector
+  const slide = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.type === "pointerdown") e.currentTarget.setPointerCapture(e.pointerId);
+    else if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setXf(clamp(((e.clientX - r.left) / r.width - 0.5) * 2 * XV, -L, L));
+  };
 
   return (
     <AppletLayout
       views={
         <>
           <View
-            label="Paths from the source (bottom) to the detector (top): x across, t up. Below: the arrow of each path. Drag the path's middle, or the detector."
+            label="Paths from the source (bottom) to the detector (top): x across, t up. Below: the arrow of each path. Drag the detector to choose a destination, or the middle of the chosen path."
             legend={[
               { label: "less than a quarter turn from the straight path", color: C.primary },
               { label: "other paths", color: C.muted },
@@ -113,15 +131,26 @@ export default function PhasePaths() {
             <canvas ref={spiralRef} className="w-full h-60 block" aria-label="Running sum of the arrows in the complex plane" />
           </View>
           <View
-            label="Brightness along the detector screen, |total|² (1 = no wall)"
+            label="Brightness along the detector screen, |total|² (1 = no wall). Drag to move the detector."
             legend={[
               { label: "add arrows, then square", color: C.accent },
               ...(wall === "two" ? [{ label: "one slit at a time, probabilities added", color: C.muted, dashed: true }] : []),
               { label: "detector", color: C.fg, dot: true },
             ]}
           >
-            <canvas ref={screenRef} className="w-full h-36 block" aria-label="Brightness against detector position" />
+            <canvas ref={screenRef} className="w-full h-36 block cursor-ew-resize" style={{ touchAction: "pan-y" }} onPointerDown={slide} onPointerMove={slide} aria-label="Brightness against detector position" />
           </View>
+          {keep && (
+            <View
+              label="The total arrow at every point of the screen: its real part (curve), its length (shaded), and the arrow itself where it turns slowly enough to draw"
+              legend={[
+                { label: "real part of the total", color: C.accent },
+                { label: "detector", color: C.fg, dot: true },
+              ]}
+            >
+              <canvas ref={waveRef} className="w-full h-44 block cursor-ew-resize" style={{ touchAction: "pan-y" }} onPointerDown={slide} onPointerMove={slide} aria-label="Real part of the amplitude against detector position" />
+            </View>
+          )}
         </>
       }
       controls={
@@ -132,6 +161,7 @@ export default function PhasePaths() {
             {(wall === "one" || wall === "two") && <Slider label="Slit width" value={width} onChange={setWidth} min={0.05} max={5} step={0.01} log format={(v) => (wall === "two" ? w : v).toFixed(2)} />}
             {wall === "two" && <Slider label="Distance between slits" value={gap} onChange={setGap} min={0.5} max={4} step={0.05} format={(v) => v.toFixed(2)} />}
             <Slider label="Detector position" value={xf} onChange={setXf} min={-L} max={L} step={0.01} format={(v) => v.toFixed(2)} />
+            <Segmented label="Phase of the straight path" value={keep ? "kept" : "out"} onChange={(v) => setKeep(v === "kept")} options={[{ value: "out", label: "Left out" }, { value: "kept", label: "Kept" }]} />
             <Slider label="Chosen path: x at half time" value={u} onChange={(v) => { setPlaying(false); setU(v); }} min={-L} max={L} step={0.01} format={(v) => v.toFixed(2)} />
             <PlayControls playing={playing} onToggle={() => setPlaying((p) => !p)} />
           </ControlGroup>
@@ -140,6 +170,7 @@ export default function PhasePaths() {
               { label: "Chosen path: turns of its arrow", value: pass ? `${(ph / (2 * Math.PI)).toFixed(2)} from the straight path` : "blocked by the wall" },
               { label: "Quarter-turn band around the straight path", value: `± ${quarterTurn(hbar).toFixed(2)}` },
               { label: "Length of the total arrow (1 = no wall)", value: Math.hypot(...total).toFixed(2) },
+              ...(keep && wall === "none" ? [{ label: "Wavelength at the detector, 2πħ/p", value: Math.abs(xf) < 0.005 ? "infinite: p = 0" : ((2 * Math.PI * hbar) / Math.abs(xf)).toPrecision(3) }] : []),
               { label: "Brightness at the detector", value: `${(total[0] ** 2 + total[1] ** 2).toFixed(2)} × no wall` },
             ]}
           />
@@ -166,7 +197,7 @@ function arrow(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, 
   g.fill();
 }
 
-function drawPaths(g: CanvasRenderingContext2D, W: number, H: number, C: Colors, open: Opening[], xf: number, u: number, hbar: number) {
+function drawPaths(g: CanvasRenderingContext2D, W: number, H: number, C: Colors, open: Opening[], xf: number, u: number, hbar: number, common: number) {
   const X = (x: number) => (0.5 + x / (2 * XV)) * W;
   const top = 18, bottom = H - ARROWS_H - 12, mid = (top + bottom) / 2, row = H - ARROWS_H / 2;
   const band = quarterTurn(hbar);
@@ -185,7 +216,7 @@ function drawPaths(g: CanvasRenderingContext2D, W: number, H: number, C: Colors,
   const len = Math.min(11, (W / n) * 0.45);
   const ray = (v: number) => path(v, near(v) ? C.alpha("primary", 0.7) : C.alpha("fg", wall ? 0.4 : 0.22), near(v) ? 1.4 : 1);
   const dial = (v: number) => {
-    const a = phase(v, xf, hbar), dx = len * Math.cos(a), dy = -len * Math.sin(a);
+    const a = phase(v, xf, hbar) + common, dx = len * Math.cos(a), dy = -len * Math.sin(a);
     arrow(g, X(v) - dx, row - dy, X(v) + dx, row + dy, near(v) ? C.primary : C.muted, 1.4);
   };
   for (let i = 0; i < n; i++) {
@@ -233,14 +264,24 @@ function drawPaths(g: CanvasRenderingContext2D, W: number, H: number, C: Colors,
   };
   dot(X(u), mid, 6, C.secondary);
   dot(X(0), bottom, 4.5, C.fg);
-  dot(X(xf), top, 5.5, C.fg);
+  // the detector is a handle: a dot between two arrowheads
+  dot(X(xf), top, 6.5, C.accent);
+  g.fillStyle = C.accent;
+  for (const s of [-1, 1]) {
+    g.beginPath();
+    g.moveTo(X(xf) + s * 18, top);
+    g.lineTo(X(xf) + s * 11, top - 5);
+    g.lineTo(X(xf) + s * 11, top + 5);
+    g.fill();
+  }
   g.font = MONO;
   g.fillStyle = C.muted;
   g.textAlign = "left";
   g.textBaseline = "middle";
   g.fillText("source", X(0) + 10, bottom + 4);
   g.textAlign = xf > 1.5 ? "right" : "left";
-  g.fillText("detector", X(xf) + (xf > 1.5 ? -10 : 10), top - 6);
+  g.fillStyle = C.accent;
+  g.fillText("detector: drag me", X(xf) + (xf > 1.5 ? -24 : 24), top);
 }
 
 /** Real and imaginary axes through the start of the chain, with ticks. */
@@ -283,7 +324,7 @@ function drawAxes(g: CanvasRenderingContext2D, W: number, H: number, C: Colors, 
   g.fillText("imaginary", ox + 6, 3);
 }
 
-function drawSpiral(g: CanvasRenderingContext2D, W: number, H: number, C: Colors, curl: { u: number; z: Complex }[], u: number, xf: number, hbar: number, now: Complex, total: Complex) {
+function drawSpiral(g: CanvasRenderingContext2D, W: number, H: number, C: Colors, curl: { u: number; z: Complex }[], u: number, xf: number, hbar: number, now: Complex, total: Complex, keep: boolean) {
   let x0 = 0, x1 = 0, y0 = 0, y1 = 0;
   for (const { z } of curl) {
     x0 = Math.min(x0, z[0]);
@@ -291,7 +332,12 @@ function drawSpiral(g: CanvasRenderingContext2D, W: number, H: number, C: Colors
     y0 = Math.min(y0, z[1]);
     y1 = Math.max(y1, z[1]);
   }
-  const pad = 22, s = Math.min((W - 2 * pad) / Math.max(0.25, x1 - x0), (H - 2 * pad) / Math.max(0.25, y1 - y0));
+  if (keep) {
+    // the picture turns with the destination: keep the scale and the origin still
+    x1 = y1 = Math.max(...curl.map(({ z }) => Math.hypot(...z)));
+    x0 = y0 = -x1;
+  }
+  const pad = keep ? 8 : 22, s = Math.min((W - 2 * pad) / Math.max(0.25, x1 - x0), (H - 2 * pad) / Math.max(0.25, y1 - y0));
   const X = (x: number) => W / 2 + (x - (x0 + x1) / 2) * s;
   const Y = (y: number) => H / 2 - (y - (y0 + y1) / 2) * s;
   drawAxes(g, W, H, C, X, Y, s);
@@ -337,7 +383,7 @@ function drawScreen(g: CanvasRenderingContext2D, W: number, H: number, C: Colors
     g.lineWidth = w;
     g.setLineDash(dash);
     g.beginPath();
-    ys.forEach((v, i) => g.lineTo(X(-L + (i * L) / 600), Y(v)));
+    ys.forEach((v, i) => g.lineTo(X(screenX(i)), Y(v)));
     g.stroke();
     g.setLineDash([]);
   };
@@ -356,4 +402,49 @@ function drawScreen(g: CanvasRenderingContext2D, W: number, H: number, C: Colors
   g.textAlign = "left";
   if (top > 1) g.fillText("1", X(-L) + 2, Y(1) - 1);
   else g.fillText(`max ${Math.max(...total).toPrecision(2)}`, X(-L) + 2, 18);
+}
+
+/** Real part and length of the total along the screen, with a row of arrows below. */
+function drawWave(g: CanvasRenderingContext2D, W: number, H: number, C: Colors, wave: Complex[], xf: number) {
+  const X = (x: number) => (0.5 + x / (2 * XV)) * W;
+  const base = H - 18, row = base - 18, bottom = row - 18;
+  const size = wave.map((z) => Math.hypot(...z));
+  const top = 1.05 * Math.max(...size);
+  const mid = bottom / 2 + 2;
+  const Y = (v: number) => mid - (v / top) * (mid - 4);
+  g.fillStyle = C.alpha("fg", 0.07);
+  g.beginPath();
+  size.forEach((v, i) => g.lineTo(X(screenX(i)), Y(v)));
+  for (let i = size.length - 1; i >= 0; i--) g.lineTo(X(screenX(i)), Y(-size[i]!));
+  g.fill();
+  g.strokeStyle = C.line;
+  g.lineWidth = 1;
+  g.beginPath();
+  g.moveTo(X(-L), Y(0));
+  g.lineTo(X(L), Y(0));
+  g.stroke();
+  g.strokeStyle = C.accent;
+  g.lineWidth = 1.8;
+  g.beginPath();
+  wave.forEach((z, i) => g.lineTo(X(screenX(i)), Y(z[0])));
+  g.stroke();
+  // skip the arrows that turn by more than a quarter turn from one to the next
+  const n = W < 460 ? 25 : 41, every = (wave.length - 1) / (n - 1);
+  const r = Math.min(13, (W / n) * 0.48);
+  for (let k = 0; k < n; k++) {
+    const i = Math.round(k * every), z = wave[i]!, j = i > 0 ? i - 1 : i + 1, w = wave[j]!;
+    const turning = Math.abs(Math.atan2(z[1] * w[0] - z[0] * w[1], z[0] * w[0] + z[1] * w[1])) * every;
+    if (turning > Math.PI / 2) continue;
+    const f = r / top, x = X(screenX(i));
+    arrow(g, x - f * z[0], row + f * z[1], x + f * z[0], row - f * z[1], C.accent, 1.4);
+  }
+  g.fillStyle = C.fg;
+  g.beginPath();
+  g.arc(X(xf), Y(wave[Math.round(((xf + L) / (2 * L)) * (wave.length - 1))]![0]), 4.5, 0, 2 * Math.PI);
+  g.fill();
+  g.font = MONO;
+  g.fillStyle = C.muted;
+  g.textBaseline = "top";
+  g.textAlign = "center";
+  for (let v = -L; v <= L; v++) g.fillText(String(v), X(v), base + 5);
 }

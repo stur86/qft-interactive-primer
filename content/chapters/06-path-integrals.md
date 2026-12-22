@@ -147,7 +147,7 @@ $$
 
 The first term is the action of the straight path. The second is the price of a detour. Two slices are enough here: for a free particle, the sum over all the wiggles before and after half time only gives a factor that is the same for every $u$.
 
-The first term turns every arrow by the same angle, which does not change the length of the sum. So we leave it out. The arrow of the straight path, $u = \frac12x_f$, then points along the real axis, and the others are turned by $2(u-\frac12x_f)^2/\hbar$.
+The first term turns every arrow by the same angle, which does not change the length of the sum. So we leave it out for now, and come back to it below. The arrow of the straight path, $u = \frac12x_f$, then points along the real axis, and the others are turned by $2(u-\frac12x_f)^2/\hbar$.
 
 What shape does the chain make? Go through the paths from left to right, from $u = -\infty$ to $u = +\infty$:
 
@@ -160,14 +160,24 @@ The result is an S-shaped curve with a spiral at each end, called a :term[Cornu 
 One path per value of $u$ also makes it possible to *block* paths. Put a wall at half time, with holes in it, and add only the arrows that get through. On the second plot, this cuts pieces out of the curve and joins up what is left.
 
 :::applet{#phase-paths title="Every path has an arrow"}
-- **Follow one path at a time.** The chosen path sweeps from left to right, and its arrow is added to the chain. Far from the straight path the arrows turn quickly, and the chain curls into a tight spiral. Near the straight path they point the same way, and the chain makes its one long stride. Almost all of the total comes from there. :preset[Try it]{wall=none hbar=0.3 xf=0 u=0}
-- **Make $\hbar$ small.** The band of paths that matter shrinks like $\sqrt\hbar$, and the spirals wind up tighter. This is the classical limit: only the straight path is left. :preset[Try it]{wall=none hbar=0.02 xf=1 u=0.5}
-- **Less can be more.** Before pressing the button, guess: the wall lets through only the paths in a slit around the centre. Is the detector brighter or darker than with no wall? It is 1.8 times brighter, because the wall removes arrows that pointed backwards. :preset[Try it]{wall=one width=1.19 hbar=0.3 xf=0}
-- **Wider is darker.** Now widen that slit from 1.2 to 1.8. More paths arrive, and the brightness falls to 0.6. If each path carried a *probability*, opening more of them could only add light. :preset[Try it]{wall=one width=1.8 hbar=0.3 xf=0}
-- **Block every path that cancels.** Keep only the arrows with a component along the total. At $\hbar = 0.3$ the centre is more than 11 times brighter than with no wall. Optics uses the same trick to focus light without a lens (a zone plate). :preset[Try it]{wall=zones hbar=0.3 xf=0}
-- **Two slits.** The bright and dark fringes come from two groups of arrows that agree or oppose. The dashed curve adds the *probabilities* of the two slits: no fringes. Move the detector to a dark fringe: each slit alone would light it, and together they do not. :preset[Try it]{wall=two width=0.2 gap=1.5 hbar=0.3 xf=0.31}
-- **A slit becomes a shadow.** With small $\hbar$, one wide slit gives a bright patch with fairly sharp edges, where straight lines from the source through the slit would land. With a narrow slit and larger $\hbar$, the particle spreads over the whole screen. :preset[Try it]{wall=one width=1 hbar=0.02 xf=0}
+- **Follow one path at a time.** The chosen path sweeps from left to right, and its arrow is added to the chain. Far from the straight path the arrows turn quickly, and the chain curls into a tight spiral. Near the straight path they point the same way, and the chain makes its one long stride. Almost all of the total comes from there. :preset[Try it]{wall=none hbar=0.3 xf=0 u=0 phase=out}
+- **Make $\hbar$ small.** The band of paths that matter shrinks like $\sqrt\hbar$, and the spirals wind up tighter. This is the classical limit: only the straight path is left. :preset[Try it]{wall=none hbar=0.02 xf=1 u=0.5 phase=out}
+- **Less can be more.** Before pressing the button, guess: the wall lets through only the paths in a slit around the centre. Is the detector brighter or darker than with no wall? It is 1.8 times brighter, because the wall removes arrows that pointed backwards. :preset[Try it]{wall=one width=1.19 hbar=0.3 xf=0 phase=out}
+- **Wider is darker.** Now widen that slit from 1.2 to 1.8. More paths arrive, and the brightness falls to 0.6. If each path carried a *probability*, opening more of them could only add light. :preset[Try it]{wall=one width=1.8 hbar=0.3 xf=0 phase=out}
+- **Block every path that cancels.** Keep only the arrows with a component along the total. At $\hbar = 0.3$ the centre is more than 11 times brighter than with no wall. Optics uses the same trick to focus light without a lens (a zone plate). :preset[Try it]{wall=zones hbar=0.3 xf=0 phase=out}
+- **Two slits.** The bright and dark fringes come from two groups of arrows that agree or oppose. The dashed curve adds the *probabilities* of the two slits: no fringes. Move the detector to a dark fringe: each slit alone would light it, and together they do not. :preset[Try it]{wall=two width=0.2 gap=1.5 hbar=0.3 xf=0.31 phase=out}
+- **A slit becomes a shadow.** With small $\hbar$, one wide slit gives a bright patch with fairly sharp edges, where straight lines from the source through the slit would land. With a narrow slit and larger $\hbar$, the particle spreads over the whole screen. :preset[Try it]{wall=one width=1 hbar=0.02 xf=0 phase=out}
+- **Move the detector.** Drag it along the top of the first plot. With no wall, the paths that matter move along with the straight path, but the curve keeps its shape: a free particle that starts at one point is equally likely to arrive anywhere. With two slits, the same move takes you through bright and dark fringes. :preset[Try it]{wall=two width=0.2 gap=1.5 hbar=0.3 xf=1 phase=out}
+- **Find the wave.** Keep the phase of the straight path, and drag the detector away from the centre. The whole curve now turns, faster and faster, and the total arrow draws a wave along the screen. Halve $\hbar$ and the wavelength halves. :preset[Try it]{wall=none hbar=0.3 xf=2 phase=kept}
 :::
+
+Now back to the term we left out. The applet has a switch that restores it, *Phase of the straight path*. The straight path has the action $\frac12x_f^2$, so it turns the total by the angle $x_f^2/2\hbar$. This does not change the brightness, but it depends on the destination. Move the detector by a small distance $dx$, and the angle grows by $x_f\,dx/\hbar$. The total makes a full turn when this is $2\pi$, that is, over a distance
+
+$$
+\lambda = \frac{2\pi\hbar}{x_f} = \frac{2\pi\hbar}{p} .
+$$
+
+In the last step, $p = mx_f/T$ is the momentum of a particle that travels from $0$ to $x_f$ in the time $T$, and $m = T = 1$. This is the :term[de Broglie wavelength]. Nobody put a wave into the calculation: it comes from the actions of the paths. It gets shorter further out, because a particle that has arrived there must have moved faster.
 
 The next section gets rid of the cancellations. They are what makes the real-time path integral hard to compute: the answer is a small remainder of a sum of many large, opposing terms.
 

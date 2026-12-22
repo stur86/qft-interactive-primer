@@ -68,6 +68,12 @@ const inv = (a: Complex): Complex => {
 /** Phase (S − S_cl)/ħ of the path through u. */
 export const phase = (u: number, xf: number, hbar: number) => (2 * (u - xf / 2) ** 2) / hbar;
 
+/** Phase S_cl/ħ of the straight path itself: the part that depends only on the destination. */
+export const straightPhase = (xf: number, hbar: number) => (xf * xf) / (2 * hbar);
+
+/** z turned anticlockwise by an angle. */
+export const turn = (z: Complex, angle: number): Complex => mul(z, [Math.cos(angle), Math.sin(angle)]);
+
 /** Paths this close to the straight one turn by less than a quarter turn. */
 export const quarterTurn = (hbar: number) => Math.sqrt(Math.PI * hbar) / 2;
 
