@@ -97,9 +97,9 @@ Narrow applets still have a place next to the derivation they check. They should
 
 | Planned | Concern | Suggestion |
 |---|---|---|
-| `mexican-hat` (8) | A surface with a ball on it is familiar, but it hides the *field* | Show a line of arrows, one per point, each in its own hat. The reader twists them. A long-wavelength twist costs almost no energy (the Goldstone mode); a radial push always costs some (the massive mode). Add a tilt slider: with explicit breaking the Goldstone gets a mass, like the pion. |
-| `ssb-lattice` (8) | **Physics problem.** A two-dimensional system with a continuous symmetry has no true order at $T>0$ (Mermin–Wagner). The magnetisation seen on a small lattice is a finite-size effect. The transition is also not at zero mass parameter, as Chapter 6 already showed. | Use a three-dimensional lattice and show a slice. Or keep two dimensions, say this openly, and make vortices the subject. |
-| none (8) | Gauge symmetry has no applet | Add `gauge-links`: arrows on a lattice, and a brush that rotates each arrow separately. Without links, the energy changes. With links that rotate too, nothing measurable changes. Only the total angle around a loop is physical. Reuse in Chapters 10 and 12. |
+| ✅ `mexican-hat` (8), built as `hat-line` | A surface with a ball on it is familiar, but it hides the *field* | Show a line of arrows, one per point, each in its own hat. The reader twists them. A long-wavelength twist costs almost no energy (the Goldstone mode); a radial push always costs some (the massive mode). Add a tilt slider: with explicit breaking the Goldstone gets a mass, like the pion. |
+| ✅ `ssb-lattice` (8), built in 3D | **Physics problem.** A two-dimensional system with a continuous symmetry has no true order at $T>0$ (Mermin–Wagner). The magnetisation seen on a small lattice is a finite-size effect. The transition is also not at zero mass parameter, as Chapter 6 already showed. | Use a three-dimensional lattice and show a slice. Or keep two dimensions, say this openly, and make vortices the subject. |
+| ✅ none (8), built as `gauge-links` | Gauge symmetry has no applet | Add `gauge-links`: arrows on a lattice, and a brush that rotates each arrow separately. Without links, the energy changes. With links that rotate too, nothing measurable changes. Only the total angle around a loop is physical. Reuse in Chapters 10 and 12. |
 | `dirac-1d` (9) | Zitterbewegung and the Klein paradox are special topics | Lead with `fill-the-levels`: add identical particles to a box and switch between bosons and fermions. Exclusion gives pressure, shells, and different joint probabilities for two particles. Keep `dirac-1d` as a second applet. |
 | `spinor-rotation` (9) | Good, but the sign alone is invisible | Split a beam, rotate one half by $2\pi$, and recombine: the interference flips from bright to dark. |
 | `ee-mumu` (10) | One angular distribution | Make it a small collider: scan the energy, collect events, and find the $Z$ peak and the thresholds in the $R$ ratio. It can extend `scattering-lab`. |
@@ -115,4 +115,4 @@ Narrow applets still have a place next to the derivation they check. They should
 2. ✅ `mode-collider` and `quantum-snapshot`: the most valuable, because they show the thread of the book in quantum form. Their layout needs more care.
 3. `field-sources`, then retire `yukawa`.
 4. `symmetry-lab`.
-5. The Chapter 8 changes, when that chapter is written. Settle the `ssb-lattice` question first.
+5. ✅ The Chapter 8 changes: `ssb-lattice` in three dimensions, `hat-line`, `gauge-links`.
