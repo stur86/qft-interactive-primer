@@ -135,7 +135,9 @@ Classical mechanics is the stationary-phase limit of the path integral. The prin
 
 ### Adding up the arrows
 
-You can watch the cancellation happen. Draw the phase $e^{iS/\hbar}$ of each path as an arrow of fixed length, turned by the angle $S/\hbar$. The amplitude is the sum of all the arrows, laid end to end. The probability is the square of the length of the result.
+You can watch the cancellation happen. The phase $e^{iS/\hbar} = \cos(S/\hbar) + i\sin(S/\hbar)$ is a complex number of length 1. Draw it as an arrow in the complex plane, with the real part across and the imaginary part up. Every path has an arrow of the same length, and its action sets the direction: the arrow is turned by the angle $S/\hbar$.
+
+Adding complex numbers is adding arrows: put the start of each one at the tip of the one before. The arrow from the start of the chain to its end is the sum, the amplitude. The probability is the square of its length.
 
 Take a free particle and only two time slices. It starts at $x = 0$, passes through $u$ at half time, and arrives at $x_f$. In units with $m = T = 1$,
 
@@ -145,7 +147,17 @@ $$
 
 The first term is the action of the straight path. The second is the price of a detour. Two slices are enough here: for a free particle, the sum over all the wiggles before and after half time only gives a factor that is the same for every $u$.
 
-One path per value of $u$ also makes it possible to *block* paths. Put a wall at half time, with holes in it, and add only the arrows that get through.
+The first term turns every arrow by the same angle, which does not change the length of the sum. So we leave it out. The arrow of the straight path, $u = \frac12x_f$, then points along the real axis, and the others are turned by $2(u-\frac12x_f)^2/\hbar$.
+
+What shape does the chain make? Go through the paths from left to right, from $u = -\infty$ to $u = +\infty$:
+
+1. **Far to the left**, the angle changes fast from one path to the next. The arrows go round and round, and the chain curls up in a spiral. It makes almost no progress.
+2. **Near the straight path**, the angle has its minimum, so it hardly changes. The arrows line up, and the chain makes a long stride.
+3. **Far to the right**, the arrows turn fast again, and the chain winds into a second spiral.
+
+The result is an S-shaped curve with a spiral at each end, called a :term[Cornu spiral]. The amplitude is the arrow from the centre of the first spiral to the centre of the second. The applet draws this curve in its second plot, in the complex plane. The scale is chosen so that, with no wall, the total has length 1. It then points at $45°$, because the paths on both sides of the straight one have their arrows turned the same way, anticlockwise.
+
+One path per value of $u$ also makes it possible to *block* paths. Put a wall at half time, with holes in it, and add only the arrows that get through. On the second plot, this cuts pieces out of the curve and joins up what is left.
 
 :::applet{#phase-paths title="Every path has an arrow"}
 - **Follow one path at a time.** The chosen path sweeps from left to right, and its arrow is added to the chain. Far from the straight path the arrows turn quickly, and the chain curls into a tight spiral. Near the straight path they point the same way, and the chain makes its one long stride. Almost all of the total comes from there. :preset[Try it]{wall=none hbar=0.3 xf=0 u=0}

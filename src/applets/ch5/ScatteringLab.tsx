@@ -118,6 +118,7 @@ export default function ScatteringLab() {
   const sig = (BEAM_AREA * R.hits) / R.shots;
   const chi = misfit(R.counts, m, p);
   const qMax = 2 * p;
+  const kneeDeg = m < qMax ? (2 * Math.asin(m / qMax) * 180) / Math.PI : null; // where |q| = m
   const mystery = mode === "mystery";
 
   return (
@@ -135,15 +136,32 @@ export default function ScatteringLab() {
             <canvas ref={ref} className="w-full h-72 block" aria-label="Beam, target and ring of detectors with recorded hits" />
           </View>
           <View
-            label="Hits per unit solid angle, relative to scattering equally in all directions (log scale), against the angle"
+            label="Hits per unit solid angle, relative to scattering equally in all directions (log scale), against the angle θ. Second row of numbers: the momentum transfer |q| at that angle, in MeV."
             legend={[
               { label: "measured, ±1σ", color: C.accent, dot: true },
               { label: mystery ? `your guess, m = ${m} MeV` : "tree-level prediction", color: C.primary },
               { label: "equal in all directions", color: C.muted, dashed: true },
             ]}
           >
-            <Plot x={[-16, 194]} y={[-4.1, 3.6]} height={260} xStep={30} yStep={1} xLabels={false} yLabels={false}>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 px-3 pt-2 text-sm" aria-label="Reminder: the angle gives the momentum transfer, and the momentum transfer gives the probability">
+              <span>
+                |<b>q</b>| = 2<i>p</i> sin(<i>θ</i>/2)
+              </span>
+              <span>
+                probability per solid angle ∝ 1/(<b>q</b>² + <i>m</i>²)²
+              </span>
+            </div>
+            <Plot x={[-16, 194]} y={[-4.7, 3.6]} height={280} xStep={30} yStep={1} xLabels={false} yLabels={false}>
               {[0, 30, 60, 90, 120, 150, 180].map((d) => <Text key={d} x={d} y={-3.8} size={11} color={C.muted}>{`${d}°`}</Text>)}
+              {[0, 30, 60, 90, 120, 150, 180].map((d) => <Text key={d} x={d} y={-4.3} size={11} color={C.primary}>{String(Math.round(qMax * Math.sin((d * Math.PI) / 360)))}</Text>)}
+              <Text x={-8} y={-3.8} size={11} color={C.muted}>θ</Text>
+              <Text x={-8} y={-4.3} size={11} color={C.primary}>|q|</Text>
+              {kneeDeg !== null && (
+                <>
+                  <Line.Segment point1={[kneeDeg, -3.5]} point2={[kneeDeg, 2.9]} color={C.primary} style="dashed" weight={1} />
+                  <Text x={kneeDeg} y={3.2} size={11} color={C.primary} attach={kneeDeg < 10 ? "e" : undefined}>|q| = m</Text>
+                </>
+              )}
               {[-3, -2, -1, 0, 1, 2, 3].map((v) => <Text key={v} x={-2} y={v} size={11} color={C.muted} attach="w">{v === 0 ? "1" : v === 1 ? "10" : `10${v < 0 ? "⁻" : ""}${"⁰¹²³"[Math.abs(v)]}`}</Text>)}
               <Line.Segment point1={[0, 0]} point2={[180, 0]} color={C.muted} style="dashed" weight={1.5} />
               <MPlot.OfX y={(d) => Math.log10(relativeRate(m, p, (d * Math.PI) / 180))} domain={[0, 180]} color={C.primary} weight={2} />

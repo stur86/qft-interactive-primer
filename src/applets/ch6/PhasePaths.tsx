@@ -102,7 +102,7 @@ export default function PhasePaths() {
             />
           </View>
           <View
-            label="All the arrows laid end to end, from the leftmost path to the rightmost"
+            label="The complex plane: all the arrows laid end to end, from the leftmost path to the rightmost. Real part across, imaginary part up."
             legend={[
               { label: "quarter-turn paths", color: C.primary },
               { label: "other paths", color: C.muted },
@@ -243,6 +243,46 @@ function drawPaths(g: CanvasRenderingContext2D, W: number, H: number, C: Colors,
   g.fillText("detector", X(xf) + (xf > 1.5 ? -10 : 10), top - 6);
 }
 
+/** Real and imaginary axes through the start of the chain, with ticks. */
+function drawAxes(g: CanvasRenderingContext2D, W: number, H: number, C: Colors, X: (x: number) => number, Y: (y: number) => number, s: number) {
+  const ox = X(0), oy = Y(0);
+  g.strokeStyle = C.line;
+  g.lineWidth = 1;
+  g.fillStyle = C.muted;
+  g.font = MONO;
+  g.beginPath();
+  g.moveTo(0, oy);
+  g.lineTo(W, oy);
+  g.moveTo(ox, 0);
+  g.lineTo(ox, H);
+  const step = [0.1, 0.2, 0.5, 1].find((v) => v * s >= 40) ?? 2;
+  for (let k = -50; k <= 50; k++) {
+    if (k === 0) continue;
+    const v = k * step, x = X(v), y = Y(v), text = String(Number(v.toFixed(1)));
+    if (x > 24 && x < W - 40) {
+      g.moveTo(x, oy - 3);
+      g.lineTo(x, oy + 3);
+      g.textAlign = "center";
+      g.textBaseline = "top";
+      g.fillText(text, x, oy + 6);
+    }
+    if (y > 24 && y < H - 10) {
+      g.moveTo(ox - 3, y);
+      g.lineTo(ox + 3, y);
+      g.textAlign = "right";
+      g.textBaseline = "middle";
+      g.fillText(text + "i", ox - 7, y);
+    }
+  }
+  g.stroke();
+  g.textAlign = "right";
+  g.textBaseline = "bottom";
+  g.fillText("real", W - 4, oy - 4);
+  g.textAlign = "left";
+  g.textBaseline = "top";
+  g.fillText("imaginary", ox + 6, 3);
+}
+
 function drawSpiral(g: CanvasRenderingContext2D, W: number, H: number, C: Colors, curl: { u: number; z: Complex }[], u: number, xf: number, hbar: number, now: Complex, total: Complex) {
   let x0 = 0, x1 = 0, y0 = 0, y1 = 0;
   for (const { z } of curl) {
@@ -254,6 +294,7 @@ function drawSpiral(g: CanvasRenderingContext2D, W: number, H: number, C: Colors
   const pad = 22, s = Math.min((W - 2 * pad) / Math.max(0.25, x1 - x0), (H - 2 * pad) / Math.max(0.25, y1 - y0));
   const X = (x: number) => W / 2 + (x - (x0 + x1) / 2) * s;
   const Y = (y: number) => H / 2 - (y - (y0 + y1) / 2) * s;
+  drawAxes(g, W, H, C, X, Y, s);
   const band = quarterTurn(hbar);
   const stroke = (near: boolean, done: boolean) => {
     g.strokeStyle = near ? C.primary : C.fg;

@@ -470,11 +470,15 @@ Now the angle matters, through $t$ and $u$. At high energy the cross section pea
 
 Now turn the problem round. An experiment does not start from a Lagrangian. It has a beam, a target, and counts of particles at each angle. What can it learn about the force?
 
-Take the simplest case: a light particle of momentum $p$ hits a target so heavy that it hardly recoils. The two exchange a particle of mass $m$. The beam and the target are different particles, so only the $t$-channel diagram contributes, $\mathcal M\propto1/(t-m^2)$. The heavy target absorbs momentum but almost no energy, so $t = -\mathbf q^2$, where $\mathbf q$ is the :term[momentum transfer], the change in the momentum of the beam particle:
+Take the simplest case: a light particle of momentum $p$ hits a target so heavy that it hardly recoils. The two exchange a particle of mass $m$. The beam and the target are different particles, so only the $t$-channel diagram contributes, $\mathcal M\propto1/(t-m^2)$. The heavy target absorbs momentum but almost no energy, so $t = -\mathbf q^2$, where $\mathbf q$ is the :term[momentum transfer], the change in the momentum of the beam particle.
+
+The beam particle keeps its energy, so it also keeps the *size* of its momentum. Only the direction changes, by the angle $\theta$. With $\mathbf p$ before, $\mathbf p'$ after, and $|\mathbf p'| = |\mathbf p| = p$,
 
 $$
-\mathbf q^2 = 2p^2(1-\cos\theta) .
+\mathbf q^2 = |\mathbf p-\mathbf p'|^2 = 2p^2 - 2\,\mathbf p\cdot\mathbf p' = 2p^2(1-\cos\theta), \qquad\text{or}\qquad |\mathbf q| = 2p\sin\tfrac\theta2 .
 $$
+
+So the angle tells you the momentum transfer. A particle that goes almost straight on has $\mathbf q\approx0$. One that comes straight back has the largest possible transfer, $|\mathbf q| = 2p$.
 
 The CM energy is almost all target mass, so $s$ is constant, and all the constants can be collected into one, $\kappa$, with the dimension of an energy:
 
@@ -482,7 +486,7 @@ $$
 \frac{d\sigma}{d\Omega} = \frac{\kappa^2}{(\mathbf q^2+m^2)^2} .
 $$
 
-The same $1/(\mathbf q^2+m^2)$ is the Fourier transform of the :term[Yukawa potential] of [Chapter 3](/chapter/causality-propagators#forces-from-exchange). The amplitude at momentum transfer $\mathbf q$ is the Fourier component of the force at wavelength $2\pi/|\mathbf q|$. Scattering is a microscope, and the momentum transfer sets its resolution.
+The same $1/(\mathbf q^2+m^2)$ is the Fourier transform of the :term[Yukawa potential] of [Chapter 3](/chapter/causality-propagators#forces-from-exchange). The amplitude at momentum transfer $\mathbf q$ is the Fourier component of the force at wavelength $2\pi/|\mathbf q|$. Scattering is a microscope, and the momentum transfer sets its resolution. A transfer $|\mathbf q|$ resolves details of size about $1/|\mathbf q|$, so the finest detail a beam can see is about $1/2p$.
 
 :::::exercise{#ch5-heavy-target title="The total cross section of a heavy target" kind="derivation"}
 ::::step{type="latex" prefix="\int_{-1}^{1}\frac{dc}{\big(2p^2(1-c)+m^2\big)^2} =" answer="\frac{2}{m^2(m^2+4p^2)}"}
@@ -506,7 +510,22 @@ What does the angular distribution look like when $p\ll m$?
 ::::
 :::::
 
-The applet runs the experiment. The hits are random, drawn from this cross section, and $\sigma$ is measured by counting, exactly as [at the start of the chapter](#counting-events).
+The applet runs the experiment. What decides where a particle goes? No single outcome can be predicted: each scattered particle gets a random angle. But the *probability* of each angle is fixed by the two formulas above. Together they say
+
+$$
+\frac{d\sigma}{d\Omega} \propto \frac{1}{(\mathbf q^2+m^2)^2}, \qquad |\mathbf q| = 2p\sin\tfrac\theta2 .
+$$
+
+Read them in this order. The beam momentum $p$ and the angle $\theta$ give the momentum transfer $|\mathbf q|$. Then $|\mathbf q|$, compared with the mass $m$ of the exchanged particle, gives the probability. As long as $|\mathbf q|\ll m$, the angle hardly matters. Once $|\mathbf q|$ is larger than $m$, the probability falls quickly.
+
+For example, take $m = 140$ MeV, about the mass of a pion, a particle that carries part of the force between protons and neutrons. This table compares each direction with straight ahead:
+
+| Beam momentum $p$ | $\lvert\mathbf q\rvert$ at $90°$ | $d\sigma/d\Omega$ at $90°$ | $\lvert\mathbf q\rvert$ at $180°$ | $d\sigma/d\Omega$ at $180°$ |
+|---|---|---|---|---|
+| 20 MeV | 28 MeV | 0.92 | 40 MeV | 0.85 |
+| 200 MeV | 283 MeV | 0.039 | 400 MeV | 0.012 |
+
+The slow beam scatters almost equally in all directions, and the faster one mostly forward. The applet draws random hits from this cross section, and measures $\sigma$ by counting, exactly as [at the start of the chapter](#counting-events). Its lower plot shows $|\mathbf q|$ under each angle, and marks the angle where $|\mathbf q| = m$.
 
 :::applet{#scattering-lab title="What can you learn by throwing things?"}
 - **An area from counting.** Beam particles cross an area of 1,000 fm², and only a few of them scatter. The fraction that does, times that area, is $\sigma$. Fire more hits: the estimate closes in on the tree-level value, and its error shrinks. :preset[Try it]{mode=open m=140 p=200 hits=2000}
