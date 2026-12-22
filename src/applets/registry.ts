@@ -128,4 +128,19 @@ export const applets: Record<string, AppletEntry> = {
     blurb: "Block-spin renormalisation of the live φ⁴ lattice: average 2 × 2 blocks again and again, and watch the configuration flow.",
     params: ["m2", "start"],
   },
+  "ssb-lattice": {
+    component: lazy(() => import("./ch8/SsbLattice")),
+    blurb: "A field of arrows on a three-dimensional lattice: watch it choose a common direction, and see why a large system keeps it.",
+    params: ["mu2", "eps", "L"],
+  },
+  "hat-line": {
+    component: lazy(() => import("./ch8/HatLine")),
+    blurb: "A line of arrows, each in its own Mexican hat. Pull one: the stretch is a massive wave, the twist a massless one.",
+    params: ["shape", "stretch", "twist", "eps"],
+  },
+  "gauge-links": {
+    component: lazy(() => import("./ch8/GaugeLinks")),
+    blurb: "Turn one arrow and nothing measurable changes, as long as the links around it turn too.",
+    params: ["mode", "view"],
+  },
 };
