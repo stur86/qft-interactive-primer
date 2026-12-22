@@ -18,8 +18,8 @@ The plan for the whole book, written for this framework: each chapter lists its 
 | | 5 Scattering | ✅ |
 | | 6 Path integrals | ✅ |
 | | 7 Loops and renormalisation | ✅ |
-| | 8 Symmetries and their breaking | 🟡 |
-| III. Spin and gauge fields | 9 Fermions | ⬜ |
+| | 8 Symmetries and their breaking | ✅ |
+| III. Spin and gauge fields | 9 Fermions | 🟡 |
 | | 10 Quantum electrodynamics | ⬜ |
 | | 11 QED at one loop | ⬜ |
 | IV. Outlook | 12 Beyond | ⬜ |
@@ -131,13 +131,14 @@ Goal of Part II: compute something measurable (a cross section, a decay rate) an
 - **Glossary:** divergence (UV, IR), regularisation, dimensional regularisation, counterterm, renormalisation condition, running coupling, beta function, Landau pole, fixed point, relevant/irrelevant operator, effective field theory, renormalisable.
 - **Milestone:** one-loop $2\to2$ in $\varphi^4$ and its beta function.
 
-### 8. Symmetries and their breaking 🟡
+### 8. Symmetries and their breaking ✅
 
 - **Sections:** global U(1) and its charge (recap of Ch. 1–2); spontaneous symmetry breaking with the Mexican-hat potential; the vacuum manifold; Goldstone's theorem and the massless mode; the pion as an (approximate) Goldstone boson; gauging the U(1): covariant derivative, scalar QED; the Higgs mechanism (the Goldstone mode becomes the longitudinal polarisation of a massive vector); counting degrees of freedom before and after.
 - **Derivations:** expand around the minimum, $m_h^2 = 2\mu^2$, Goldstone mass 0 (latex); covariant derivative makes $\mathcal L$ gauge invariant (choice); vector mass $m_A = ev$ (latex).
 - **Applets:**
-  - `mexican-hat`: 3D surface (or contour view) of $V(\phi)$ with a sliding parameter through the transition; small oscillations about the minimum show the radial (massive) and angular (massless) modes as dispersion curves.
-  - `ssb-lattice`: 2D lattice simulation of a complex field (or XY model) showing the order parameter appearing as the temperature/mass parameter crosses zero (reuses the Chapter 6 lattice sampler, `src/applets/ch6/lattice.ts`).
+  - `ssb-lattice`: a complex field on a live $L^3$ Euclidean lattice ($L = 6, 12, 24$, $\lambda = 1$; Metropolis plus a reflection step), one slice drawn as arrows, and the average $M$ in field space. Order appears near $\mu^2\approx0.9$; the direction drifts like $1/\sqrt{V}$; a tilt $\epsilon$ picks it. Three dimensions, because a continuous symmetry does not order in two (Mermin–Wagner, stated in the text).
+  - `hat-line` (planned as `mexican-hat`): a line of arrows, each in its own hat, that the reader drags. Stretch and twist evolve as exact mode sums: a massive wave that rings and spreads, a massless one that leaves at speed 1. Pull one place, a long wave, or all together; a tilt gives the twist a mass.
+  - `gauge-links`: arrows on sites and angles on links. Turning an arrow costs energy without links and is only a change of description with them; loop sums are what is physical. "Make all arrows equal" is unitary gauge, and leads into the Higgs mechanism.
 - **Exercises:** count degrees of freedom before/after Higgs (number: 4 = 4); Goldstone count for $O(N)\to O(N-1)$ (latex: $N-1$); explicit breaking gives the Goldstone a small mass (choice).
 - **Glossary:** spontaneous symmetry breaking, vacuum manifold, order parameter, Goldstone boson, gauge symmetry, covariant derivative, Higgs mechanism, longitudinal polarisation.
 - **Milestone:** degrees-of-freedom count before and after the Higgs mechanism.
@@ -148,7 +149,7 @@ Goal of Part II: compute something measurable (a cross section, a decay rate) an
 
 Goal of Part III: fermions and QED, ending with the most precise prediction in physics.
 
-### 9. Fermions ⬜
+### 9. Fermions 🟡
 
 - **Sections:** representations of the Lorentz group and why spinors exist (rotation by $2\pi$ gives $-1$); Weyl spinors; the Dirac equation and gamma matrices; plane-wave solutions and spin sums; quantising with commutators fails (energy unbounded below); anticommutators, Pauli exclusion, Fermi statistics; the spin–statistics connection (stated, with the causality argument from Ch. 3); Grassmann numbers as the path-integral language for fermions (short).
 - **Derivations:** $\{\gamma^\mu,\gamma^\nu\} = 2\eta^{\mu\nu}$ implies $(i\gamma^\mu\partial_\mu - m)$ squares to KG (choice + latex); $H$ with commutators vs anticommutators (choice); $(b^\dagger)^2 = 0$ (latex).

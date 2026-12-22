@@ -1,3 +1,8 @@
+## 0.9.0 — 2026-12-22
+
+- New chapter: **Chapter 8, Symmetries and their breaking**. Why a vacuum can be less symmetric than the laws of physics, the massless Goldstone bosons that follow, the pion, gauge symmetry, and the Higgs mechanism.
+- Three new applets. **A field chooses a direction**: watch a lattice of arrows line up, and see why a large system keeps its choice. **Stretch and twist**: pull on a line of arrows and see a massive and a massless wave separate. **Turn one arrow**: change the description of a gauge theory without changing anything measurable.
+
 ## 0.8.3 — 2026-12-22
 
 - New applet in Chapter 2, **What does a quantum field look like?** Measure a whole field at one instant, again and again, in the vacuum, with one particle, or in a classical-looking wave. One particle turns out not to be a bump in the average field. It comes with a new section, *What a measurement of the field shows*.

@@ -23,7 +23,6 @@ export function splitFrontMatter(src: string): { meta: Record<string, unknown>; 
 
 /** Chapters in the course plan that are not written yet. */
 export const plannedChapters: ChapterMeta[] = [
-  { number: 8, slug: "symmetry-breaking", part: "II. Interactions", title: "Symmetries and their breaking", short: "Symmetry breaking", summary: "Global U(1), spontaneous symmetry breaking, Goldstone bosons and the Higgs mechanism." },
   { number: 9, slug: "fermions", part: "III. Spin and gauge fields", title: "Fermions", short: "Fermions", summary: "Spinors, the Dirac equation, anticommutators and the spin–statistics connection." },
   { number: 10, slug: "qed", part: "III. Spin and gauge fields", title: "Quantum electrodynamics", short: "QED", summary: "Photons, gauge invariance, QED Feynman rules and e⁺e⁻ → μ⁺μ⁻." },
   { number: 11, slug: "qed-one-loop", part: "III. Spin and gauge fields", title: "QED at one loop", short: "QED loops", summary: "Vacuum polarisation, the running of α, and the electron's g − 2." },

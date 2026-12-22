@@ -495,3 +495,83 @@ How a coupling behaves at long distances. Near a free theory it follows from the
 :::define{#effective-field-theory term="Effective field theory" aliases="effective field theories, EFT, effective theory, effective theories" see="/chapter/renormalisation#why-the-world-looks-renormalisable"}
 A theory valid below some scale $M$, containing every interaction its symmetries allow, with irrelevant ones suppressed by powers of $1/M$. Fermi's theory of the weak interaction and gravity are examples.
 :::
+
+:::define{#global-symmetry term="Global symmetry" aliases="global symmetries" see="/chapter/symmetry-breaking#a-rotation-in-field-space"}
+A symmetry whose transformation is the same at every point of space and time, such as $\psi\to e^{i\alpha}\psi$ with a constant $\alpha$. It relates different states with the same energy, and gives a conserved current.
+:::
+
+:::define{#mexican-hat term="Mexican hat" aliases="Mexican-hat potential, hat potential" see="/chapter/symmetry-breaking#the-hat"}
+The potential $V = -\mu^2|\psi|^2 + \lambda|\psi|^4$ of a complex field. It has a maximum at $\psi = 0$ and a circle of equal minima at $|\psi| = v/\sqrt2$, with $v = \mu/\sqrt\lambda$.
+:::
+
+:::define{#vacuum-manifold term="Vacuum manifold" see="/chapter/symmetry-breaking#the-hat"}
+The set of all field values with the lowest energy. For the Mexican hat it is a circle. The broken symmetries move the vacuum along it.
+:::
+
+:::define{#spontaneous-symmetry-breaking term="Spontaneous symmetry breaking" aliases="spontaneously broken, spontaneous breaking" see="/chapter/symmetry-breaking#the-hat"}
+The situation in which the Lagrangian has a symmetry but the vacuum does not. The symmetry turns one vacuum into another with the same energy, and a large system stays in one of them. A magnet is the familiar example.
+:::
+
+:::define{#order-parameter term="Order parameter" see="/chapter/symmetry-breaking#the-hat"}
+A quantity that is zero in the symmetric phase and nonzero in the broken phase, such as the average field $\langle\varphi\rangle$ or the magnetisation of a magnet.
+:::
+
+:::define{#goldstones-theorem term="Goldstone's theorem" aliases="Goldstone theorem" see="/chapter/symmetry-breaking#goldstones-theorem"}
+In a relativistic theory, every independent continuous global symmetry that moves the vacuum gives one massless particle. It follows from the conservation of the current.
+:::
+
+:::define{#goldstone-boson term="Goldstone boson" aliases="Goldstone bosons, Nambu–Goldstone boson" see="/chapter/symmetry-breaking#goldstones-theorem"}
+The massless particle that accompanies a spontaneously broken continuous symmetry. It is the oscillation of the field along the vacuum manifold. Its interactions vanish at low momentum.
+:::
+
+:::define{#mermin-wagner-theorem term="Mermin–Wagner theorem" aliases="Mermin-Wagner theorem" see="/chapter/symmetry-breaking#why-two-dimensions-are-not-enough"}
+A continuous symmetry cannot be spontaneously broken in two Euclidean dimensions or fewer: the long Goldstone waves fluctuate so strongly that they destroy the order. Discrete symmetries can still break in two dimensions.
+:::
+
+:::define{#explicit-symmetry-breaking term="Explicit symmetry breaking" aliases="explicit breaking, explicitly broken" see="/chapter/symmetry-breaking#a-tilted-hat"}
+A symmetry violated by a term in the Lagrangian itself. If the term is small, the symmetry is approximate, and a Goldstone boson gets a small mass.
+:::
+
+:::define{#pseudo-goldstone-boson term="Pseudo-Goldstone boson" aliases="pseudo-Goldstone bosons" see="/chapter/symmetry-breaking#a-tilted-hat"}
+A particle that would be a massless Goldstone boson if a symmetry were exact, and is light because the symmetry is only slightly violated. The pions are the main example.
+:::
+
+:::define{#chiral-symmetry term="Chiral symmetry" see="/chapter/symmetry-breaking#the-lightest-hadron"}
+The symmetry of massless quarks under separate rotations of their left-handed and right-handed versions. The vacuum of the strong interaction breaks it spontaneously, and the pions are its pseudo-Goldstone bosons.
+:::
+
+:::define{#gauge-field term="Gauge field" aliases="gauge fields" see="/chapter/symmetry-breaking#a-rotation-at-every-point"}
+The field $A_\mu$ that makes it possible to compare phases at neighbouring points when each point is free to choose its own convention. The electromagnetic potential is a gauge field.
+:::
+
+:::define{#gauge-symmetry term="Gauge symmetry" aliases="local symmetry, gauge transformation, gauge transformations" see="/chapter/symmetry-breaking#a-rotation-at-every-point"}
+A symmetry with a parameter that can be chosen freely at every point, such as $\psi\to e^{i\alpha(x)}\psi$ with $A_\mu\to A_\mu - \frac1e\partial_\mu\alpha$. It relates different descriptions of the same state, not different states.
+:::
+
+:::define{#covariant-derivative term="Covariant derivative" aliases="covariant derivatives" see="/chapter/symmetry-breaking#a-rotation-at-every-point"}
+$D_\mu = \partial_\mu + ieA_\mu$. It takes the difference of neighbouring field values after correcting for their different phase conventions. $D_\mu\psi$ transforms in the same way as $\psi$ itself.
+:::
+
+:::define{#field-strength term="Field strength" see="/chapter/symmetry-breaking#scalar-electrodynamics"}
+$F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$, unchanged by gauge transformations. Its components are the electric and magnetic fields. On a lattice it is the sum of the link angles around a small loop.
+:::
+
+:::define{#scalar-qed term="Scalar QED" aliases="scalar electrodynamics" see="/chapter/symmetry-breaking#scalar-electrodynamics"}
+Electromagnetism coupled to a charged particle of spin 0, described by a complex scalar field. It is the simplest theory with a gauge symmetry and matter.
+:::
+
+:::define{#higgs-mechanism term="Higgs mechanism" see="/chapter/symmetry-breaking#the-gauge-field-becomes-massive"}
+A gauge field moving through a charged scalar field with a nonzero vacuum value $v$ gets the mass $ev$. The would-be Goldstone boson becomes its third, longitudinal polarisation.
+:::
+
+:::define{#higgs-boson term="Higgs boson" see="/chapter/symmetry-breaking#the-gauge-field-becomes-massive"}
+The particle of the oscillation in the length of a scalar field with a nonzero vacuum value. In the electroweak theory it has a mass of 125 GeV and couples to other particles in proportion to their masses.
+:::
+
+:::define{#unitary-gauge term="Unitary gauge" see="/chapter/symmetry-breaking#the-gauge-field-becomes-massive"}
+The choice of phase conventions in which the scalar field has the same direction everywhere, so that the Goldstone field is zero. It shows directly which particles exist.
+:::
+
+:::define{#longitudinal-polarisation term="Longitudinal polarisation" aliases="longitudinal" see="/chapter/symmetry-breaking#counting-degrees-of-freedom"}
+The polarisation of a massive vector particle along its direction of motion. Massless vector particles do not have it. In the Higgs mechanism it comes from the Goldstone boson.
+:::
