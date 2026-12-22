@@ -1,6 +1,6 @@
 # Applet review and ideas
 
-A review of the 19 applets in Chapters 0–7, and proposals for broader ones. This is a proposal, not the plan: when an idea is accepted, move it to `docs/LESSON-PLAN.md`.
+A review of the 19 applets in Chapters 0–7, and proposals for broader ones. This is a proposal, not the plan: when an idea is accepted, move it to `docs/LESSON-PLAN.md`. Built so far: `phase-paths` and `scattering-lab`. Their descriptions there replace the proposals here.
 
 ## The diagnosis
 
@@ -69,14 +69,6 @@ Narrow applets still have a place next to the derivation they check. They should
 - **Numerics:** checked with a prototype. A $3\times3$ lattice at $m=1$, normal ordered, with total momentum zero and an even number of quanta up to 4, needs only 61 states, so exact diagonalisation in the browser is easy. At $\lambda=6$ the $\pm x\to\pm y$ probability reaches 0.99, while all states with four quanta together stay below 0.01. Allowing 6 quanta (400 states) changes little, except the time at which the maximum is reached.
 - **Traps:** it must be two-dimensional. In one space dimension, energy and momentum conservation leave two equal-mass particles with the same pair of momenta, so nothing seems to scatter. In a finite box the probability also comes back, unlike in real scattering. The flicker is small, so its bars need a log scale.
 
-#### `scattering-lab` — What can you learn by throwing things? (Chapter 5)
-
-- **Question:** how do we learn about a force we cannot see?
-- **Do:** fire particles at a heavy target and watch hits accumulate on a detector ring. Change the beam energy and the mediator mass. In *mystery target* mode the mass is hidden, and the reader infers it from the pattern.
-- **Lessons:** a cross section is an effective area, estimated by counting. A heavy mediator scatters evenly at low energy; a light one scatters mostly forward. Momentum transfer is resolution: a slow beam cannot tell a short-range force from a contact interaction, which prepares Fermi's theory in Chapter 7. The massless limit is Rutherford scattering.
-- **Numerics:** tree-level exchange with a heavy target, $d\sigma/d\Omega\propto1/(\mathbf q^2+m^2)^2$ with $\mathbf q^2 = 2\mathbf p^2(1-\cos\theta)$. The angle can be sampled in closed form.
-- **Extension:** an energy scan across an $s$-channel resonance, linking the width of the peak to the lifetime.
-
 #### `field-sources` — Push the field (Chapter 3)
 
 - **Question:** where do waves and forces come from?
@@ -93,14 +85,6 @@ Narrow applets still have a place next to the derivation they check. They should
 - **Lessons:** each switch breaks one symmetry, and one conserved total stops being constant: the bump breaks $P$, time dependence breaks $E$, the preferred direction breaks $Q$. The other two stay flat.
 - **Numerics:** time-stepping is unavoidable here (the switches spoil the mode sum). Use a symplectic step, and test that all three totals are constant with the switches off.
 - **Trap:** on a lattice $P$ is conserved only approximately. Use long wavelengths, and a bump that is smooth on the lattice scale.
-
-#### `phase-paths` — Every path has an arrow (Chapter 6)
-
-- **Question:** if every path counts, why does a ball follow one?
-- **Do:** drag the middle of a path and see its arrow $e^{iS/\hbar}$ turn. *Add all paths* lays the arrows end to end. A slider changes $\hbar$, and the reader can block some paths with a wall or cut slits in it.
-- **Lessons:** arrows from near the classical path line up; the others curl into spirals and cancel. Smaller $\hbar$ gives a narrower band of paths that matter. Blocking paths can make a point *brighter*, which no argument about probabilities allows. Two slits give interference.
-- **Numerics:** one free intermediate point, displaced by $u$ at half time, gives $S - S_{\rm cl} = 2mu^2/T$, and the sum is a Cornu spiral.
-- **Reuse:** real time here, Euclidean time in `euclidean-oscillator`: the same paths with oscillating weights, then with positive ones.
 
 ### Second priority
 
@@ -127,7 +111,7 @@ Narrow applets still have a place next to the derivation they check. They should
 
 ## Suggested order of work
 
-1. `phase-paths` and `scattering-lab`: closed forms, cheap, and they fill clear gaps.
+1. ✅ `phase-paths` and `scattering-lab`: closed forms, cheap, and they fill clear gaps.
 2. `mode-collider` and `quantum-snapshot`: the most valuable, because they show the thread of the book in quantum form. Their layout needs more care.
 3. `field-sources`, then retire `yukawa`.
 4. `symmetry-lab`.

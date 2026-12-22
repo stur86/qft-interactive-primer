@@ -300,6 +300,10 @@ The probability per unit time that an unstable particle decays, $\Gamma$; its li
 The scattering probability expressed as an area: events per second = $\sigma$ × flux × number of targets. Measured in barns ($10^{-28}$ m²); $d\sigma/d\Omega$ gives the distribution in angle. Computed as $|\mathcal M|^2$ integrated over phase space, divided by the flux factor.
 :::
 
+:::define{#momentum-transfer term="Momentum transfer" aliases="momentum transfers" see="/chapter/scattering#scattering-as-a-microscope"}
+The momentum $\mathbf q$ that a scattered particle gives to the target, $\mathbf q^2 = 2p^2(1-\cos\theta)$ for a heavy target ($t = -\mathbf q^2$). It sets the resolution: details smaller than about $1/|\mathbf q|$ stay invisible.
+:::
+
 :::define{#in-out-states term="In and out states" aliases="in state, out state, in-states, out-states, asymptotic states" see="/chapter/scattering#in-and-out"}
 States that look like free particles with given momenta in the far past (in) or the far future (out), when the particles are far apart. Their overlap is the S-matrix element of a process.
 :::

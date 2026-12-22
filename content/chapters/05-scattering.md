@@ -466,6 +466,63 @@ $$
 
 Now the angle matters, through $t$ and $u$. At high energy the cross section peaks forward and backward, where $t$ or $u$ goes to zero and the exchanged particle is closest to on shell. If the exchanged particle were massless, the $t$-channel term would blow up at $\theta\to0$. That is Rutherford scattering, and it returns with the photon in Chapter 10. Try both theories in the Mandelstam applet above.
 
+### Scattering as a microscope
+
+Now turn the problem round. An experiment does not start from a Lagrangian. It has a beam, a target, and counts of particles at each angle. What can it learn about the force?
+
+Take the simplest case: a light particle of momentum $p$ hits a target so heavy that it hardly recoils. The two exchange a particle of mass $m$. The beam and the target are different particles, so only the $t$-channel diagram contributes, $\mathcal M\propto1/(t-m^2)$. The heavy target absorbs momentum but almost no energy, so $t = -\mathbf q^2$, where $\mathbf q$ is the :term[momentum transfer], the change in the momentum of the beam particle:
+
+$$
+\mathbf q^2 = 2p^2(1-\cos\theta) .
+$$
+
+The CM energy is almost all target mass, so $s$ is constant, and all the constants can be collected into one, $\kappa$, with the dimension of an energy:
+
+$$
+\frac{d\sigma}{d\Omega} = \frac{\kappa^2}{(\mathbf q^2+m^2)^2} .
+$$
+
+The same $1/(\mathbf q^2+m^2)$ is the Fourier transform of the :term[Yukawa potential] of [Chapter 3](/chapter/causality-propagators#forces-from-exchange). The amplitude at momentum transfer $\mathbf q$ is the Fourier component of the force at wavelength $2\pi/|\mathbf q|$. Scattering is a microscope, and the momentum transfer sets its resolution.
+
+:::::exercise{#ch5-heavy-target title="The total cross section of a heavy target" kind="derivation"}
+::::step{type="latex" prefix="\int_{-1}^{1}\frac{dc}{\big(2p^2(1-c)+m^2\big)^2} =" answer="\frac{2}{m^2(m^2+4p^2)}"}
+Let $c = \cos\theta$. Do the integral over $c$.
+::hint[The antiderivative is $\frac{1}{2p^2}\,\frac{1}{2p^2(1-c)+m^2}$. Put the two limits over a common denominator.]
+::explain[The limits give $\frac{1}{2p^2}\Big(\frac{1}{m^2} - \frac{1}{m^2+4p^2}\Big)$, and the factor $4p^2$ in the numerator cancels the $2p^2$ in front.]
+::::
+
+::::step{type="latex" prefix="\sigma = 2\pi\kappa^2\int_{-1}^1\frac{dc}{(\ldots)^2} =" answer="\frac{4\pi\kappa^2}{m^2(m^2+4p^2)}"}
+The angle around the beam gives $2\pi$. What is the total cross section?
+::explain[For a slow beam, $\sigma\to4\pi\kappa^2/m^4$. It depends only on the ratio $\kappa/m^2$: a heavy particle with a strong coupling and a light one with a weak coupling look the same.]
+::::
+
+::::step{type="choice"}
+What does the angular distribution look like when $p\ll m$?
+
+- [x] Equal in all directions, as in $\varphi^4$ theory
+- [ ] Peaked forward, as in Rutherford scattering
+- [ ] Peaked backward
+::explain[The largest possible $\mathbf q^2$ is $4p^2$, which is then negligible next to $m^2$. The beam cannot resolve the range $1/m$, and the force looks like a contact interaction at a point.]
+::::
+:::::
+
+The applet runs the experiment. The hits are random, drawn from this cross section, and $\sigma$ is measured by counting, exactly as [at the start of the chapter](#counting-events).
+
+:::applet{#scattering-lab title="What can you learn by throwing things?"}
+- **An area from counting.** Beam particles cross an area of 1,000 fm², and only a few of them scatter. The fraction that does, times that area, is $\sigma$. Fire more hits: the estimate closes in on the tree-level value, and its error shrinks. :preset[Try it]{mode=open m=140 p=200 hits=2000}
+- **A slow beam sees a point.** At $p = 20$ MeV and $m = 140$ MeV, the hits are almost equal in all directions. The finest detail the beam resolves, 4.9 fm, is larger than the range of the force, 1.4 fm. :preset[Try it]{mode=open m=140 p=20 hits=2000}
+- **A fast beam sees the force.** Raise $p$ to 1,000 MeV. From front to back the pattern falls by more than four powers of ten. Large momentum transfers are rare, because the exchanged particle is then far off shell. :preset[Try it]{mode=open m=140 p=1000 hits=5000}
+- **Lighter means more forward.** With $m = 50$ MeV at the same energy, the force has a long range, and most particles are barely deflected. For $m\to0$ the curve becomes Rutherford's $1/\sin^4(\theta/2)$. :preset[Try it]{mode=open m=50 p=1000 hits=5000}
+- **Now find a hidden mass.** In *Mystery target* the mass is secret. Move your guess until the curve goes through the points and the misfit is near 1, then reveal. Start with a slow beam: almost every guess fits. :preset[Try it]{mode=mystery m=300 p=10 hits=5000}
+- **Choose the beam to suit the question.** Keep the same target and raise $p$ until wrong guesses stop fitting. You need $2p$ comparable to $m$ or larger. All mystery targets have the same $\kappa/m^2$, so at low energy nothing at all tells them apart, not even $\sigma$. Physicists had this problem with the weak force: at low energy it looks like a contact interaction, and the $W$ boson behind it shows only at higher energy ([Chapter 7](/chapter/renormalisation#fermis-theory)).
+:::
+
+The ring in the picture is a simplification. Real hits spread over a sphere, and there are more directions near $90°$ than near $0°$, so even equal scattering fills the sides of the ring more densely. The plot corrects for this by dividing by the solid angle.
+
+:::key
+The momentum transfer sets the resolution of a scattering experiment. When $|\mathbf q|\ll m$, the exchange of a particle of mass $m$ looks like a contact interaction. To see the particle behind a force, you need momentum transfers of about its mass.
+:::
+
 ## A first look at loops
 
 At order $\lambda^2$, $\varphi^4$ scattering gets one-loop corrections. There are three, one per channel. Here is the $s$-channel one:

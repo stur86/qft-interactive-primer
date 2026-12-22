@@ -1,3 +1,8 @@
+## 0.8.3 — 2026-12-22
+
+- New applet in Chapter 5, **What can you learn by throwing things?** Fire a beam at a target, measure its cross section by counting, and work out the mass of a hidden exchanged particle from where the hits land. It comes with a new section, *Scattering as a microscope*, on momentum transfer and resolution.
+- New applet in Chapter 6, **Every path has an arrow.** Add up the phases of all the paths of a particle, make $\hbar$ smaller, and block some paths with a wall: sometimes that makes the detector brighter. It comes with a new section, *Adding up the arrows*.
+
 ## 0.8.2 — 2026-12-08
 
 - Chapter 0 now explains why the normal-mode coordinates make the chain's Lagrangian diagonal: they are a fixed change of basis, and the kinetic and potential terms separate for two different reasons.

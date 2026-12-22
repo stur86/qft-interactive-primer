@@ -133,6 +133,32 @@ For paths, the same argument picks out the paths with $\delta S = 0$. Those are 
 Classical mechanics is the stationary-phase limit of the path integral. The principle of least action does not choose a path. All paths are taken, and those far from $\delta S = 0$ cancel each other out.
 :::
 
+### Adding up the arrows
+
+You can watch the cancellation happen. Draw the phase $e^{iS/\hbar}$ of each path as an arrow of fixed length, turned by the angle $S/\hbar$. The amplitude is the sum of all the arrows, laid end to end. The probability is the square of the length of the result.
+
+Take a free particle and only two time slices. It starts at $x = 0$, passes through $u$ at half time, and arrives at $x_f$. In units with $m = T = 1$,
+
+$$
+S = u^2 + (x_f - u)^2 = \tfrac12x_f^2 + 2\big(u - \tfrac12x_f\big)^2 .
+$$
+
+The first term is the action of the straight path. The second is the price of a detour. Two slices are enough here: for a free particle, the sum over all the wiggles before and after half time only gives a factor that is the same for every $u$.
+
+One path per value of $u$ also makes it possible to *block* paths. Put a wall at half time, with holes in it, and add only the arrows that get through.
+
+:::applet{#phase-paths title="Every path has an arrow"}
+- **Follow one path at a time.** The chosen path sweeps from left to right, and its arrow is added to the chain. Far from the straight path the arrows turn quickly, and the chain curls into a tight spiral. Near the straight path they point the same way, and the chain makes its one long stride. Almost all of the total comes from there. :preset[Try it]{wall=none hbar=0.3 xf=0 u=0}
+- **Make $\hbar$ small.** The band of paths that matter shrinks like $\sqrt\hbar$, and the spirals wind up tighter. This is the classical limit: only the straight path is left. :preset[Try it]{wall=none hbar=0.02 xf=1 u=0.5}
+- **Less can be more.** Before pressing the button, guess: the wall lets through only the paths in a slit around the centre. Is the detector brighter or darker than with no wall? It is 1.8 times brighter, because the wall removes arrows that pointed backwards. :preset[Try it]{wall=one width=1.19 hbar=0.3 xf=0}
+- **Wider is darker.** Now widen that slit from 1.2 to 1.8. More paths arrive, and the brightness falls to 0.6. If each path carried a *probability*, opening more of them could only add light. :preset[Try it]{wall=one width=1.8 hbar=0.3 xf=0}
+- **Block every path that cancels.** Keep only the arrows with a component along the total. At $\hbar = 0.3$ the centre is more than 11 times brighter than with no wall. Optics uses the same trick to focus light without a lens (a zone plate). :preset[Try it]{wall=zones hbar=0.3 xf=0}
+- **Two slits.** The bright and dark fringes come from two groups of arrows that agree or oppose. The dashed curve adds the *probabilities* of the two slits: no fringes. Move the detector to a dark fringe: each slit alone would light it, and together they do not. :preset[Try it]{wall=two width=0.2 gap=1.5 hbar=0.3 xf=0.31}
+- **A slit becomes a shadow.** With small $\hbar$, one wide slit gives a bright patch with fairly sharp edges, where straight lines from the source through the slit would land. With a narrow slit and larger $\hbar$, the particle spreads over the whole screen. :preset[Try it]{wall=one width=1 hbar=0.02 xf=0}
+:::
+
+The next section gets rid of the cancellations. They are what makes the real-time path integral hard to compute: the answer is a small remainder of a sum of many large, opposing terms.
+
 ## Euclidean time
 
 ### Rotating time
