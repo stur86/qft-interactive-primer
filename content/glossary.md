@@ -84,6 +84,10 @@ A collective motion in which every part of a system oscillates at the same frequ
 One quantum of a normal mode of a crystal lattice: a "particle" of sound with definite energy and (crystal) momentum.
 :::
 
+:::define{#wave-functional term="Wave functional" see="/chapter/canonical-quantisation#what-a-measurement-of-the-field-shows"}
+The amplitude $\Psi[\varphi]$ for finding the whole field in the configuration $\varphi(\mathbf x)$ at one instant: the wavefunction of a field. In the vacuum it is a Gaussian, with variance $1/2\omega_{\mathbf k}$ in each mode.
+:::
+
 :::define{#fock-space term="Fock space" aliases="Fock state, Fock states" see="/chapter/canonical-quantisation#many-particles-and-fock-space"}
 The space of states with any number of particles, spanned by occupation-number states: the vacuum, one-particle states, two-particle states, and so on.
 :::

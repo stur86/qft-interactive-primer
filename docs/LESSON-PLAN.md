@@ -48,9 +48,9 @@ Goal of Part I: by its end the reader knows what a quantum field *is*, why its q
 
 ### 2. Canonical quantisation ✅
 
-- **Sections:** $[\varphi,\pi] = i\delta^3$ as the limit of the lattice rule; ladder operators per mode; $H$, the two infinities of the vacuum energy, normal ordering, Casimir and cosmological constant; Fock space, what a particle is, where it is; exact spectrum of a six-site field; Heisenberg picture and negative frequencies; invariant measure and relativistic normalisation; complex field and antiparticles.
+- **Sections:** $[\varphi,\pi] = i\delta^3$ as the limit of the lattice rule; ladder operators per mode; $H$, the two infinities of the vacuum energy, normal ordering, Casimir and cosmological constant; Fock space, what a particle is, where it is; what a measurement of the whole field gives (vacuum, one particle, coherent state); exact spectrum of a six-site field; Heisenberg picture and negative frequencies; invariant measure and relativistic normalisation; complex field and antiparticles.
 - **Derivations:** lattice limit of the commutator; $[a_{\mathbf p},a^\dagger_{\mathbf q}]$; energy of one- and two-particle states; $d^3p/2E$ from $\delta(p^2-m^2)$.
-- **Applets:** `spectrum` (precomputed ED), `invariant-measure`.
+- **Applets:** `quantum-snapshot` (repeated measurements of the whole field on a ring, sampled exactly; detector size), `spectrum` (precomputed ED), `invariant-measure`.
 - **Milestone:** $[a_{\mathbf p},a^\dagger_{\mathbf q}] = (2\pi)^3\delta^3(\mathbf p-\mathbf q)$ from $[\varphi,\pi] = i\delta^3$.
 
 ### 3. Causality and propagators ✅
@@ -87,6 +87,7 @@ Goal of Part II: compute something measurable (a cross section, a decay rate) an
 - **Teaching device:** the "baby problem" first — the zero-dimensional integral $Z(\lambda) = \int d\varphi\, e^{-\frac12\varphi^2 - \frac{\lambda}{4!}\varphi^4}$, whose perturbation series is counted by the same diagrams with the same symmetry factors.
 - **Derivations:** $U_I(t,t_0)$ as a time-ordered exponential; Wick's theorem for four fields (choice: which pairings); the $\varphi^4$ vertex factor $-i\lambda$ (latex); symmetry factor of the figure-eight and the sunset (number).
 - **Applets:**
+  - `mode-collider`: $\varphi^4$ on a $3\times3$ lattice with at most four quanta and zero total momentum (61 states), diagonalised live; mode occupations, probabilities against time and against $\Delta E$, and the Dyson series to order $\lambda$ or $\lambda^2$ on top. Allowing six quanta changes the transfer time by about 2% or less.
   - `wick-counter`: pick $n$ fields and a vertex type; the applet enumerates all Wick contractions (in TS, small $n$), groups them into diagrams, and shows each diagram with its multiplicity and symmetry factor. Replaces the old "Python script" build.
   - `baby-integral`: the zero-dimensional $Z(\lambda)$ computed exactly by quadrature vs the perturbation series to order $N$; shows the series as asymptotic (best order, then divergence).
 - **Exercises:** count contractions of $\langle\varphi^6\rangle$ (number: 15); symmetry factors of three diagrams (number); momentum-space amplitude of tree-level $2\to2$ in $\varphi^3$ with s, t, u channels (choice + latex); which diagrams are connected/amputated (choice).
