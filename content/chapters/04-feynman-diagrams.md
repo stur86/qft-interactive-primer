@@ -255,7 +255,30 @@ So what happens to a final state with the wrong energy?
 
 Transitions that conserve the free energy grow with time, and all others only flicker. The probability of a flicker is at most of order $|\langle f|H_{\rm int}|i\rangle|^2/\Delta E^2$, and it lasts for a time of order $1/|\Delta E|$.
 
-The applet shows this without any approximation. The field lives on a small two-dimensional lattice of $3\times3$ sites, so it has nine momentum modes. The interaction is $\frac{\lambda}{4!}{:}\varphi^4{:}$, normal ordered. With at most four quanta and total momentum zero there are 61 states, few enough to solve the Schrödinger equation exactly. Two dimensions are needed: in one, two particles of equal mass that conserve energy and momentum can only keep or swap their momenta, and nothing would seem to happen.
+To see this happen without expanding in $\lambda$, we need a field small enough to solve on a computer.
+
+**The field.** Take one real scalar field $\varphi$ in *two* space dimensions, on a square lattice of $3\times3$ sites with spacing 1. The edges are joined: a wave that leaves on the right comes back on the left. So $\varphi$ is nine numbers, one per site, and each becomes an operator. Two dimensions are the fewest that will do. On a line, two particles of equal mass that conserve energy and momentum can only keep or swap their momenta, and nothing would seem to happen.
+
+**The modes.** Nine sites give nine momentum modes. A wave must fit around the lattice, so each component of the momentum has three possible values:
+
+$$
+p_x,\,p_y \in \Big\{-\tfrac{2\pi}{3},\;0,\;\tfrac{2\pi}{3}\Big\}, \qquad \omega_{\mathbf p}^2 = m^2 + 4\sin^2\tfrac{p_x}{2} + 4\sin^2\tfrac{p_y}{2} .
+$$
+
+This is the lattice dispersion relation of [Chapter 1](/chapter/classical-fields#three-dimensions-and-a-surprise-symmetry), with one sine for each direction. The top picture of the applet shows these nine modes, with $p_x$ across and $p_y$ up. It also looks like a $3\times3$ grid, but it is a map of *momenta*, not of the sites. A disc on the right is a quantum moving to the right, and the centre is a quantum at rest.
+
+**The states.** A free state is a list of nine numbers: how many quanta are in each mode. The interaction $\frac{\lambda}{4!}\sum_{\rm sites}{:}\varphi^4{:}$ changes this list, but keeps the total momentum (up to multiples of $2\pi$, as for any [lattice](/chapter/classical-fields#discrete-symmetries-and-what-the-lattice-keeps)). If we start with two quanta and total momentum zero, and allow at most four quanta, there are 61 such lists. The state is then a vector of 61 amplitudes, and the computer solves its Schrödinger equation with a $61\times61$ matrix. The limit of four quanta is the only approximation.
+
+**What to expect.** Start with one quantum moving right and one moving left. Where can the pair go, with total momentum still zero? At $m = 0.8$ the free energies are:
+
+| Pair of quanta | Energy $2\omega_{\mathbf p}$ | $\Delta E$ |
+|---|---|---|
+| right and left (the start) | 3.82 | 0 |
+| up and down | 3.82 | 0 |
+| opposite corners | 5.15 | 1.34 |
+| both at rest | 1.60 | −2.22 |
+
+Only the up–down pair has the energy of the start. From the derivation above, it should build up, while the others flicker.
 
 :::applet{#mode-collider title="What an interaction does to quanta"}
 - **Head-on.** Two quanta start with opposite momenta along $x$. The discs along $x$ shrink and those along $y$ grow: the particles have scattered through $90°$. Energy is the same before and after, so the probability builds up, to 99% at $t\approx57$. :preset[Try it]{start=two lam=4 m=0.8 order=0 scale=lin t=29}

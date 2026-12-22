@@ -94,7 +94,7 @@ export default function ModeCollider() {
     <AppletLayout
       views={
         <>
-          <View label="The nine momentum modes of the field. Area of a disc: the average number of quanta in that mode now.">
+          <View label="The nine momentum modes of the 3 × 3 lattice (momenta, not positions). Area of a disc: the average number of quanta in that mode now.">
             <canvas ref={gridRef} className="w-full h-60 block" aria-label="Average occupation of each momentum mode" />
           </View>
           <View
