@@ -1,5 +1,5 @@
 import { test, expect } from "bun:test";
-import { amplitude, brightness, fresnel, isOpen, openings, phase, spiral, straightPhase, turn } from "./paths";
+import { amplitude, brightness, clip, fresnel, isOpen, openings, phase, spiral, straightPhase, turn } from "./paths";
 
 test("Fresnel integrals: known values, oddness, and a match where the two methods meet", () => {
   // Abramowitz & Stegun, table 7.7
@@ -75,4 +75,15 @@ test("with that phase, the total turns once per de Broglie wavelength", () => {
   expect((2 * Math.PI) / slope(openings("none", 0, 0, hbar), 2)).toBeCloseTo((2 * Math.PI * hbar) / 2, 6);
   // a narrow slit at the centre: the distance is covered in half the time, p = 2 xf
   expect(slope(openings("one", 0.01, 0, hbar), 1.5) * hbar).toBeCloseTo(3, 3);
+});
+
+test("the sums inside and outside a bracket add up to the total", () => {
+  const hbar = 0.3, xf = 0.31;
+  for (const wall of ["none", "two", "zones"] as const) {
+    const open = openings(wall, 0.2, 1.5, hbar);
+    const parts = ([[-Infinity, -0.7], [-0.7, 0.75], [0.75, Infinity]] as const).map(([a, b]) => amplitude(clip(open, [a, b]), xf, hbar));
+    const total = amplitude(open, xf, hbar);
+    for (const k of [0, 1] as const) expect(parts.reduce((s, z) => s + z[k], 0)).toBeCloseTo(total[k], 12);
+  }
+  expect(clip(openings("two", 0.2, 1.5, hbar), [-3, 0])).toEqual([[-0.85, -0.65]]);
 });

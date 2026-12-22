@@ -91,7 +91,7 @@ export const applets: Record<string, AppletEntry> = {
   "phase-paths": {
     component: lazy(() => import("./ch6/PhasePaths")),
     blurb: "Every path has an arrow. Add them up, block some paths, and see where a particle can arrive.",
-    params: ["hbar", "wall", "width", "gap", "xf", "u", "phase"],
+    params: ["hbar", "wall", "width", "gap", "xf", "u", "phase", "bracket", "from", "to"],
   },
   "euclidean-oscillator": {
     component: lazy(() => import("./ch6/EuclideanOscillator")),

@@ -98,6 +98,10 @@ export function openings(wall: Wall, width: number, gap: number, hbar: number): 
   return [...right.map(([a, b]): Opening => [-b, -a]).reverse(), [-centre, centre], ...right];
 }
 
+/** The part of the openings that lies between `from` and `to`. */
+export const clip = (open: Opening[], [from, to]: Opening): Opening[] =>
+  open.map(([a, b]): Opening => [Math.max(a, from), Math.min(b, to)]).filter(([a, b]) => a < b);
+
 export const isOpen = (open: Opening[], u: number) => open.some(([a, b]) => u >= a && u <= b);
 
 /**
