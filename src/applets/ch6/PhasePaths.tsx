@@ -19,6 +19,7 @@ type Bracket = "near" | "left" | "right" | "custom";
 const SAMPLES = 1201; // points along the screen
 const screenX = (i: number) => -L + (2 * L * i) / (SAMPLES - 1);
 const ARROWS_H = 40; // strip of arrows under the paths
+const endName = (x: number) => (x <= -L ? "far left" : x >= L ? "far right" : x.toFixed(2));
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 export default function PhasePaths() {
@@ -148,16 +149,40 @@ export default function PhasePaths() {
               ...(wall === "none" ? [] : [{ label: "wall", color: C.fg }]),
             ]}
           >
-            <canvas
-              ref={pathsRef}
-              className="w-full h-72 block cursor-grab"
-              style={{ touchAction: "pan-y" }}
-              onPointerDown={move}
-              onPointerMove={move}
-              onPointerUp={drop}
-              onPointerCancel={drop}
-              aria-label="Fan of paths between source and detector, each with its arrow"
-            />
+            <div className="relative">
+              <canvas
+                ref={pathsRef}
+                className="w-full h-72 block cursor-grab"
+                style={{ touchAction: "pan-y" }}
+                onPointerDown={move}
+                onPointerMove={move}
+                onPointerUp={drop}
+                onPointerCancel={drop}
+                aria-label="Fan of paths between source and detector, each with its arrow"
+              />
+              {/* the ends of the bracket for the keyboard; the canvas handles the pointer */}
+              {([0, 1] as const).map((k) => (
+                <div
+                  key={k}
+                  role="slider"
+                  tabIndex={0}
+                  aria-label={k === 0 ? "Left end of the bracket" : "Right end of the bracket"}
+                  aria-valuemin={-L}
+                  aria-valuemax={L}
+                  aria-valuenow={Number(ends[k].toFixed(2))}
+                  aria-valuetext={endName(ends[k])}
+                  className="absolute w-4 -ml-2 rounded pointer-events-none focus-visible:outline-2 focus-visible:outline-primary"
+                  style={{ left: `${(0.5 + ends[k] / (2 * XV)) * 100}%`, bottom: 2, height: ARROWS_H - 4 }}
+                  onKeyDown={(e) => {
+                    const d = { ArrowLeft: -0.05, ArrowDown: -0.05, ArrowRight: 0.05, ArrowUp: 0.05, PageDown: -0.5, PageUp: 0.5, Home: -2 * L, End: 2 * L }[e.key];
+                    if (d === undefined) return;
+                    e.preventDefault();
+                    if (k === 0) setEnds(Math.min(ends[0] + d, ends[1] - 0.05), ends[1]);
+                    else setEnds(ends[0], Math.max(ends[1] + d, ends[0] + 0.05));
+                  }}
+                />
+              ))}
+            </div>
           </View>
           <View
             label="The complex plane: all the arrows laid end to end, from the leftmost path to the rightmost. Real part across, imaginary part up."
@@ -204,27 +229,22 @@ export default function PhasePaths() {
             <Slider label="Detector position" value={xf} onChange={setXf} min={-L} max={L} step={0.01} format={(v) => v.toFixed(2)} />
             <Segmented label="Phase of the straight path" value={keep ? "kept" : "out"} onChange={(v) => setKeep(v === "kept")} options={[{ value: "out", label: "Left out" }, { value: "kept", label: "Kept" }]} />
             <Slider label="Chosen path: x at half time" value={u} onChange={(v) => { setPlaying(false); setU(v); }} min={-L} max={L} step={0.01} format={(v) => v.toFixed(2)} />
-            <PlayControls playing={playing} onToggle={() => setPlaying((p) => !p)} />
-          </ControlGroup>
-          <ControlGroup title="Bracket some of the paths">
             <Segmented
-              label="Which paths"
+              label="Bracketed paths (or drag the bracket)"
               value={bracket}
-              onChange={(v) => (v === "custom" ? setEnds(...ends) : setBracket(v))}
+              onChange={setBracket}
               options={[
                 { value: "near" as Bracket, label: "Near straight" },
                 { value: "left" as Bracket, label: wall === "two" ? "Left slit" : "Left half" },
                 { value: "right" as Bracket, label: wall === "two" ? "Right slit" : "Right half" },
-                { value: "custom" as Bracket, label: "Custom" },
               ]}
             />
-            <Slider label="From" value={ends[0]} onChange={(v) => setEnds(v, Math.max(ends[1], v + 0.05))} min={-L} max={L - 0.05} step={0.01} format={(v) => (v <= -L ? "far left" : v.toFixed(2))} />
-            <Slider label="To" value={ends[1]} onChange={(v) => setEnds(Math.min(ends[0], v - 0.05), v)} min={0.05 - L} max={L} step={0.01} format={(v) => (v >= L ? "far right" : v.toFixed(2))} />
+            <PlayControls playing={playing} onToggle={() => setPlaying((p) => !p)} />
           </ControlGroup>
           <Readouts
             items={[
               { label: "Chosen path: turns of its arrow", value: pass ? `${(ph / (2 * Math.PI)).toFixed(2)} from the straight path` : "blocked by the wall" },
-              { label: "Bracket: length of its arrow", value: part.toFixed(2) },
+              { label: `Bracket, ${endName(ends[0])} to ${endName(ends[1])}: length of its arrow`, value: part.toFixed(2) },
               { label: "Bracket alone: brightness", value: `${(part * part).toFixed(2)} × no wall` },
               { label: "Length of the total arrow (1 = no wall)", value: Math.hypot(...total).toFixed(2) },
               ...(keep && wall === "none" ? [{ label: "Wavelength at the detector, 2πħ/p", value: Math.abs(xf) < 0.005 ? "infinite: p = 0" : ((2 * Math.PI * hbar) / Math.abs(xf)).toPrecision(3) }] : []),
